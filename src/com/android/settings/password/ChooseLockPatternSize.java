@@ -25,7 +25,6 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
 import androidx.preference.Preference;
-import androidx.preference.PreferenceScreen;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.internal.widget.LockPatternUtils;
@@ -34,7 +33,6 @@ import com.android.settings.R;
 import com.android.settings.SettingsActivity;
 import com.android.settings.SetupWizardUtils;
 import com.android.settings.SettingsPreferenceFragment;
-import com.android.settings.accessibility.PreferenceAdapterInSuw;
 import com.android.settings.utils.SettingsDividerItemDecoration;
 
 import com.google.android.setupdesign.GlifPreferenceLayout;
@@ -118,22 +116,13 @@ public class ChooseLockPatternSize extends SettingsActivity {
 
             if (view instanceof GlifPreferenceLayout) {
                 GlifPreferenceLayout layout = (GlifPreferenceLayout) view;
-
-                final boolean isExpressiveStyle = ThemeHelper.shouldApplyGlifExpressiveStyle(
-                        getContext());
-                if (!isExpressiveStyle) {
-                    layout.setDividerItemDecoration(
-                            new SettingsDividerItemDecoration(getContext()));
-                    layout.setDividerInset(getContext().getResources().getDimensionPixelSize(
-                            com.google.android.setupdesign.R.dimen
-                                    .sud_items_glif_text_divider_inset));
-                }
+                layout.setDividerItemDecoration(new SettingsDividerItemDecoration(getContext()));
 
                 layout.setIcon(getContext().getDrawable(R.drawable.ic_lock));
                 layout.setHeaderText(R.string.lock_settings_picker_pattern_size_message);
 
                 // Remove the padding on the start of the header text.
-                if (isExpressiveStyle) {
+                if (ThemeHelper.shouldApplyGlifExpressiveStyle(getContext())) {
                     final LinearLayout headerLayout = layout.findManagedViewById(
                             com.google.android.setupdesign.R.id.sud_layout_header);
                     if (headerLayout != null) {
@@ -157,14 +146,6 @@ public class ChooseLockPatternSize extends SettingsActivity {
             } else {
                 return super.onCreateRecyclerView(inflater, parent, savedInstanceState);
             }
-        }
-
-        @Override
-        protected RecyclerView.Adapter onCreateAdapter(PreferenceScreen preferenceScreen) {
-            if (ThemeHelper.shouldApplyGlifExpressiveStyle(requireContext())) {
-                return new PreferenceAdapterInSuw(preferenceScreen);
-            }
-            return super.onCreateAdapter(preferenceScreen);
         }
 
         @Override
