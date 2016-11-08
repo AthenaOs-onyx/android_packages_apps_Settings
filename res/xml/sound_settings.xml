@@ -214,8 +214,7 @@
         <!-- Custom charging sounds -->
         <lineageos.preference.LineagePartsPreference
             android:key="charging_sounds_settings"
-            android:order="-39"
-            settings:replacesKey="charging_sounds_enabled"
+            settings:replacesKey="charging_sounds"
             settings:requiresConfig="@bool/config_show_charging_sounds" />
 
         <!-- Docking sounds -->
