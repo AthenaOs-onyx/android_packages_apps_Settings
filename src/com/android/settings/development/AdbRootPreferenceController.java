@@ -16,7 +16,7 @@
 
 package com.android.settings.development;
 
-import android.adb.AdbRootService;
+import android.adb.ADBRootService;
 import android.content.Context;
 import android.os.UserManager;
 
@@ -34,13 +34,13 @@ public class AdbRootPreferenceController extends DeveloperOptionsPreferenceContr
     private static final String TAG = "AdbRootPreferenceController";
     private static final String PREF_KEY = "enable_adb_root";
 
-    private final AdbRootService mAdbRootService;
+    private final ADBRootService mADBRootService;
 
     public AdbRootPreferenceController(Context context,
             DevelopmentSettingsDashboardFragment fragment) {
         super(context);
 
-        mAdbRootService = new AdbRootService();
+        mADBRootService = new ADBRootService();
     }
 
     @Override
@@ -50,14 +50,14 @@ public class AdbRootPreferenceController extends DeveloperOptionsPreferenceContr
 
     @Override
     public boolean isAvailable() {
-        return mAdbRootService.isSupported();
+        return mADBRootService.isSupported();
     }
 
     @Override
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
 
-        ((SwitchPreferenceCompat) mPreference).setChecked(mAdbRootService.getEnabled());
+        ((SwitchPreferenceCompat) mPreference).setChecked(mADBRootService.getEnabled());
 
         if (!isAdminUser()) {
             mPreference.setEnabled(false);
@@ -67,7 +67,7 @@ public class AdbRootPreferenceController extends DeveloperOptionsPreferenceContr
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         final boolean rootEnabled = (Boolean) newValue;
-        mAdbRootService.setEnabled(rootEnabled);
+        mADBRootService.setEnabled(rootEnabled);
         return true;
     }
 
@@ -75,7 +75,7 @@ public class AdbRootPreferenceController extends DeveloperOptionsPreferenceContr
     protected void onDeveloperOptionsSwitchDisabled() {
         super.onDeveloperOptionsSwitchDisabled();
 
-        mAdbRootService.setEnabled(false);
+        mADBRootService.setEnabled(false);
         ((SwitchPreferenceCompat) mPreference).setChecked(false);
     }
 
