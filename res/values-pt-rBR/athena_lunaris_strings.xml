@@ -52,4 +52,8 @@
     <string name="play_store_detach_no_apps">Nenhum app encontrado</string>
     <string name="play_store_detach_footer">Os apps selecionados ficam ocultos na Google Play Store, então não aparecem nas atualizações nem na atualização automática. Se a Play Store já estiver aberta, reabra-a para aplicar as mudanças.</string>
     <string name="play_store_detach_save_failed">Não foi possível salvar a seleção de apps</string>
+
+    <!-- Application downgrade -->
+    <string name="app_downgrade_title">Permitir downgrade de apps</string>
+    <string name="app_downgrade_summary">Permite instalar versões mais antigas de apps. Isso pode causar travamentos e corrupção de dados.</string>
 </resources>

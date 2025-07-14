@@ -52,4 +52,8 @@
     <string name="play_store_detach_no_apps">No apps found</string>
     <string name="play_store_detach_footer">Selected apps are hidden from Google Play Store so they will not appear in updates or auto-update. Reopen Play Store if it is already running for changes to take effect.</string>
     <string name="play_store_detach_save_failed">Could not save app selection</string>
+
+    <!-- Application downgrade -->
+    <string name="app_downgrade_title">Allow app downgrade</string>
+    <string name="app_downgrade_summary">This allows you to downgrade applications. Note that this may lead to crashes and data corruption.</string>
 </resources>

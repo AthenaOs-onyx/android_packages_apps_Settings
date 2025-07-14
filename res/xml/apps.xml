@@ -174,4 +174,11 @@
         android:fragment="com.android.settings.applications.playstore.PlayStoreDetachSettings"
         settings:controller="com.android.settings.applications.playstore.PlayStoreDetachPreferenceController" />
 
+    <!-- Application downgrade -->
+    <lineageos.preference.GlobalSettingSwitchPreference
+        android:key="pm_downgrade_allowed"
+        android:title="@string/app_downgrade_title"
+        android:summary="@string/app_downgrade_summary"
+        android:defaultValue="false" />
+
 </PreferenceScreen>
