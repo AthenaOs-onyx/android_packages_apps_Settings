@@ -56,4 +56,12 @@
     <!-- Application downgrade -->
     <string name="app_downgrade_title">Permitir downgrade de apps</string>
     <string name="app_downgrade_summary">Permite instalar versões mais antigas de apps. Isso pode causar travamentos e corrupção de dados.</string>
+
+    <!-- In-display fingerprint icon and animation -->
+    <string name="udfps_icon_picker_title">Ícone da impressão digital</string>
+    <string name="udfps_icon_picker_summary">Escolha o ícone mostrado sobre o sensor de impressão digital na tela</string>
+    <string name="udfps_icon_default">Anel brilhante</string>
+    <string name="udfps_recog_animation_effect_title">Animação da impressão digital</string>
+    <string name="udfps_recog_animation_effect_summary">Escolha a animação exibida enquanto a impressão digital é reconhecida</string>
+    <string name="udfps_animation_none">Nenhuma</string>
 </resources>

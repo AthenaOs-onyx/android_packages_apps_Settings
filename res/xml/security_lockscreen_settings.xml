@@ -101,6 +101,21 @@
             android:title="@string/lockscreen_dark_status_bar_title"
             android:summary="@string/lockscreen_dark_status_bar_summary"
             android:defaultValue="false" />
+
+        <!-- In-display fingerprint icon and animation -->
+        <Preference
+            android:key="udfps_icon_picker"
+            android:title="@string/udfps_icon_picker_title"
+            android:summary="@string/udfps_icon_picker_summary"
+            android:fragment="com.android.settings.biometrics.fingerprint.udfps.UdfpsIconPicker"
+            settings:controller="com.android.settings.biometrics.fingerprint.udfps.UdfpsIconPreferenceController" />
+
+        <Preference
+            android:key="udfps_recognizing_animation"
+            android:title="@string/udfps_recog_animation_effect_title"
+            android:summary="@string/udfps_recog_animation_effect_summary"
+            android:fragment="com.android.settings.biometrics.fingerprint.udfps.UdfpsAnimationPicker"
+            settings:controller="com.android.settings.biometrics.fingerprint.udfps.UdfpsAnimationPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory
