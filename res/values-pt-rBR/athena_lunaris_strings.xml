@@ -34,4 +34,11 @@
     <string name="dialog_blur_section_title">Caixas de diálogo e avisos</string>
     <string name="dialog_blur_title">Desfoque de caixas de diálogo e avisos</string>
     <string name="dialog_blur_summary">Desfocar o fundo das caixas de diálogo e avisos (toasts) do sistema</string>
+
+    <!-- Smart Pixels -->
+    <string name="smart_pixels_warning_text">Smart Pixels é um recurso de economia de energia. Dependendo de quantos pixels você decidir desligar, pode haver melhora na duração da bateria. Em alguns casos, isso pode deixar áreas da tela touchscreen sem resposta</string>
+    <string name="smart_pixels_title">Smart Pixels</string>
+    <string name="smart_pixels_summary">Economize bateria desligando pixels extras</string>
+    <string name="smart_pixels_enable_title">Ativar Smart Pixels</string>
+    <string name="smart_pixels_percent">Porcentagem de pixels a desativar</string>
 </resources>
