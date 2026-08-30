@@ -34,7 +34,6 @@ import android.util.TypedValue;
 import android.view.Display;
 import android.view.DisplayInfo;
 import android.view.Gravity;
-import android.view.LayoutInflater;
 import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
@@ -49,7 +48,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.ColorInt;
-import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
 
@@ -106,16 +104,6 @@ public class UdfpsEnrollEnrollingView extends GlifLayout {
         super.onFinishInflate();
         mHeaderView = findViewById(com.google.android.setupdesign.R.id.sud_landscape_header_area);
         mUdfpsEnrollView = findViewById(R.id.udfps_animation_view);
-    }
-
-    @Override
-    protected View onInflateTemplate(LayoutInflater inflater, @LayoutRes int template) {
-        final Configuration config = inflater.getContext().getResources().getConfiguration();
-        if (Flags.enrollLayoutTruncateImprovement()
-                && config.orientation == Configuration.ORIENTATION_PORTRAIT) {
-            template = R.layout.biometrics_glif_compact;
-        }
-        return super.onInflateTemplate(inflater, template);
     }
 
     void setDecreasePadding(int decreasePadding) {
