@@ -22,6 +22,7 @@ import com.android.settings.MainClear;
 import com.android.settings.MainClearConfirm;
 import com.android.settings.ResetNetwork;
 import com.android.settings.Settings;
+import com.android.settings.Settings.ScreenRefreshRateActivity;
 import com.android.settings.TestingSettings;
 import com.android.settings.TrustedCredentialsSettings;
 import com.android.settings.accessibility.AccessibilityDetailsSettingsFragment;
@@ -224,6 +225,11 @@ import com.android.settings.wifi.details.WifiNetworkDetailsFragment;
 import com.android.settings.wifi.p2p.WifiP2pSettings;
 import com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2;
 import com.android.settings.wifi.tether.WifiTetherSettings;
+import com.google.android.settings.simplemode.SimpleModeSettingsFragment;
+
+import org.derpfest.settings.display.refreshrate.ScreenRefreshRateFragment;
+
+import org.derpfest.customizations.DerpFestCustomizations;
 
 public class SettingsGateway {
 
@@ -281,6 +287,7 @@ public class SettingsGateway {
             DeviceAdminSettings.class.getName(),
             AccessibilityDetailsSettingsFragment.class.getName(),
             AccessibilitySettings.class.getName(),
+            SimpleModeSettingsFragment.class.getName(),
             AccessibilitySettingsForSetupWizard.class.getName(),
             EditShortcutsPreferenceFragment.class.getName(),
             TextReadingPreferenceFragment.class.getName(),
@@ -432,12 +439,14 @@ public class SettingsGateway {
             SystemLocalePickerFragment.class.getName(),
             AppLocalePickerFragment.class.getName(),
             SupervisionDashboardFragment.class.getName(),
+            DerpFestCustomizations.class.getName(),
             SummarizationPreferenceFragment.class.getName(),
             SafetyCenterFragment.class.getName(),
             SafetyCenterQsFragment.class.getName(),
             AppLockSettings.class.getName(),
             RunningServices.class.getName(),
             PrivateDnsSettings.class.getName(),
+            ScreenRefreshRateFragment.class.getName(),
     };
 
     public static final String[] SETTINGS_FOR_RESTRICTED = {
@@ -485,7 +494,9 @@ public class SettingsGateway {
             Settings.MemtagPageActivity.class.getName(),
             Settings.NavigationModeSettingsActivity.class.getName(),
             Settings.ShadeSettingsActivity.class.getName(),
+            Settings.DerpFestCustomizationsActivity.class.getName(),
             Settings.DevRunningServicesActivity.class.getName(),
             Settings.PrivateDnsSettingsActivity.class.getName(),
+            Settings.ScreenRefreshRateActivity.class.getName(),
     };
 }
