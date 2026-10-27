@@ -42,6 +42,20 @@
          Example: If device reports 4000uAh instead of 4000mAh, set this to 1 -->
     <integer name="config_battery_divider" translatable="false">1000</integer>
 
+    <!-- Whether Settings should open a separate camera preview during face enrollment -->
+    <bool name="config_face_enroll_hal_owns_camera">false</bool>
+
+    <!-- HAL-owned face preview size, must match a supported camera size -->
+    <integer name="face_preview_width">1080</integer>
+    <integer name="face_preview_height">1080</integer>
+
+    <!-- Whether the face HAL supports the require attention feature -->
+    <bool name="config_face_attention_supported">true</bool>
+
+    <!-- Descriptors of game controllers to hide from GameControllerListFragment. -->
+    <string-array name="config_hidden_game_controller_descriptors" translatable="false">
+    </string-array>
+
     <!-- ComponentName to launch a vendor-specific enrollment activity if available -->
     <string name="config_face_enroll">com.android.settings/com.google.android.settings.biometrics.face.FaceEnrollActivityDirector</string>
 
@@ -53,4 +67,11 @@
 
     <!-- Face enroll finish text -->
     <string name="security_settings_face_enroll_finish_description_with_bp">Now you can use your face to unlock your phone or verify it’s you, like when you sign in to apps or approve a purchase</string>
+
+    <!-- Whether the display size preference should allow separate DPI settings for each display
+         on foldables by having the display size slider only affect the default display. -->
+    <bool name="config_independent_display_dpi_setting">false</bool>
+
+    <!-- Show edge grip suppression width option -->
+    <bool name="config_supportEdgeGripSuppression" translatable="false">false</bool>
 </resources>
