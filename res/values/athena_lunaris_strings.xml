@@ -29,4 +29,9 @@
     <!-- Lock screen dark status bar -->
     <string name="lockscreen_dark_status_bar_title">Dark status bar</string>
     <string name="lockscreen_dark_status_bar_summary">Always use dark status bar icons on the lock screen</string>
+
+    <!-- Dialog and toast blur -->
+    <string name="dialog_blur_section_title">Dialogs and Toasts</string>
+    <string name="dialog_blur_title">Dialog and toast blur</string>
+    <string name="dialog_blur_summary">Blur the background of system dialogs and toasts</string>
 </resources>

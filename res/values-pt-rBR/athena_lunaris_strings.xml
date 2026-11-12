@@ -29,4 +29,9 @@
     <!-- Lock screen dark status bar -->
     <string name="lockscreen_dark_status_bar_title">Barra de status escura</string>
     <string name="lockscreen_dark_status_bar_summary">Sempre usar ícones escuros na barra de status da tela de bloqueio</string>
+
+    <!-- Dialog and toast blur -->
+    <string name="dialog_blur_section_title">Caixas de diálogo e avisos</string>
+    <string name="dialog_blur_title">Desfoque de caixas de diálogo e avisos</string>
+    <string name="dialog_blur_summary">Desfocar o fundo das caixas de diálogo e avisos (toasts) do sistema</string>
 </resources>
