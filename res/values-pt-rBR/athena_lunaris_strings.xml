@@ -25,4 +25,8 @@
     <string name="adaptive_playback_timeout_10_min_summary">Ativada (10 minutos)</string>
     <string name="adaptive_playback_disabled_summary">Desativada</string>
     <string name="adaptive_playback_screen_title">Reprodução adaptativa</string>
+
+    <!-- Lock screen dark status bar -->
+    <string name="lockscreen_dark_status_bar_title">Barra de status escura</string>
+    <string name="lockscreen_dark_status_bar_summary">Sempre usar ícones escuros na barra de status da tela de bloqueio</string>
 </resources>

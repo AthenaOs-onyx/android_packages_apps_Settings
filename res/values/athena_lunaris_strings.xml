@@ -25,4 +25,8 @@
     <string name="adaptive_playback_timeout_10_min_summary">On (10 minutes)</string>
     <string name="adaptive_playback_disabled_summary">Off</string>
     <string name="adaptive_playback_screen_title">Adaptive playback</string>
+
+    <!-- Lock screen dark status bar -->
+    <string name="lockscreen_dark_status_bar_title">Dark status bar</string>
+    <string name="lockscreen_dark_status_bar_summary">Always use dark status bar icons on the lock screen</string>
 </resources>
