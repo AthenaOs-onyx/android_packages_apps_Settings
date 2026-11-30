@@ -28,7 +28,7 @@ import com.android.settings.core.PreferenceControllerMixin;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.widget.MainSwitchPreference;
 
-import org.derpfest.support.preferences.SecureSettingSwitchPreference;
+import org.zeroone.support.preferences.SecureSettingSwitchPreference;
 
 public class PickupGestureInsidePreferenceController extends AbstractPreferenceController
         implements PreferenceControllerMixin, CompoundButton.OnCheckedChangeListener {

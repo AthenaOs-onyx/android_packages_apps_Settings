@@ -31,7 +31,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.core.PreferenceControllerMixin;
 import com.android.settings.notification.NotificationBackend;
 import com.android.settingslib.RestrictedSwitchPreference;
-import org.derpfest.support.preferences.ProperSeekBarPreference;
+import org.zeroone.support.preferences.ProperSeekBarPreference;
 
 public class CustomVibrationPreferenceController extends NotificationPreferenceController
         implements PreferenceControllerMixin, Preference.OnPreferenceChangeListener {

@@ -87,7 +87,6 @@ import com.android.settings.core.SubSettingLauncher
 import com.android.settings.deviceinfo.StorageDashboardFragment
 import com.android.settings.deviceinfo.aboutphone.AboutDevice
 import com.android.settings.fuelgauge.batteryusage.PowerUsageSummary
-import org.zeroone.customizations.ZeroOneCustomizations
 import org.zeroone.customizations.compose.components.Haptic
 import org.zeroone.customizations.compose.components.rememberHaptic
 import org.zeroone.customizations.compose.components.squishable
@@ -280,7 +279,7 @@ fun ZeroOneHomepageDashboard(modifier: Modifier = Modifier) {
                     modifier = Modifier.weight(1f),
                     onClick = {
                         haptic(Haptic.CLICK)
-                        launchSubSetting(context, ZeroOneCustomizations::class.java.name)
+                        context.startActivity(ZeroOneHubLink.intent(null))
                     },
                 )
                 QuickBentoTile(
@@ -352,7 +351,7 @@ fun ZeroOneHomepageDashboard(modifier: Modifier = Modifier) {
                     modifier = Modifier.weight(1.35f),
                     onClick = {
                         haptic(Haptic.CLICK)
-                        launchSubSetting(context, "org.zeroone.customizations.fragment.QS")
+                        context.startActivity(ZeroOneHubLink.intent("feature/qs"))
                     },
                 )
                 QuickActionPill(
@@ -381,7 +380,7 @@ fun ZeroOneHomepageDashboard(modifier: Modifier = Modifier) {
                     modifier = Modifier.weight(0.95f),
                     onClick = {
                         haptic(Haptic.CLICK)
-                        launchSubSetting(context, "org.zeroone.customizations.fragment.MonetSettings")
+                        context.startActivity(ZeroOneHubLink.intent(null))
                     },
                 )
             }

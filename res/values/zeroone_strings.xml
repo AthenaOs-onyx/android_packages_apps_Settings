@@ -12,4 +12,6 @@
     <!-- Settings homepage: the entry that opens ZeroOne Hub -->
     <string name="zeroone_hub_title">ZeroOne Hub</string>
     <string name="zeroone_hub_summary">Customization, Play Integrity, boot animation</string>
+    <string name="zeroone_state_on">On</string>
+    <string name="zeroone_state_off">Off</string>
 </resources>

@@ -157,7 +157,7 @@
         </Preference>
     </PreferenceCategory>
 
-    <org.derpfest.support.preferences.SystemSettingListPreference
+    <org.zeroone.support.preferences.SystemSettingListPreference
         android:key="transient_task_mode"
         android:title="@string/transient_task_mode_title"
         android:summary="@string/transient_task_mode_summary"

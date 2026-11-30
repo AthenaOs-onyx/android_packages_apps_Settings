@@ -167,11 +167,7 @@ public class DerpFestSuggestionProvider {
 
     private static Intent createWelcomeIntent(Context context) {
         try {
-            Intent intent = new SubSettingLauncher(context)
-                    .setDestination("org.derpfest.customizations.DerpFestCustomizations")
-                    .setTitleRes(R.string.derpfest_suggestion_customizations_title)
-                    .setSourceMetricsCategory(0)
-                    .toIntent();
+            Intent intent = org.zeroone.settings.ZeroOneHubLink.intent(null);
             if (context.getPackageManager().resolveActivity(intent,
                     android.content.pm.PackageManager.MATCH_DEFAULT_ONLY) != null) {
                 return intent;
@@ -277,11 +273,7 @@ public class DerpFestSuggestionProvider {
 
     private static Intent createCustomizationsIntent(Context context) {
         try {
-            Intent intent = new SubSettingLauncher(context)
-                    .setDestination("org.derpfest.customizations.DerpFestCustomizations")
-                    .setTitleRes(R.string.derpfest_suggestion_customizations_title)
-                    .setSourceMetricsCategory(0)
-                    .toIntent();
+            Intent intent = org.zeroone.settings.ZeroOneHubLink.intent(null);
             if (context.getPackageManager().resolveActivity(intent,
                     android.content.pm.PackageManager.MATCH_DEFAULT_ONLY) != null) {
                 return intent;
@@ -294,11 +286,7 @@ public class DerpFestSuggestionProvider {
 
     private static Intent createSpoofingIntent(Context context) {
         try {
-            Intent intent = new SubSettingLauncher(context)
-                    .setDestination("org.derpfest.customizations.fragment.Spoofing")
-                    .setTitleRes(R.string.derpfest_suggestion_spoofing_title)
-                    .setSourceMetricsCategory(0)
-                    .toIntent();
+            Intent intent = org.zeroone.settings.ZeroOneHubLink.intent("integrity");
             if (context.getPackageManager().resolveActivity(intent,
                     android.content.pm.PackageManager.MATCH_DEFAULT_ONLY) != null) {
                 return intent;

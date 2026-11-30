@@ -215,7 +215,7 @@
 
         <!-- Live Caption -110 and Now Playing -105-->
 
-        <org.derpfest.support.preferences.SystemSettingSwitchPreference
+        <org.zeroone.support.preferences.SystemSettingSwitchPreference
             android:key="show_app_volume"
             android:title="@string/app_volume_title"
             android:summary="@string/app_volume_summary"
@@ -223,7 +223,7 @@
             android:order="-109"/>
 
         <!-- Multi Audio Focus -->
-        <org.derpfest.support.preferences.SystemSettingSwitchPreference
+        <org.zeroone.support.preferences.SystemSettingSwitchPreference
             android:key="multi_audio_focus_enabled"
             android:title="@string/multi_audio_focus_title"
             android:summary="@string/multi_audio_focus_summary"

@@ -70,11 +70,7 @@ public class ShadePanelsSuggestionsController extends BasePreferenceController {
 
     private Intent createQsIntent(Context context) {
         try {
-            Intent intent = new SubSettingLauncher(context)
-                    .setDestination("org.derpfest.customizations.fragment.QS")
-                    .setTitleRes(R.string.qs_title)
-                    .setSourceMetricsCategory(0)
-                    .toIntent();
+            Intent intent = org.zeroone.settings.ZeroOneHubLink.intent("feature/qs");
             if (intent.resolveActivity(context.getPackageManager()) != null) {
                 return intent;
             }

@@ -229,8 +229,6 @@ import com.google.android.settings.simplemode.SimpleModeSettingsFragment;
 
 import org.derpfest.settings.display.refreshrate.ScreenRefreshRateFragment;
 
-import org.derpfest.customizations.DerpFestCustomizations;
-import org.derpfest.customizations.fragment.HeadsUpSettings;
 
 public class SettingsGateway {
 
@@ -440,7 +438,6 @@ public class SettingsGateway {
             SystemLocalePickerFragment.class.getName(),
             AppLocalePickerFragment.class.getName(),
             SupervisionDashboardFragment.class.getName(),
-            DerpFestCustomizations.class.getName(),
             SummarizationPreferenceFragment.class.getName(),
             SafetyCenterFragment.class.getName(),
             SafetyCenterQsFragment.class.getName(),
@@ -448,7 +445,6 @@ public class SettingsGateway {
             RunningServices.class.getName(),
             PrivateDnsSettings.class.getName(),
             ScreenRefreshRateFragment.class.getName(),
-            HeadsUpSettings.class.getName(),
     };
 
     public static final String[] SETTINGS_FOR_RESTRICTED = {
@@ -496,7 +492,6 @@ public class SettingsGateway {
             Settings.MemtagPageActivity.class.getName(),
             Settings.NavigationModeSettingsActivity.class.getName(),
             Settings.ShadeSettingsActivity.class.getName(),
-            Settings.DerpFestCustomizationsActivity.class.getName(),
             Settings.DevRunningServicesActivity.class.getName(),
             Settings.PrivateDnsSettingsActivity.class.getName(),
             Settings.ScreenRefreshRateActivity.class.getName(),

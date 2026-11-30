@@ -115,13 +115,7 @@ public class SystemSuggestionsController extends BasePreferenceController {
     private Intent createSpoofingIntent(Context context) {
         try {
             // Use SubSettingLauncher to create an Intent that loads spoofing fragment
-            Intent intent = new SubSettingLauncher(context)
-                    .setDestination("org.derpfest.customizations.fragment.Spoofing")
-                    .setTitleRes("org.derpfest.customizations", 
-                            context.getResources().getIdentifier("spoofing_title", "string", 
-                                    "org.derpfest.customizations"))
-                    .setSourceMetricsCategory(0)
-                    .toIntent();
+            Intent intent = org.zeroone.settings.ZeroOneHubLink.intent("integrity");
             // Verify the intent can be resolved
             if (context.getPackageManager().resolveActivity(intent,
                     android.content.pm.PackageManager.MATCH_DEFAULT_ONLY) != null) {
