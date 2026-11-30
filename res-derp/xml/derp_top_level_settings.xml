@@ -59,13 +59,13 @@
         android:icon="@drawable/ic_settings_wallpaper_filled"
         android:layout="@layout/zeroone_category_chip">
         <com.android.settings.widget.HomepagePreference
-            android:fragment="org.derpfest.customizations.DerpFestCustomizations"
-            android:icon="@drawable/ic_homepage_derpfest"
-            android:key="top_level_derpfest"
+            android:icon="@drawable/ic_homepage_zeroone_hub"
+            android:key="top_level_zeroone_hub"
             android:order="-160"
-            android:title="@string/derpfest_customizations_title"
-            settings:highlightableMenuKey="@string/menu_key_derpfest"
-            settings:controller="org.derpfest.customizations.TopLevelDerpFestCustomizationsPreferenceController"/>
+            android:title="@string/zeroone_hub_title"
+            android:summary="@string/zeroone_hub_summary">
+            <intent android:action="org.zeroone.hub.OPEN" />
+        </com.android.settings.widget.HomepagePreference>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.DisplaySettings"

@@ -9,4 +9,7 @@
     <!-- About phone: the ZeroOne version (the Android version, no minor numbers) and the build
          date that tells rolling builds apart. [CHAR LIMIT=NONE] -->
     <string name="zeroone_version_summary"><xliff:g id="version" example="17">%1$s</xliff:g> · <xliff:g id="build_date" example="30 November 2026">%2$s</xliff:g></string>
+    <!-- Settings homepage: the entry that opens ZeroOne Hub -->
+    <string name="zeroone_hub_title">ZeroOne Hub</string>
+    <string name="zeroone_hub_summary">Customization, Play Integrity, boot animation</string>
 </resources>
