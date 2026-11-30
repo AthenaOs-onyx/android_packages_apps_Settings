@@ -228,12 +228,12 @@ class BlurSettings : Fragment() {
                 // 1. Master Glass & Blur Card
                 item {
                     SettingsCard(
-                        title = stringResource(R.string.df_blur_controls_title),
+                        title = stringResource(R.string.zeroone_blur_controls_title),
                         icon = Icons.Rounded.BlurOn,
                         trailing = if (blursEnabled && hasCustomValues) {
                             {
                                 StatusChip(
-                                    label = stringResource(R.string.df_blur_reset),
+                                    label = stringResource(R.string.zeroone_blur_reset),
                                     icon = Icons.Rounded.Refresh,
                                     onHero = false,
                                     onClick = {
@@ -278,7 +278,7 @@ class BlurSettings : Fragment() {
                 // 2. Notification Shade Card
                 item {
                     SettingsCard(
-                        title = stringResource(R.string.df_blur_section_shade),
+                        title = stringResource(R.string.zeroone_blur_section_shade),
                         icon = Icons.Rounded.DashboardCustomize,
                     ) {
                         SettingSlider(
@@ -301,7 +301,7 @@ class BlurSettings : Fragment() {
                         )
 
                         SettingSlider(
-                            title = stringResource(R.string.df_blur_opacity_title),
+                            title = stringResource(R.string.zeroone_blur_opacity_title),
                             value = if (shadeOpacity < 0) DEFAULT_SHADE_OPACITY_UI else shadeOpacity,
                             min = 0,
                             max = 100,
@@ -309,8 +309,8 @@ class BlurSettings : Fragment() {
                             continuous = true,
                             enabled = blursEnabled,
                             valueLabel = { pct ->
-                                if (shadeOpacity < 0) stringResource(R.string.df_blur_opacity_default)
-                                else stringResource(R.string.df_blur_opacity_value, pct)
+                                if (shadeOpacity < 0) stringResource(R.string.zeroone_blur_opacity_default)
+                                else stringResource(R.string.zeroone_blur_opacity_value, pct)
                             },
                             onValueChange = { shadeOpacity = it },
                             onValueChangeFinished = { finalPct ->
@@ -328,7 +328,7 @@ class BlurSettings : Fragment() {
                 item {
                     val headsUpControlsEnabled = blursEnabled && headsUpBlur
                     SettingsCard(
-                        title = stringResource(R.string.df_blur_section_headsup),
+                        title = stringResource(R.string.zeroone_blur_section_headsup),
                         icon = Icons.Rounded.NotificationsActive,
                     ) {
                         SettingSwitch(
@@ -348,7 +348,7 @@ class BlurSettings : Fragment() {
                         )
 
                         SettingSlider(
-                            title = stringResource(R.string.df_blur_headsup_intensity_title),
+                            title = stringResource(R.string.zeroone_blur_headsup_intensity_title),
                             value = headsUpIntensity,
                             min = MIN_BLUR_INTENSITY,
                             max = MAX_BLUR_INTENSITY,
@@ -367,7 +367,7 @@ class BlurSettings : Fragment() {
                         )
 
                         SettingSlider(
-                            title = stringResource(R.string.df_blur_opacity_title),
+                            title = stringResource(R.string.zeroone_blur_opacity_title),
                             value = if (headsUpOpacity < 0) DEFAULT_HEADSUP_OPACITY_UI else headsUpOpacity,
                             min = 0,
                             max = 100,
@@ -375,8 +375,8 @@ class BlurSettings : Fragment() {
                             continuous = true,
                             enabled = headsUpControlsEnabled,
                             valueLabel = { pct ->
-                                if (headsUpOpacity < 0) stringResource(R.string.df_blur_opacity_default)
-                                else stringResource(R.string.df_blur_opacity_value, pct)
+                                if (headsUpOpacity < 0) stringResource(R.string.zeroone_blur_opacity_default)
+                                else stringResource(R.string.zeroone_blur_opacity_value, pct)
                             },
                             onValueChange = { headsUpOpacity = it },
                             onValueChangeFinished = { finalPct ->
@@ -393,11 +393,11 @@ class BlurSettings : Fragment() {
                 // 4. Volume Panel Card
                 item {
                     SettingsCard(
-                        title = stringResource(R.string.df_blur_section_volume),
+                        title = stringResource(R.string.zeroone_blur_section_volume),
                         icon = Icons.Rounded.VolumeUp,
                     ) {
                         SettingSlider(
-                            title = stringResource(R.string.df_blur_volume_intensity_title),
+                            title = stringResource(R.string.zeroone_blur_volume_intensity_title),
                             value = volumeIntensity,
                             min = MIN_BLUR_INTENSITY,
                             max = MAX_BLUR_INTENSITY,
@@ -416,7 +416,7 @@ class BlurSettings : Fragment() {
                         )
 
                         SettingSlider(
-                            title = stringResource(R.string.df_blur_opacity_title),
+                            title = stringResource(R.string.zeroone_blur_opacity_title),
                             value = if (volumeOpacity < 0) DEFAULT_VOLUME_OPACITY_UI else volumeOpacity,
                             min = 0,
                             max = 100,
@@ -424,8 +424,8 @@ class BlurSettings : Fragment() {
                             continuous = true,
                             enabled = blursEnabled,
                             valueLabel = { pct ->
-                                if (volumeOpacity < 0) stringResource(R.string.df_blur_opacity_default)
-                                else stringResource(R.string.df_blur_opacity_value, pct)
+                                if (volumeOpacity < 0) stringResource(R.string.zeroone_blur_opacity_default)
+                                else stringResource(R.string.zeroone_blur_opacity_value, pct)
                             },
                             onValueChange = { volumeOpacity = it },
                             onValueChangeFinished = { finalPct ->
@@ -438,7 +438,7 @@ class BlurSettings : Fragment() {
                         )
 
                         Text(
-                            text = stringResource(R.string.df_blur_volume_zero_note),
+                            text = stringResource(R.string.zeroone_blur_volume_zero_note),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 4.dp),
@@ -718,7 +718,7 @@ class BlurSettings : Fragment() {
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = stringResource(R.string.df_blur_preview_headsup_title),
+                            text = stringResource(R.string.zeroone_blur_preview_headsup_title),
                             fontSize = 8.sp,
                             lineHeight = 9.sp,
                             fontWeight = FontWeight.Bold,
@@ -727,7 +727,7 @@ class BlurSettings : Fragment() {
                             overflow = TextOverflow.Ellipsis,
                         )
                         Text(
-                            text = stringResource(R.string.df_blur_preview_headsup_body),
+                            text = stringResource(R.string.zeroone_blur_preview_headsup_body),
                             fontSize = 7.sp,
                             lineHeight = 8.sp,
                             color = colors.onSurfaceVariant,

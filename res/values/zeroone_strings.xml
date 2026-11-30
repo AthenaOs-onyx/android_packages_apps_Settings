@@ -14,4 +14,19 @@
     <string name="zeroone_hub_summary">Customization, Play Integrity, boot animation</string>
     <string name="zeroone_state_on">On</string>
     <string name="zeroone_state_off">Off</string>
+
+    <!-- Blur settings page (display > blur) -->
+    <string name="zeroone_blur_controls_title">Glass &amp; Blur Controls</string>
+    <string name="zeroone_blur_reset">Reset</string>
+    <string name="zeroone_blur_preview_headsup_title">Message</string>
+    <string name="zeroone_blur_preview_headsup_body">Frosted heads-up preview</string>
+    <string name="zeroone_blur_section_shade">Notification Shade</string>
+    <string name="zeroone_blur_section_headsup">Heads-up Notifications</string>
+    <string name="zeroone_blur_section_volume">Volume Panel</string>
+    <string name="zeroone_blur_opacity_title">Background opacity</string>
+    <string name="zeroone_blur_opacity_default">Default</string>
+    <string name="zeroone_blur_opacity_value">%1$d%%</string>
+    <string name="zeroone_blur_headsup_intensity_title">Heads-up blur intensity</string>
+    <string name="zeroone_blur_volume_intensity_title">Volume panel blur intensity</string>
+    <string name="zeroone_blur_volume_zero_note">At 0%, volume panel blur is disabled over apps and games</string>
 </resources>
