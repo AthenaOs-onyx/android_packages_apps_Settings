@@ -20,7 +20,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.SystemClock;
-import android.os.SystemProperties;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.text.TextUtils;
@@ -41,12 +40,6 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
     private static final String TAG = "lineageVersionDialogCtrl";
     private static final int DELAY_TIMER_MILLIS = 500;
     private static final int ACTIVITY_TRIGGER_COUNT = 3;
-
-    private static final String KEY_LINEAGE_VERSION_PROP = "ro.lineage.version";
-
-    private static final String PLATLOGO_PACKAGE_NAME = "org.lineageos.lineageparts";
-    private static final String PLATLOGO_ACTIVITY_CLASS =
-            PLATLOGO_PACKAGE_NAME + ".logo.PlatLogoActivity";
 
     private final UserManager mUserManager;
     private final long[] mHits = new long[ACTIVITY_TRIGGER_COUNT];
@@ -77,8 +70,8 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
 
     @Override
     public CharSequence getSummary() {
-        return SystemProperties.get(KEY_LINEAGE_VERSION_PROP,
-                mContext.getString(R.string.unknown));
+        // ZeroOne: rolling release named by its build date
+        return ZeroOneVersion.getSummary(mContext);
     }
 
     @Override
@@ -101,8 +94,8 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
                 return true;
             }
 
-            final Intent intent = new Intent(Intent.ACTION_MAIN)
-                     .setClassName(PLATLOGO_PACKAGE_NAME, PLATLOGO_ACTIVITY_CLASS);
+            // ZeroOne: open ZeroOne Hub in place of LineageOS's logo
+            final Intent intent = ZeroOneVersion.hubIntent();
             try {
                 mContext.startActivity(intent);
             } catch (Exception e) {

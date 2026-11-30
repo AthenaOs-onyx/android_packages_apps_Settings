@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ZeroOne OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="zeroone_version_title">Versi ZeroOne</string>
+    <string name="zeroone_version_rolling">Rolling · <xliff:g id="build_date" example="30 November 2026">%1$s</xliff:g></string>
+</resources>
