@@ -183,4 +183,8 @@
     <string name="battery_maximum_capacity">Capacidade máxima</string>
     <string name="battery_maximum_capacity_summary">%1$d mAh (%2$d%%)</string>
     <string name="battery_maximum_capacity_not_available" translatable="false">@string/battery_cycle_count_not_available</string>
+    <string name="show_dev_already_cm">Não é necessário, você já ativou as configurações de desenvolvimento.</string>
+    <string name="face_enrolling_close_to_continue">Dobre o celular durante a configuração </string>
+    <string name="face_enrolling_close_to_continue_description">O celular deve estar dobrado para configurar ou usar o desbloqueio facial</string>
+    <string name="face_enrolling_do_it_later">Fazer depois</string>
 </resources>

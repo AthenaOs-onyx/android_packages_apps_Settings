@@ -73,4 +73,12 @@
 
     <!-- Show edge grip suppression width option -->
     <bool name="config_supportEdgeGripSuppression" translatable="false">false</bool>
+    <string-array name="config_ignored_backup_transports" translatable="false">
+        <item>com.android.localtransport/.LocalTransport</item>
+    </string-array>
+    <bool name="config_show_battery_info" translatable="false">true</bool>
+    <bool name="config_show_battery_cycle_count" translatable="false">false</bool>
+    <bool name="config_face_attention_supported">true</bool>
+    <string-array name="config_hidden_game_controller_descriptors" translatable="false">
+    </string-array>
 </resources>

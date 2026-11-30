@@ -329,4 +329,8 @@
     <color name="sc_materialColorOutline">@android:color/system_outline_light</color>
     <color name="sc_materialColorOutlineVariant">@android:color/system_outline_variant_light</color>
 
+    <color name="face_enroll_progress">#5c6bc0</color>
+    <color name="face_enroll_success">#4caf50</color>
+    <color name="face_enroll_warning">#ff9800</color>
+    <color name="face_enroll_error">#f44336</color>
 </resources>
