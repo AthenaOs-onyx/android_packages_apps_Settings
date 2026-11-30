@@ -22,7 +22,6 @@ import com.android.settings.MainClear;
 import com.android.settings.MainClearConfirm;
 import com.android.settings.ResetNetwork;
 import com.android.settings.Settings;
-import com.android.settings.Settings.ScreenRefreshRateActivity;
 import com.android.settings.TestingSettings;
 import com.android.settings.TrustedCredentialsSettings;
 import com.android.settings.accessibility.AccessibilityDetailsSettingsFragment;
@@ -227,7 +226,6 @@ import com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSetting
 import com.android.settings.wifi.tether.WifiTetherSettings;
 import com.google.android.settings.simplemode.SimpleModeSettingsFragment;
 
-import org.derpfest.settings.display.refreshrate.ScreenRefreshRateFragment;
 
 
 public class SettingsGateway {
@@ -444,7 +442,6 @@ public class SettingsGateway {
             AppLockSettings.class.getName(),
             RunningServices.class.getName(),
             PrivateDnsSettings.class.getName(),
-            ScreenRefreshRateFragment.class.getName(),
     };
 
     public static final String[] SETTINGS_FOR_RESTRICTED = {
@@ -494,6 +491,5 @@ public class SettingsGateway {
             Settings.ShadeSettingsActivity.class.getName(),
             Settings.DevRunningServicesActivity.class.getName(),
             Settings.PrivateDnsSettingsActivity.class.getName(),
-            Settings.ScreenRefreshRateActivity.class.getName(),
     };
 }
