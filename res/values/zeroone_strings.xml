@@ -29,4 +29,6 @@
     <string name="zeroone_blur_headsup_intensity_title">Heads-up blur intensity</string>
     <string name="zeroone_blur_volume_intensity_title">Volume panel blur intensity</string>
     <string name="zeroone_blur_volume_zero_note">At 0%, volume panel blur is disabled over apps and games</string>
+    <!-- Settings suggestions: the Quick Settings page of ZeroOne Hub -->
+    <string name="zeroone_qs_title">Quick Settings</string>
 </resources>

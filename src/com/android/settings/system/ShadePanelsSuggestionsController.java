@@ -60,7 +60,7 @@ public class ShadePanelsSuggestionsController extends BasePreferenceController {
         Intent qsIntent = createQsIntent(context);
         if (qsIntent != null) {
             suggestions.add(new SettingsSuggestionsPreference.SuggestionItem(
-                    context.getString(R.string.qs_title),
+                    context.getString(R.string.zeroone_qs_title),
                     qsIntent
             ));
         }
