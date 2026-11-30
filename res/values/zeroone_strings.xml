@@ -6,6 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- About phone: ZeroOne version row (in place of LineageOS's) -->
     <string name="zeroone_version_title">ZeroOne version</string>
-    <!-- About phone: ZeroOne has rolling releases, named by their build date. [CHAR LIMIT=NONE] -->
-    <string name="zeroone_version_rolling">Rolling · <xliff:g id="build_date" example="30 November 2026">%1$s</xliff:g></string>
+    <!-- About phone: the ZeroOne version (the Android version, no minor numbers) and the build
+         date that tells rolling builds apart. [CHAR LIMIT=NONE] -->
+    <string name="zeroone_version_summary"><xliff:g id="version" example="17">%1$s</xliff:g> · <xliff:g id="build_date" example="30 November 2026">%2$s</xliff:g></string>
 </resources>

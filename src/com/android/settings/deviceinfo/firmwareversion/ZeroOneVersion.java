@@ -15,8 +15,9 @@ import java.text.DateFormat;
 import java.util.Date;
 
 /**
- * The ZeroOne version shown in About phone. ZeroOne has rolling releases without version numbers:
- * a build is named by its build date (ro.build.date.utc).
+ * The ZeroOne version shown in About phone. ZeroOne is a rolling release: the version is the
+ * Android version (ro.zeroone.version, 17) with no minor numbers, and a build is told apart by
+ * its build date (ro.build.date.utc).
  */
 public final class ZeroOneVersion {
 
@@ -26,13 +27,14 @@ public final class ZeroOneVersion {
     private ZeroOneVersion() {}
 
     public static CharSequence getSummary(Context context) {
+        final String version = SystemProperties.get("ro.zeroone.version", "");
         final long utcSeconds = SystemProperties.getLong("ro.build.date.utc", 0);
-        if (utcSeconds <= 0) {
-            return context.getString(R.string.unknown);
+        if (version.isEmpty() || utcSeconds <= 0) {
+            return version.isEmpty() ? context.getString(R.string.unknown) : version;
         }
         final String date = DateFormat.getDateInstance(DateFormat.LONG)
                 .format(new Date(utcSeconds * 1000L));
-        return context.getString(R.string.zeroone_version_rolling, date);
+        return context.getString(R.string.zeroone_version_summary, version, date);
     }
 
     public static Intent hubIntent() {

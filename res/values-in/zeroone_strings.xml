@@ -5,5 +5,5 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="zeroone_version_title">Versi ZeroOne</string>
-    <string name="zeroone_version_rolling">Rolling · <xliff:g id="build_date" example="30 November 2026">%1$s</xliff:g></string>
+    <string name="zeroone_version_summary"><xliff:g id="version" example="17">%1$s</xliff:g> · <xliff:g id="build_date" example="30 November 2026">%2$s</xliff:g></string>
 </resources>
