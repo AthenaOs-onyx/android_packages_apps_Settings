@@ -26,7 +26,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.R;
 import com.android.settings.core.SliderPreferenceController;
 
-import org.zeroone.support.preferences.ProperSeekBarPreference;
+import org.derpfest.support.preferences.ProperSeekBarPreference;
 
 public class EdgeGripSuppressionPreferenceController extends SliderPreferenceController {
 

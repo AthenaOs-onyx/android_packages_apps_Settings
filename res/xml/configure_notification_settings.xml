@@ -141,7 +141,7 @@
         android:key="advanced_section_header"
         android:title="@string/advanced_section_header">
 
-	    <org.zeroone.support.preferences.SystemSettingSwitchPreference
+	    <org.derpfest.support.preferences.SystemSettingSwitchPreference
             android:key="notification_sound_vib_screen_on"
             android:title="@string/notification_sound_vib_screen_on_title"
             android:summary="@string/notification_sound_vib_screen_on_summary"
