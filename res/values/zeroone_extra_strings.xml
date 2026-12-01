@@ -26,10 +26,10 @@
     <string name="longpress_to_clipboard">Long-press to copy</string>
 
     <!-- DerpFest maintainer: empty by default; device trees overlay with maintainer name.
-         When empty, derpfest_maintainer_unofficial is shown (translatable). -->
+         When empty, zeroone_maintainer_unofficial is shown (translatable). -->
     <string name="derpfest_summary">Built by %s</string>
-    <string name="derpfest_maintainer"></string>
-    <string name="derpfest_maintainer_unofficial">Unofficial Maintainer</string>
+    <string name="zeroone_maintainer"></string>
+    <string name="zeroone_maintainer_unofficial">Unofficial Maintainer</string>
     <!-- Chip on the About phone header. Opens the changelog. -->
     <string name="derpfest_whats_new">What\'s new</string>
     <!-- TalkBack description for the About phone header when it opens the changelog.

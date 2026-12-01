@@ -17,7 +17,7 @@ import com.android.settings.core.BasePreferenceController;
 public class ZeroOneVersionPreferenceController extends BasePreferenceController {
 
     @VisibleForTesting
-    static final String DERPFEST_VERSION_PROPERTY = "ro.zeroone.version";
+    static final String ZEROONE_VERSION_PROPERTY = "ro.zeroone.version";
 
     public ZeroOneVersionPreferenceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
@@ -25,12 +25,12 @@ public class ZeroOneVersionPreferenceController extends BasePreferenceController
 
     @Override
     public int getAvailabilityStatus() {
-        return !TextUtils.isEmpty(SystemProperties.get(DERPFEST_VERSION_PROPERTY)) ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+        return !TextUtils.isEmpty(SystemProperties.get(ZEROONE_VERSION_PROPERTY)) ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
     }
 
     @Override
     public CharSequence getSummary() {
-        return SystemProperties.get(DERPFEST_VERSION_PROPERTY,
+        return SystemProperties.get(ZEROONE_VERSION_PROPERTY,
                 mContext.getString(R.string.device_info_default));
     }
 }

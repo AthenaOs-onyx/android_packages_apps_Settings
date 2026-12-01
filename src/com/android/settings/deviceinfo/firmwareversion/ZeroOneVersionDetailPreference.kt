@@ -40,7 +40,7 @@ class ZeroOneVersionDetailPreference :
     override fun getAvailabilityStability() = PreconditionStability.STABLE_UNTIL_APK_UPDATE
 
     override fun isAvailable(context: Context) =
-        SystemProperties.get(DERPFEST_VERSION_PROPERTY).isNotEmpty()
+        SystemProperties.get(ZEROONE_VERSION_PROPERTY).isNotEmpty()
 
     override fun bind(preference: androidx.preference.Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
@@ -49,12 +49,12 @@ class ZeroOneVersionDetailPreference :
 
     override fun getSummary(context: Context): CharSequence =
         SystemProperties.get(
-            DERPFEST_VERSION_PROPERTY,
+            ZEROONE_VERSION_PROPERTY,
             context.getString(R.string.device_info_default)
         )
 
     companion object {
-        const val DERPFEST_VERSION_PROPERTY: String = "ro.zeroone.version"
+        const val ZEROONE_VERSION_PROPERTY: String = "ro.zeroone.version"
     }
 }
 // LINT.ThenChange(ZeroOneVersionPreferenceController.java)

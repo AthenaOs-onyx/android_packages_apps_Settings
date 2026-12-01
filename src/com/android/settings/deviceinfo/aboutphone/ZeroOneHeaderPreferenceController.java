@@ -171,9 +171,9 @@ public class ZeroOneHeaderPreferenceController extends BasePreferenceController
     }
 
     private String getMaintainerLabel() {
-        String maintainer = mContext.getString(R.string.derpfest_maintainer);
+        String maintainer = mContext.getString(R.string.zeroone_maintainer);
         if (TextUtils.isEmpty(maintainer)) {
-            maintainer = mContext.getString(R.string.derpfest_maintainer_unofficial);
+            maintainer = mContext.getString(R.string.zeroone_maintainer_unofficial);
         }
         return String.format(mContext.getString(R.string.derpfest_summary), maintainer);
     }
