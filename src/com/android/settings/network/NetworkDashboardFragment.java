@@ -66,6 +66,16 @@ public class NetworkDashboardFragment extends DashboardFragment implements
     }
 
     @Override
+    public void onViewCreated(@NonNull android.view.View view,
+            @Nullable android.os.Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        if (getContext() != null) {
+            org.zeroone.settings.ZeroOneNetworkQuickTiles.attach(
+                    getContext(), getPreferenceScreen());
+        }
+    }
+
+    @Override
     public int getHelpResource() {
         return R.string.help_url_network_dashboard;
     }

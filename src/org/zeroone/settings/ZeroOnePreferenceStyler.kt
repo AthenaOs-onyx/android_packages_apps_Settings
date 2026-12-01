@@ -12,11 +12,10 @@ import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.LayerDrawable
-import android.view.Gravity
+import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.preference.Preference
@@ -26,22 +25,35 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.homepage.TopLevelSettings
-import com.android.settings.widget.HomepagePreference
+import com.android.settingslib.widget.FooterPreference
+import com.android.settingslib.widget.GroupSectionDividerMixin
+import com.android.settingslib.widget.LayoutPreference
 import com.android.settingslib.widget.MainSwitchPreference
+import com.android.settingslib.widget.SpacePreference
 import com.android.settingslib.widget.UntitledPreferenceCategory
 import com.android.settingslib.widget.theme.R as ThemeR
+import org.zeroone.support.expressive.ConnectedRowDrawable
+import org.zeroone.support.expressive.CookieBadgeDrawable
+import org.zeroone.support.expressive.GroupPosition
 
 /**
- * Lightweight, recycle-safe RecyclerView styler that unifies all Settings pages (homepage rows
- * and every XML sub-page) under ZeroOne OS's visual language without modifying individual screen XMLs.
+ * Recycle-safe Material 3 Expressive styler for all XML Settings category & sub-pages:
+ * - Connected group geometry (28 dp outer corners, 8 dp inner corners, 2 dp gaps)
+ * - Small uppercase expressive section labels
+ * - Scalloped cookie tonal icon badges (skipping full-color app/adaptive icons)
  */
 object ZeroOnePreferenceStyler {
-    private const val TAG_CHEVRON = "zeroone_trailing_chevron"
 
     private data class OrigTitleState(
         val typeface: Typeface?,
         val textColors: ColorStateList?,
-        val drawablePadding: Int,
+        val textSizePx: Float,
+        val letterSpacing: Float,
+        val allCaps: Boolean,
+        val padStart: Int,
+        val padTop: Int,
+        val padEnd: Int,
+        val padBottom: Int,
     )
 
     private data class OrigIconState(
@@ -59,11 +71,15 @@ object ZeroOnePreferenceStyler {
     fun attach(fragment: SettingsPreferenceFragment, recyclerView: RecyclerView?) {
         if (recyclerView == null) return
         val isHomepage = fragment is TopLevelSettings
+        if (isHomepage) return
+
+        // Remove default divider lines so connected-group 2 dp gaps stay crisp.
+        recyclerView.itemAnimator?.changeDuration = 120L
 
         recyclerView.addOnChildAttachStateChangeListener(
             object : RecyclerView.OnChildAttachStateChangeListener {
                 override fun onChildViewAttachedToWindow(view: View) {
-                    styleChild(recyclerView, view, isHomepage)
+                    styleChild(recyclerView, view)
                 }
 
                 override fun onChildViewDetachedFromWindow(view: View) = Unit
@@ -71,100 +87,120 @@ object ZeroOnePreferenceStyler {
         )
     }
 
-    private fun styleChild(recyclerView: RecyclerView, view: View, isHomepage: Boolean) {
+    private fun styleChild(recyclerView: RecyclerView, view: View) {
         val adapter = recyclerView.adapter as? PreferenceGroupAdapter ?: return
         val pos = recyclerView.getChildAdapterPosition(view)
         if (pos == RecyclerView.NO_POSITION || pos >= adapter.itemCount) return
         val pref = adapter.getItem(pos) ?: return
         val context = view.context
 
-        if (isHomepage) {
-            styleHomepageItem(context, view, pref)
-        } else {
-            styleSubPageItem(context, view, pref)
-        }
+        applyConnectedRowBackground(context, adapter, pos, pref, view)
+        styleCategoryTitle(context, pref, view)
+        styleIconBadge(context, pref, pos, view)
     }
 
-    private fun styleHomepageItem(context: Context, view: View, pref: Preference) {
-        if (pref is PreferenceCategory) return
-
-        val title = view.findViewById<TextView>(android.R.id.title)
-        title?.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-
-        // Add a subtle trailing chevron to HomepagePreference rows without active alert badges.
-        if (pref is HomepagePreference && view is LinearLayout &&
-            view.orientation == LinearLayout.HORIZONTAL
-        ) {
-            val alertFrame = view.findViewById<View>(R.id.alert_frame)
-            val alertVisible = alertFrame != null && alertFrame.visibility == View.VISIBLE
-            var chevron = view.findViewWithTag<ImageView>(TAG_CHEVRON)
-            if (chevron == null) {
-                val dp = { v: Int -> (v * context.resources.displayMetrics.density).toInt() }
-                chevron = ImageView(context).apply {
-                    tag = TAG_CHEVRON
-                    setImageResource(R.drawable.zeroone_chevron_right)
-                    alpha = 0.55f
-                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                    layoutParams = LinearLayout.LayoutParams(dp(18), dp(18)).apply {
-                        gravity = Gravity.CENTER_VERTICAL
-                        marginEnd = dp(14)
-                    }
-                }
-                view.addView(chevron)
-            }
-            chevron.visibility = if (alertVisible) View.GONE else View.VISIBLE
-        }
+    private fun isRowItem(pref: Preference?): Boolean {
+        if (pref == null) return false
+        if (pref is PreferenceCategory) return false
+        if (pref is GroupSectionDividerMixin) return false
+        if (pref is SpacePreference) return false
+        if (pref is LayoutPreference) return false
+        if (pref is MainSwitchPreference) return false
+        if (pref is FooterPreference) return false
+        return true
     }
 
-    private fun styleSubPageItem(context: Context, view: View, pref: Preference) {
-        val title = view.findViewById<TextView>(android.R.id.title)
+    private fun applyConnectedRowBackground(
+        context: Context,
+        adapter: PreferenceGroupAdapter,
+        pos: Int,
+        pref: Preference,
+        view: View,
+    ) {
+        if (!isRowItem(pref)) return
+        val prevIsRow = pos > 0 && isRowItem(adapter.getItem(pos - 1)) &&
+            adapter.getItem(pos - 1)?.parent === pref.parent
+        val nextIsRow = pos + 1 < adapter.itemCount && isRowItem(adapter.getItem(pos + 1)) &&
+            adapter.getItem(pos + 1)?.parent === pref.parent
 
-        // 1. Sub-page category headers: ZeroOne vertical accent bar + primary SemiBold label.
+        val groupPos = when {
+            !prevIsRow && !nextIsRow -> GroupPosition.SINGLE
+            !prevIsRow && nextIsRow -> GroupPosition.FIRST
+            prevIsRow && nextIsRow -> GroupPosition.MIDDLE
+            else -> GroupPosition.LAST
+        }
+
+        val surfaceColor = ContextCompat.getColor(
+            context,
+            ThemeR.color.settingslib_materialColorSurfaceBright,
+        )
+        val density = context.resources.displayMetrics.density
+        val padH = (30 * density).toInt()
+        val padV = (14 * density).toInt()
+        view.background = ConnectedRowDrawable.create(
+            context = context,
+            position = groupPos,
+            surfaceColor = surfaceColor,
+            horizontalInsetDp = 16f,
+            outerRadiusDp = 28f,
+            innerRadiusDp = 8f,
+            gapDp = 2f,
+        )
+        view.setPaddingRelative(padH, padV, padH, padV)
+    }
+
+    private fun styleCategoryTitle(context: Context, pref: Preference, view: View) {
+        val title = view.findViewById<TextView>(android.R.id.title) ?: return
         val isTitledCategory = pref is PreferenceCategory &&
             pref !is UntitledPreferenceCategory &&
             !pref.title.isNullOrBlank()
-        if (title != null) {
-            if (isTitledCategory) {
-                if (title.getTag(R.id.zeroone_tag_orig_title_state) == null) {
-                    title.setTag(
-                        R.id.zeroone_tag_orig_title_state,
-                        OrigTitleState(
-                            typeface = title.typeface,
-                            textColors = title.textColors,
-                            drawablePadding = title.compoundDrawablePadding,
-                        ),
-                    )
-                }
-                val dp = { v: Int -> (v * context.resources.displayMetrics.density).toInt() }
-                title.setCompoundDrawablesRelativeWithIntrinsicBounds(
-                    R.drawable.zeroone_section_bar,
-                    0,
-                    0,
-                    0,
+
+        if (isTitledCategory) {
+            if (title.getTag(R.id.zeroone_tag_orig_title_state) == null) {
+                title.setTag(
+                    R.id.zeroone_tag_orig_title_state,
+                    OrigTitleState(
+                        typeface = title.typeface,
+                        textColors = title.textColors,
+                        textSizePx = title.textSize,
+                        letterSpacing = title.letterSpacing,
+                        allCaps = title.isAllCaps,
+                        padStart = title.paddingStart,
+                        padTop = title.paddingTop,
+                        padEnd = title.paddingEnd,
+                        padBottom = title.paddingBottom,
+                    ),
                 )
-                title.compoundDrawablePadding = dp(8)
-                title.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
-                title.setTextColor(
-                    ContextCompat.getColor(context, ThemeR.color.settingslib_materialColorPrimary),
-                )
-            } else {
-                val orig = title.getTag(R.id.zeroone_tag_orig_title_state) as? OrigTitleState
-                if (orig != null) {
-                    title.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0)
-                    title.compoundDrawablePadding = orig.drawablePadding
-                    title.typeface = orig.typeface
-                    if (orig.textColors != null) {
-                        title.setTextColor(orig.textColors)
-                    }
-                    title.setTag(R.id.zeroone_tag_orig_title_state, null)
+            }
+            val dp = { v: Int -> (v * context.resources.displayMetrics.density).toInt() }
+            title.isAllCaps = true
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+            title.letterSpacing = 0.08f
+            title.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            title.setTextColor(
+                ContextCompat.getColor(context, ThemeR.color.settingslib_materialColorPrimary),
+            )
+            title.setPaddingRelative(dp(12), dp(14), dp(12), dp(6))
+        } else {
+            val orig = title.getTag(R.id.zeroone_tag_orig_title_state) as? OrigTitleState
+            if (orig != null) {
+                title.isAllCaps = orig.allCaps
+                title.setTextSize(TypedValue.COMPLEX_UNIT_PX, orig.textSizePx)
+                title.letterSpacing = orig.letterSpacing
+                title.typeface = orig.typeface
+                if (orig.textColors != null) {
+                    title.setTextColor(orig.textColors)
                 }
+                title.setPaddingRelative(orig.padStart, orig.padTop, orig.padEnd, orig.padBottom)
+                title.setTag(R.id.zeroone_tag_orig_title_state, null)
             }
         }
+    }
 
-        // 2. Sub-page system vector icons: frame inside a 38dp ZeroOne rounded-square tonal badge.
+    private fun styleIconBadge(context: Context, pref: Preference, pos: Int, view: View) {
         val iconView = view.findViewById<ImageView>(android.R.id.icon) ?: return
         if (shouldBadgeIcon(context, pref, iconView)) {
-            applyTonalIconBadge(context, iconView)
+            applyCookieIconBadge(context, iconView, pos)
         } else {
             restoreIconIfNeeded(iconView)
         }
@@ -175,10 +211,9 @@ object ZeroOnePreferenceStyler {
         pref: Preference,
         iconView: ImageView,
     ): Boolean {
-        if (pref is PreferenceCategory || pref is MainSwitchPreference) return false
+        if (!isRowItem(pref)) return false
         if (iconView.visibility != View.VISIBLE) return false
         val drawable = iconView.drawable ?: return false
-        // Skip full-color app icons / adaptive icons / bitmaps so app lists stay crisp and unclipped.
         if (drawable is BitmapDrawable || drawable is AdaptiveIconDrawable || drawable is LayerDrawable) {
             return false
         }
@@ -189,7 +224,7 @@ object ZeroOnePreferenceStyler {
         return true
     }
 
-    private fun applyTonalIconBadge(context: Context, iconView: ImageView) {
+    private fun applyCookieIconBadge(context: Context, iconView: ImageView, pos: Int) {
         if (iconView.getTag(R.id.zeroone_tag_orig_icon_state) == null) {
             val lp = iconView.layoutParams
             iconView.setTag(
@@ -207,13 +242,28 @@ object ZeroOnePreferenceStyler {
             )
         }
         val dp = { v: Int -> (v * context.resources.displayMetrics.density).toInt() }
-        val badgeSize = dp(38)
-        val pad = dp(8)
-        iconView.setBackgroundResource(R.drawable.zeroone_icon_badge_bg)
+        val badgeSize = dp(40)
+        val pad = dp(9)
+        val lobes = when (pos % 4) {
+            0 -> 8
+            1 -> 6
+            2 -> 10
+            else -> 7
+        }
+        iconView.background = CookieBadgeDrawable(
+            fillColor = ContextCompat.getColor(
+                context,
+                ThemeR.color.settingslib_materialColorPrimaryContainer,
+            ),
+            lobes = lobes,
+        )
         iconView.setPaddingRelative(pad, pad, pad, pad)
         iconView.scaleType = ImageView.ScaleType.FIT_CENTER
         iconView.imageTintList = ColorStateList.valueOf(
-            ContextCompat.getColor(context, ThemeR.color.settingslib_materialColorPrimary),
+            ContextCompat.getColor(
+                context,
+                ThemeR.color.settingslib_materialColorOnPrimaryContainer,
+            ),
         )
         iconView.layoutParams?.let { lp ->
             if (lp.width != badgeSize || lp.height != badgeSize) {

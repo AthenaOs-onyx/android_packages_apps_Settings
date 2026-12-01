@@ -20,8 +20,9 @@ import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.CollapsingToolbarLayout
 
 /**
- * Applies the ZeroOne OS header visual language to every sub-page inside SettingsBaseActivity
- * (circular tonal back navigation pill and crisp title typography) with a single hook call.
+ * Applies ZeroOne OS's expressive header styling to every category & sub-page inside
+ * [SettingsBaseActivity]: 48 dp touch-target back button, bold system-font collapsing title,
+ * and zero elevation seam over the tonal surface.
  */
 object ZeroOneSubPageStyler {
 
@@ -36,16 +37,16 @@ object ZeroOneSubPageStyler {
         val dp = { v: Int -> (v * density).toInt() }
 
         collapsingToolbar?.apply {
-            setExpandedTitleTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD))
-            setCollapsedTitleTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL))
+            setExpandedTitleTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD))
+            setCollapsedTitleTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD))
             expandedTitleMarginStart = dp(20)
             expandedTitleMarginEnd = dp(20)
+            expandedTitleMarginBottom = dp(16)
         }
 
         appBarLayout?.elevation = 0f
 
         if (toolbar != null) {
-            // Try immediately on next frame, and also catch late setDisplayHomeAsUpEnabled(true) calls.
             val listener = object : ViewTreeObserver.OnGlobalLayoutListener {
                 override fun onGlobalLayout() {
                     if (styleNavigationButton(activity, toolbar, dp)) {
@@ -69,17 +70,20 @@ object ZeroOneSubPageStyler {
         if (navButton.getTag(R.id.zeroone_tag_nav_styled) == true) return true
         navButton.setTag(R.id.zeroone_tag_nav_styled, true)
 
-        val size = dp(40)
+        // Ensure >= 48 dp accessible touch target while keeping a clean 40 dp visual disc.
+        val size = dp(48)
+        navButton.minimumWidth = size
+        navButton.minimumHeight = size
         navButton.setBackgroundResource(R.drawable.zeroone_circle_nav_bg)
         navButton.imageTintList = ColorStateList.valueOf(
             ContextCompat.getColor(activity, ThemeR.color.settingslib_materialColorOnSurface),
         )
-        navButton.setPadding(dp(8), dp(8), dp(8), dp(8))
+        navButton.setPadding(dp(12), dp(12), dp(12), dp(12))
         (navButton.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
             lp.width = size
             lp.height = size
-            lp.marginStart = dp(12)
-            lp.marginEnd = dp(8)
+            lp.marginStart = dp(8)
+            lp.marginEnd = dp(4)
             navButton.layoutParams = lp
         }
         return true
