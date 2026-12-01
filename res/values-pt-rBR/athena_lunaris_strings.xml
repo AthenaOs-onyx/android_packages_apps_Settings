@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- Adaptive playback -->
+    <string name="adaptive_playback_title">Reprodução adaptativa</string>
+    <string name="adaptive_playback_summary">Pausa a mídia quando o volume é silenciado e a retoma ao aumentar o volume dentro do tempo limite</string>
+    <string name="adaptive_playback_intro_text">Pausa automaticamente a mídia quando o volume é silenciado e a retoma automaticamente quando o volume é restaurado dentro do tempo definido</string>
+    <string name="adaptive_playback_timeout_title">Tempo limite da reprodução</string>
+    <string name="adaptive_playback_enabled">Usar reprodução adaptativa</string>
+    <string name="adaptive_playback_timeout_none">Sem tempo limite</string>
+    <string name="adaptive_playback_timeout_none_summary">Ativada (sem tempo limite)</string>
+    <string name="adaptive_playback_timeout_30_secs">30 segundos</string>
+    <string name="adaptive_playback_timeout_30_secs_summary">Ativada (30 segundos)</string>
+    <string name="adaptive_playback_timeout_1_min">1 minuto</string>
+    <string name="adaptive_playback_timeout_1_min_summary">Ativada (1 minuto)</string>
+    <string name="adaptive_playback_timeout_2_min">2 minutos</string>
+    <string name="adaptive_playback_timeout_2_min_summary">Ativada (2 minutos)</string>
+    <string name="adaptive_playback_timeout_5_min">5 minutos</string>
+    <string name="adaptive_playback_timeout_5_min_summary">Ativada (5 minutos)</string>
+    <string name="adaptive_playback_timeout_10_min">10 minutos</string>
+    <string name="adaptive_playback_timeout_10_min_summary">Ativada (10 minutos)</string>
+    <string name="adaptive_playback_disabled_summary">Desativada</string>
+    <string name="adaptive_playback_screen_title">Reprodução adaptativa</string>
+</resources>
