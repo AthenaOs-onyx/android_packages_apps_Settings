@@ -38,7 +38,18 @@
 
     <!-- ZeroOne Settings homepage redesign -->
     <string name="zeroone_home_badge">ZEROONE %1$s</string>
+    <string name="zeroone_home_this_device">This device</string>
     <string name="zeroone_home_os_subtitle">ZeroOne OS %1$s · Android %2$s</string>
+    <string name="zeroone_home_up_to_date">Up to date</string>
+    <string name="zeroone_home_patch">Patch %1$s</string>
+    <string name="zeroone_home_hub_title" translatable="false">ZeroOne Hub</string>
+    <string name="zeroone_home_hub_summary">Boot animation, Play Integrity, animations</string>
+    <string name="zeroone_home_hub_cd">Open ZeroOne Hub</string>
+    <string name="zeroone_home_more_settings">More settings</string>
+    <string name="zeroone_cat_display_style">Display &amp; style</string>
+    <string name="zeroone_cat_sound_haptics">Sound &amp; haptics</string>
+    <string name="zeroone_cat_battery_perf">Battery &amp; performance</string>
+    <string name="zeroone_cat_privacy_security">Privacy &amp; security</string>
     <string name="zeroone_home_tile_zeroone">ZeroOne</string>
     <string name="zeroone_home_tile_zeroone_sub">Customizations</string>
     <string name="zeroone_home_tile_battery_charging">Charging · %1$d%%</string>
@@ -51,4 +62,20 @@
     <string name="zeroone_home_chip_dark">Dark</string>
     <string name="zeroone_home_chip_light">Light</string>
     <string name="zeroone_home_chip_colors">Colors</string>
+
+    <!-- Network quick tiles -->
+    <string name="zeroone_qt_wifi">Wi-Fi</string>
+    <string name="zeroone_qt_mobile_data">Mobile data</string>
+    <string name="zeroone_qt_hotspot">Hotspot</string>
+    <string name="zeroone_qt_airplane">Airplane</string>
+    <string name="zeroone_qt_on">On</string>
+    <string name="zeroone_qt_off">Off</string>
+
+    <!-- About phone expressive redesign -->
+    <string name="zeroone_about_copy_info">Copy info</string>
+    <string name="zeroone_about_open_hub">Open Hub</string>
+    <string name="zeroone_about_storage_used_of">of %1$s used</string>
+    <string name="zeroone_about_imei_hold">Tap to view</string>
+    <string name="zeroone_about_zeroone_version">ZeroOne version</string>
+    <string name="zeroone_about_copied_toast">Device info copied</string>
 </resources>

@@ -5,7 +5,6 @@
 
 package org.zeroone.settings
 
-import android.app.UiModeManager
 import android.app.settings.SettingsEnums
 import android.content.Context
 import android.content.Intent
@@ -15,42 +14,43 @@ import android.hardware.display.DisplayManager
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Environment
-import android.os.PowerManager
 import android.os.StatFs
 import android.os.SystemProperties
-import android.os.UserHandle
 import android.provider.Settings
 import android.text.format.Formatter
 import android.view.Display
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryFull
-import androidx.compose.material.icons.rounded.Brightness6
-import androidx.compose.material.icons.rounded.DarkMode
-import androidx.compose.material.icons.rounded.DashboardCustomize
-import androidx.compose.material.icons.rounded.LightMode
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.DevicesOther
+import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Storage
-import androidx.compose.material3.Icon
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -62,64 +62,160 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.android.settings.DisplaySettings
 import com.android.settings.R
 import com.android.settings.core.SubSettingLauncher
-import com.android.settings.deviceinfo.StorageDashboardFragment
 import com.android.settings.deviceinfo.aboutphone.AboutDevice
-import com.android.settings.fuelgauge.batteryusage.PowerUsageSummary
-import org.zeroone.customizations.compose.components.Haptic
-import org.zeroone.customizations.compose.components.rememberHaptic
-import org.zeroone.customizations.compose.components.squishable
-import org.zeroone.customizations.compose.theme.ZeroOneTheme
+import java.text.SimpleDateFormat
+import java.util.Locale
 import kotlin.math.roundToInt
+import org.zeroone.support.expressive.ConnectedGroup
+import org.zeroone.support.expressive.ConnectedNavRow
+import org.zeroone.support.expressive.CookieIconBadge
+import org.zeroone.support.expressive.ExpressiveChip
+import org.zeroone.support.expressive.ExpressiveTone
+import org.zeroone.support.expressive.Haptic
+import org.zeroone.support.expressive.ZeroOneExpressiveTheme
+import org.zeroone.support.expressive.rememberExpressiveCardShape
+import org.zeroone.support.expressive.rememberHaptic
+import org.zeroone.support.expressive.rememberTonePair
 
 private const val PROP_ZEROONE_VERSION = "ro.zeroone.version"
-private const val KEY_ZEROONE_QS_CC_STYLE = "zeroone_qs_cc_style"
-
-private fun ccPresetShortName(id: Int): String = when (id) {
-    1 -> "OxygenOS"
-    2 -> "ColorOS"
-    3 -> "HyperOS"
-    4 -> "iOS 26"
-    5 -> "OriginOS"
-    else -> "ZeroOne"
-}
 
 private data class HomeTelemetry(
     val deviceName: String,
     val zeroOneVersion: String,
     val androidVersion: String,
+    val patchLabel: String,
     val batteryPct: Int,
     val batteryCharging: Boolean,
-    val batteryTempC: Int?,
     val storageUsedLabel: String,
-    val storageTotalLabel: String,
-    val storageFraction: Float,
     val refreshRateHz: Int,
     val isDarkMode: Boolean,
-    val powerSaveMode: Boolean,
-    val ccPresetId: Int,
 )
+
+private data class BentoCategorySpec(
+    val prefKeys: List<String>,
+    val titleOverrideRes: Int? = null,
+    val icon: ImageVector,
+    val tone: ExpressiveTone,
+    val lobes: Int,
+    val fallbackSummary: (Context, HomeTelemetry) -> String,
+)
+
+private val PRIMARY_CATEGORIES = listOf(
+    BentoCategorySpec(
+        prefKeys = listOf("top_level_network"),
+        icon = Icons.Rounded.Wifi,
+        tone = ExpressiveTone.PRIMARY,
+        lobes = 8,
+        fallbackSummary = { ctx, _ -> ctx.getString(R.string.network_dashboard_summary_no_mobile) },
+    ),
+    BentoCategorySpec(
+        prefKeys = listOf("top_level_connected_devices"),
+        icon = Icons.Rounded.DevicesOther,
+        tone = ExpressiveTone.TEAL,
+        lobes = 6,
+        fallbackSummary = { ctx, _ -> ctx.getString(R.string.connected_devices_dashboard_default_summary) },
+    ),
+    BentoCategorySpec(
+        prefKeys = listOf("top_level_display"),
+        titleOverrideRes = R.string.zeroone_cat_display_style,
+        icon = Icons.Rounded.Palette,
+        tone = ExpressiveTone.TERTIARY,
+        lobes = 10,
+        fallbackSummary = { ctx, t ->
+            ctx.getString(
+                if (t.isDarkMode) R.string.zeroone_home_tile_display_dark
+                else R.string.zeroone_home_tile_display_light,
+                t.refreshRateHz,
+            )
+        },
+    ),
+    BentoCategorySpec(
+        prefKeys = listOf("top_level_sound"),
+        titleOverrideRes = R.string.zeroone_cat_sound_haptics,
+        icon = Icons.AutoMirrored.Rounded.VolumeUp,
+        tone = ExpressiveTone.CORAL,
+        lobes = 7,
+        fallbackSummary = { ctx, _ -> ctx.getString(R.string.sound_dashboard_summary) },
+    ),
+    BentoCategorySpec(
+        prefKeys = listOf("top_level_battery"),
+        titleOverrideRes = R.string.zeroone_cat_battery_perf,
+        icon = Icons.Rounded.BatteryFull,
+        tone = ExpressiveTone.MINT,
+        lobes = 9,
+        fallbackSummary = { ctx, t ->
+            if (t.batteryCharging) ctx.getString(R.string.zeroone_home_tile_battery_charging, t.batteryPct)
+            else ctx.getString(R.string.zeroone_home_tile_battery_pct, t.batteryPct)
+        },
+    ),
+    BentoCategorySpec(
+        prefKeys = listOf("top_level_apps"),
+        icon = Icons.Rounded.Apps,
+        tone = ExpressiveTone.AMBER,
+        lobes = 12,
+        fallbackSummary = { ctx, _ -> ctx.getString(R.string.app_and_notification_dashboard_summary) },
+    ),
+    BentoCategorySpec(
+        prefKeys = listOf("top_level_notifications"),
+        icon = Icons.Rounded.Notifications,
+        tone = ExpressiveTone.TEAL,
+        lobes = 6,
+        fallbackSummary = { ctx, _ -> ctx.getString(R.string.notification_dashboard_summary) },
+    ),
+    BentoCategorySpec(
+        prefKeys = listOf("top_level_safety_center", "top_level_security", "top_level_privacy"),
+        titleOverrideRes = R.string.zeroone_cat_privacy_security,
+        icon = Icons.Rounded.Shield,
+        tone = ExpressiveTone.PRIMARY,
+        lobes = 8,
+        fallbackSummary = { ctx, _ -> ctx.getString(R.string.security_dashboard_summary) },
+    ),
+    BentoCategorySpec(
+        prefKeys = listOf("top_level_storage"),
+        icon = Icons.Rounded.Storage,
+        tone = ExpressiveTone.CORAL,
+        lobes = 7,
+        fallbackSummary = { _, t -> t.storageUsedLabel },
+    ),
+    BentoCategorySpec(
+        prefKeys = listOf("top_level_system"),
+        icon = Icons.Rounded.Settings,
+        tone = ExpressiveTone.TERTIARY,
+        lobes = 10,
+        fallbackSummary = { ctx, _ -> ctx.getString(R.string.system_dashboard_summary) },
+    ),
+)
+
+// Keys promoted into top-level Hero / Hub cards so they are not duplicated in "More settings".
+private val PROMOTED_KEYS = setOf(
+    "top_level_zeroone_hub",
+    "top_level_about_device",
+)
+
+private fun formatSecurityPatchShort(): String {
+    val raw = Build.VERSION.SECURITY_PATCH
+    if (raw.isNullOrBlank()) return ""
+    return runCatching {
+        val parsed = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(raw)
+        if (parsed != null) SimpleDateFormat("MMM yyyy", Locale.getDefault()).format(parsed) else raw
+    }.getOrDefault(raw)
+}
 
 private fun readHomeTelemetry(context: Context): HomeTelemetry {
     val deviceName = Settings.Global.getString(
@@ -130,7 +226,6 @@ private fun readHomeTelemetry(context: Context): HomeTelemetry {
     val zoVersion = SystemProperties.get(PROP_ZEROONE_VERSION, Build.VERSION.RELEASE)
         .ifBlank { Build.VERSION.RELEASE }
 
-    // Battery snapshot from sticky broadcast (zero IPC polling, no permissions needed)
     val battIntent = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
     val level = battIntent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
     val scale = battIntent?.getIntExtra(BatteryManager.EXTRA_SCALE, 100) ?: 100
@@ -142,73 +237,43 @@ private fun readHomeTelemetry(context: Context): HomeTelemetry {
     val status = battIntent?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
     val charging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
         status == BatteryManager.BATTERY_STATUS_FULL
-    val rawTemp = battIntent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0
-    val tempC = if (rawTemp > 0) (rawTemp / 10f).roundToInt() else null
 
-    // Storage snapshot from /data StatFs
-    val (usedLabel, totalLabel, storageFraction) = runCatching {
+    val storageUsed = runCatching {
         val stat = StatFs(Environment.getDataDirectory().path)
-        val total = stat.totalBytes
-        val free = stat.availableBytes
-        val used = (total - free).coerceAtLeast(0L)
-        val frac = if (total > 0L) (used.toFloat() / total.toFloat()).coerceIn(0f, 1f) else 0f
-        Triple(
-            Formatter.formatShortFileSize(context, used),
-            Formatter.formatShortFileSize(context, total),
-            frac,
-        )
-    }.getOrElse { Triple("--", "--", 0f) }
+        val used = (stat.totalBytes - stat.availableBytes).coerceAtLeast(0L)
+        "${Formatter.formatShortFileSize(context, used)} used"
+    }.getOrDefault("--")
 
-    // Active refresh rate
     val dm = context.getSystemService(DisplayManager::class.java)
     val rate = dm?.getDisplay(Display.DEFAULT_DISPLAY)?.mode?.refreshRate?.roundToInt() ?: 60
-
-    val nightMask = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-    val isDark = nightMask == Configuration.UI_MODE_NIGHT_YES
-    val powerSave = context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
-    val ccPresetId = runCatching {
-        Settings.Secure.getIntForUser(
-            context.contentResolver,
-            KEY_ZEROONE_QS_CC_STYLE,
-            0,
-            UserHandle.USER_CURRENT,
-        )
-    }.getOrDefault(0)
+    val isDark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+        Configuration.UI_MODE_NIGHT_YES
 
     return HomeTelemetry(
         deviceName = deviceName,
         zeroOneVersion = zoVersion,
         androidVersion = Build.VERSION.RELEASE,
+        patchLabel = formatSecurityPatchShort(),
         batteryPct = batteryPct,
         batteryCharging = charging,
-        batteryTempC = tempC,
-        storageUsedLabel = usedLabel,
-        storageTotalLabel = totalLabel,
-        storageFraction = storageFraction,
+        storageUsedLabel = storageUsed,
         refreshRateHz = rate,
         isDarkMode = isDark,
-        powerSaveMode = powerSave,
-        ccPresetId = ccPresetId,
     )
 }
 
-private fun launchSubSetting(context: Context, destinationClassName: String) {
-    SubSettingLauncher(context)
-        .setDestination(destinationClassName)
-        .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
-        .setIsSecondLayerPage(true)
-        .launch()
-}
-
 @Composable
-fun ZeroOneHomepageDashboard(modifier: Modifier = Modifier) {
-    ZeroOneTheme {
+fun ZeroOneHomepageDashboard(
+    state: HomepageBentoState,
+    modifier: Modifier = Modifier,
+) {
+    ZeroOneExpressiveTheme {
         val context = LocalContext.current
         val lifecycleOwner = LocalLifecycleOwner.current
         val haptic = rememberHaptic()
         var telemetry by remember { mutableStateOf(readHomeTelemetry(context)) }
+        val liveItems by state.items
 
-        // Refresh telemetry cleanly once whenever the user returns to Settings (zero background polling).
         DisposableEffect(lifecycleOwner, context) {
             val observer = LifecycleEventObserver { _, event ->
                 if (event == Lifecycle.Event.ON_RESUME) {
@@ -219,340 +284,223 @@ fun ZeroOneHomepageDashboard(modifier: Modifier = Modifier) {
             onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
         }
 
+        // Map live preferences & injected tiles into the 10 primary Bento cards + remaining rows.
+        val byKey = remember(liveItems) { liveItems.associateBy { it.key } }
+        val matchedKeys = remember(liveItems) { mutableSetOf<String>() }
+        val bentoCards = remember(liveItems, telemetry) {
+            matchedKeys.clear()
+            PRIMARY_CATEGORIES.mapNotNull { spec ->
+                val live = spec.prefKeys.firstNotNullOfOrNull { k -> byKey[k] }
+                if (live != null) {
+                    matchedKeys.add(live.key)
+                    val title = spec.titleOverrideRes?.let { context.getString(it) } ?: live.title
+                    val summary = live.summary ?: spec.fallbackSummary(context, telemetry)
+                    val icon = if (live.key == "top_level_battery" && telemetry.batteryCharging) {
+                        Icons.Rounded.BatteryChargingFull
+                    } else {
+                        spec.icon
+                    }
+                    BentoCardModel(
+                        key = live.key,
+                        title = title,
+                        summary = summary,
+                        icon = icon,
+                        tone = spec.tone,
+                        lobes = spec.lobes,
+                    )
+                } else {
+                    null
+                }
+            }
+        }
+
+        val extraItems = remember(liveItems, bentoCards) {
+            val used = bentoCards.mapTo(HashSet()) { it.key }
+            liveItems.filter { item ->
+                item.key !in used && item.key !in PROMOTED_KEYS
+            }
+        }
+
         Column(
             modifier = modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .padding(top = 6.dp, bottom = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(top = 6.dp, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            DeviceSpotlightCard(
+            // 1. Device Hero Card (taps open About phone)
+            DeviceHeroCard(
                 telemetry = telemetry,
                 onClick = {
                     haptic(Haptic.CLICK)
-                    launchSubSetting(context, AboutDevice::class.java.name)
+                    SubSettingLauncher(context)
+                        .setDestination(AboutDevice::class.java.name)
+                        .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
+                        .setIsSecondLayerPage(true)
+                        .launch()
                 },
             )
 
-            // 2x2 Flagship Quick-Jump Bento Grid
-            val batterySubtitle = when {
-                telemetry.batteryCharging -> stringResource(
-                    R.string.zeroone_home_tile_battery_charging,
-                    telemetry.batteryPct,
-                )
-                telemetry.batteryTempC != null -> stringResource(
-                    R.string.zeroone_home_tile_battery_stats,
-                    telemetry.batteryPct,
-                    telemetry.batteryTempC!!,
-                )
-                else -> stringResource(R.string.zeroone_home_tile_battery_pct, telemetry.batteryPct)
-            }
-            val storageSubtitle = stringResource(
-                R.string.zeroone_home_tile_storage_stats,
-                telemetry.storageUsedLabel,
-                telemetry.storageTotalLabel,
-            )
-            val displaySubtitle = stringResource(
-                if (telemetry.isDarkMode) R.string.zeroone_home_tile_display_dark
-                else R.string.zeroone_home_tile_display_light,
-                telemetry.refreshRateHz,
+            // 2. ZeroOne Hub Wide Card
+            ZeroOneHubBannerCard(
+                onClick = {
+                    haptic(Haptic.CLICK)
+                    runCatching { context.startActivity(ZeroOneHubLink.intent(null)) }
+                },
             )
 
-            val colors = MaterialTheme.colorScheme
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                QuickBentoTile(
-                    icon = Icons.Rounded.AutoAwesome,
-                    badgeColor = colors.primaryContainer,
-                    iconTint = colors.onPrimaryContainer,
-                    title = stringResource(R.string.zeroone_home_tile_zeroone),
-                    subtitle = if (telemetry.ccPresetId != 0) {
-                        ccPresetShortName(telemetry.ccPresetId)
-                    } else {
-                        stringResource(R.string.zeroone_home_tile_zeroone_sub)
-                    },
-                    progress = null,
-                    progressColor = colors.primary,
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        haptic(Haptic.CLICK)
-                        context.startActivity(ZeroOneHubLink.intent(null))
-                    },
-                )
-                QuickBentoTile(
-                    icon = if (telemetry.batteryCharging) {
-                        Icons.Rounded.BatteryChargingFull
-                    } else {
-                        Icons.Rounded.BatteryFull
-                    },
-                    badgeColor = colors.secondaryContainer,
-                    iconTint = colors.onSecondaryContainer,
-                    title = stringResource(R.string.power_usage_summary_title),
-                    subtitle = batterySubtitle,
-                    progress = telemetry.batteryPct / 100f,
-                    progressColor = colors.primary,
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        haptic(Haptic.CLICK)
-                        launchSubSetting(context, PowerUsageSummary::class.java.name)
-                    },
-                )
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                QuickBentoTile(
-                    icon = Icons.Rounded.Storage,
-                    badgeColor = colors.tertiaryContainer,
-                    iconTint = colors.onTertiaryContainer,
-                    title = stringResource(R.string.storage_settings),
-                    subtitle = storageSubtitle,
-                    progress = telemetry.storageFraction,
-                    progressColor = colors.tertiary,
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        haptic(Haptic.CLICK)
-                        launchSubSetting(context, StorageDashboardFragment::class.java.name)
-                    },
-                )
-                QuickBentoTile(
-                    icon = Icons.Rounded.Brightness6,
-                    badgeColor = colors.surfaceContainerHighest,
-                    iconTint = colors.primary,
-                    title = stringResource(R.string.display_settings),
-                    subtitle = displaySubtitle,
-                    progress = null,
-                    progressColor = colors.primary,
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        haptic(Haptic.CLICK)
-                        launchSubSetting(context, DisplaySettings::class.java.name)
-                    },
-                )
-            }
-
-            // Quick Action Pill Strip: 1-tap QS Control Center Studio, Dark/Light Mode, Monet Colors
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                QuickActionPill(
-                    icon = Icons.Rounded.DashboardCustomize,
-                    label = stringResource(
-                        R.string.zeroone_home_chip_qs,
-                        ccPresetShortName(telemetry.ccPresetId),
-                    ),
-                    highlighted = telemetry.ccPresetId != 0,
-                    modifier = Modifier.weight(1.35f),
-                    onClick = {
-                        haptic(Haptic.CLICK)
-                        context.startActivity(ZeroOneHubLink.intent("feature/qs"))
-                    },
-                )
-                QuickActionPill(
-                    icon = if (telemetry.isDarkMode) Icons.Rounded.DarkMode else Icons.Rounded.LightMode,
-                    label = stringResource(
-                        if (telemetry.isDarkMode) R.string.zeroone_home_chip_dark
-                        else R.string.zeroone_home_chip_light,
-                    ),
-                    highlighted = telemetry.isDarkMode,
-                    enabled = !telemetry.powerSaveMode,
-                    modifier = Modifier.weight(0.95f),
-                    onClick = {
-                        haptic(Haptic.CLICK)
-                        val uiModeManager = context.getSystemService(UiModeManager::class.java)
-                        uiModeManager?.nightMode = if (telemetry.isDarkMode) {
-                            UiModeManager.MODE_NIGHT_NO
-                        } else {
-                            UiModeManager.MODE_NIGHT_YES
+            // 3. Responsive Bento Grid (2 columns on phone, 3–4 on landscape/large screens)
+            if (bentoCards.isNotEmpty()) {
+                BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                    val columns = when {
+                        maxWidth >= 820.dp -> 4
+                        maxWidth >= 560.dp -> 3
+                        else -> 2
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        bentoCards.chunked(columns).forEach { rowItems ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                rowItems.forEach { card ->
+                                    CategoryBentoCard(
+                                        model = card,
+                                        onClick = {
+                                            haptic(Haptic.CLICK)
+                                            state.onItemClick(card.key)
+                                        },
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                }
+                                repeat(columns - rowItems.size) {
+                                    Spacer(Modifier.weight(1f))
+                                }
+                            }
                         }
-                    },
-                )
-                QuickActionPill(
-                    icon = Icons.Rounded.Palette,
-                    label = stringResource(R.string.zeroone_home_chip_colors),
-                    highlighted = false,
-                    modifier = Modifier.weight(0.95f),
-                    onClick = {
-                        haptic(Haptic.CLICK)
-                        context.startActivity(ZeroOneHubLink.intent(null))
-                    },
-                )
+                    }
+                }
+            }
+
+            // 4. All remaining top-level preferences & dynamically injected GMS/OEM tiles
+            if (extraItems.isNotEmpty()) {
+                Spacer(Modifier.height(4.dp))
+                ConnectedGroup(label = stringResource(R.string.zeroone_home_more_settings)) {
+                    extraItems.forEachIndexed { index, item ->
+                        ConnectedNavRow(
+                            title = item.title,
+                            summary = item.summary,
+                            icon = Icons.Rounded.Tune,
+                            tone = ExpressiveTone.forIndex(index),
+                            index = index,
+                            count = extraItems.size,
+                            onClick = { state.onItemClick(item.key) },
+                        )
+                    }
+                }
             }
         }
     }
 }
 
-@Composable
-private fun QuickActionPill(
-    icon: ImageVector,
-    label: String,
-    highlighted: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-) {
-    val colors = MaterialTheme.colorScheme
-    val container = if (highlighted) colors.primaryContainer.copy(alpha = 0.72f)
-    else colors.surfaceContainerLow
-    val content = if (highlighted) colors.onPrimaryContainer else colors.onSurface
-    val borderColor = if (highlighted) colors.primary.copy(alpha = 0.36f)
-    else colors.outlineVariant.copy(alpha = 0.34f)
+private data class BentoCardModel(
+    val key: String,
+    val title: String,
+    val summary: String,
+    val icon: ImageVector,
+    val tone: ExpressiveTone,
+    val lobes: Int,
+)
 
-    Surface(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier
-            .height(40.dp)
-            .squishable(scaleDown = 0.95f),
-        shape = CircleShape,
-        color = container,
-        border = BorderStroke(1.dp, borderColor),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 11.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = content.copy(alpha = if (enabled) 1f else 0.42f),
-                modifier = Modifier.size(15.dp),
-            )
-            Spacer(modifier = Modifier.size(6.dp))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontWeight = FontWeight.SemiBold,
-                ),
-                color = content.copy(alpha = if (enabled) 1f else 0.42f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
-}
-
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DeviceSpotlightCard(
+private fun DeviceHeroCard(
     telemetry: HomeTelemetry,
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val brandCyan = colorResource(R.color.zeroone_brand_cyan)
-    val brandViolet = colorResource(R.color.zeroone_brand_violet)
-    val glowStart = lerp(colors.primary, brandCyan, 0.35f).copy(alpha = 0.22f)
-    val glowEnd = lerp(colors.tertiary, brandViolet, 0.35f).copy(alpha = 0.20f)
-    val ringTint = colors.onSurface
+    val isDark = isSystemInDarkTheme()
+    val container = if (isDark) colors.primaryContainer else colors.primary
+    val ink = if (isDark) colors.onPrimaryContainer else colors.onPrimary
+    val chipBg = ink.copy(alpha = 0.16f)
+    val interactionSource = remember { MutableInteractionSource() }
+    val (shape, scale) = rememberExpressiveCardShape(interactionSource, baseRadius = 32.dp)
+    val subtitle = stringResource(
+        R.string.zeroone_home_os_subtitle,
+        telemetry.zeroOneVersion,
+        telemetry.androidVersion,
+    )
 
     Surface(
         onClick = onClick,
+        interactionSource = interactionSource,
+        shape = shape,
+        color = container,
         modifier = Modifier
             .fillMaxWidth()
-            .squishable(scaleDown = 0.97f),
-        shape = RoundedCornerShape(26.dp),
-        color = colors.surfaceContainerHigh,
-        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.42f)),
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .semantics {
+                contentDescription = "${telemetry.deviceName}, $subtitle"
+            },
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-            // Subtle ZeroOne aurora wash + orbital corner rings (static, zero frame-loop overhead)
+            // Subtle static orbital accent in top-right (zero frame loop overhead)
             Canvas(modifier = Modifier.matchParentSize()) {
-                drawRect(
-                    brush = Brush.linearGradient(
-                        colors = listOf(glowStart, Color.Transparent, glowEnd),
-                        start = Offset.Zero,
-                        end = Offset(size.width, size.height),
-                    ),
-                )
-                val center = Offset(size.width * 0.94f, size.height * 0.14f)
-                val stroke = 1.dp.toPx()
                 drawCircle(
-                    color = ringTint.copy(alpha = 0.08f),
-                    radius = size.minDimension * 0.62f,
-                    center = center,
-                    style = Stroke(width = stroke),
-                )
-                drawCircle(
-                    color = ringTint.copy(alpha = 0.05f),
-                    radius = size.minDimension * 0.96f,
-                    center = center,
-                    style = Stroke(width = stroke),
+                    color = ink.copy(alpha = 0.12f),
+                    radius = size.height * 0.56f,
+                    center = Offset(size.width * 0.90f, size.height * 0.12f),
                 )
             }
 
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    .padding(horizontal = 22.dp, vertical = 20.dp),
             ) {
-                // ZeroOne 01. Emblem
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(colors.primaryContainer),
-                    contentAlignment = Alignment.Center,
+                Text(
+                    text = stringResource(R.string.zeroone_home_this_device),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = ink.copy(alpha = 0.80f),
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = telemetry.deviceName,
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = ink,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = ink.copy(alpha = 0.86f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(14.dp))
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_settings_zeroone_filled),
-                        contentDescription = null,
-                        colorFilter = ColorFilter.tint(colors.onPrimaryContainer),
-                        modifier = Modifier.size(28.dp),
+                    ExpressiveChip(
+                        label = stringResource(R.string.zeroone_home_up_to_date),
+                        icon = Icons.Rounded.CheckCircle,
+                        containerColor = chipBg,
+                        contentColor = ink,
                     )
-                }
-
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(3.dp),
-                ) {
-                    Text(
-                        text = telemetry.deviceName,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                        ),
-                        color = colors.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = stringResource(
-                            R.string.zeroone_home_os_subtitle,
-                            telemetry.zeroOneVersion,
-                            telemetry.androidVersion,
-                        ),
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            fontWeight = FontWeight.Medium,
-                            letterSpacing = 0.15.sp,
-                        ),
-                        color = colors.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-
-                Box(
-                    modifier = Modifier
-                        .size(32.dp)
-                        .clip(CircleShape)
-                        .background(colors.surface.copy(alpha = 0.55f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = colors.onSurface,
-                        modifier = Modifier.size(20.dp),
-                    )
+                    if (telemetry.patchLabel.isNotBlank()) {
+                        ExpressiveChip(
+                            label = stringResource(R.string.zeroone_home_patch, telemetry.patchLabel),
+                            containerColor = chipBg,
+                            contentColor = ink,
+                        )
+                    }
                 }
             }
         }
@@ -560,96 +508,121 @@ private fun DeviceSpotlightCard(
 }
 
 @Composable
-private fun QuickBentoTile(
-    icon: ImageVector,
-    badgeColor: Color,
-    iconTint: Color,
-    title: String,
-    subtitle: String,
-    progress: Float?,
-    progressColor: Color,
+private fun ZeroOneHubBannerCard(onClick: () -> Unit) {
+    val tone = rememberTonePair(ExpressiveTone.AMBER)
+    val interactionSource = remember { MutableInteractionSource() }
+    val (shape, scale) = rememberExpressiveCardShape(interactionSource, baseRadius = 32.dp)
+    val title = stringResource(R.string.zeroone_home_hub_title)
+    val summary = stringResource(R.string.zeroone_home_hub_summary)
+
+    Surface(
+        onClick = onClick,
+        interactionSource = interactionSource,
+        shape = shape,
+        color = tone.container,
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .semantics { contentDescription = "$title, $summary" },
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 84.dp)
+                .padding(horizontal = 20.dp, vertical = 18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CookieIconBadge(
+                icon = Icons.Rounded.AutoAwesome,
+                containerColor = tone.badge,
+                iconTint = tone.onBadge,
+                lobes = 8,
+                size = 48.dp,
+                iconSize = 24.dp,
+            )
+            Spacer(Modifier.width(16.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = tone.onContainer,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = summary,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = tone.supporting,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CategoryBentoCard(
+    model: BentoCardModel,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = MaterialTheme.colorScheme
+    val tone = rememberTonePair(model.tone)
+    val interactionSource = remember { MutableInteractionSource() }
+    val (shape, scale) = rememberExpressiveCardShape(interactionSource, baseRadius = 32.dp)
+
     Surface(
         onClick = onClick,
-        modifier = modifier.squishable(scaleDown = 0.96f),
-        shape = RoundedCornerShape(22.dp),
-        color = colors.surfaceContainerLow,
-        border = BorderStroke(1.dp, colors.outlineVariant.copy(alpha = 0.36f)),
+        interactionSource = interactionSource,
+        shape = shape,
+        color = tone.container,
+        modifier = modifier
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .semantics {
+                contentDescription = "${model.title}, ${model.summary}"
+            },
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .defaultMinSize(minHeight = 148.dp)
+                .padding(horizontal = 18.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(38.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(badgeColor),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = iconTint,
-                        modifier = Modifier.size(20.dp),
-                    )
-                }
-
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = colors.onSurfaceVariant.copy(alpha = 0.55f),
-                    modifier = Modifier.size(18.dp),
-                )
-            }
-
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            CookieIconBadge(
+                icon = model.icon,
+                containerColor = tone.badge,
+                iconTint = tone.onBadge,
+                lobes = model.lobes,
+                size = 46.dp,
+                iconSize = 22.dp,
+            )
+            Spacer(Modifier.height(16.dp))
+            Column {
                 Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                    color = colors.onSurface,
-                    maxLines = 1,
+                    text = model.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = tone.onContainer,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                Spacer(Modifier.height(3.dp))
                 Text(
-                    text = subtitle,
+                    text = model.summary,
                     style = MaterialTheme.typography.bodySmall,
-                    color = colors.onSurfaceVariant,
-                    maxLines = 1,
+                    color = tone.supporting,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-            }
-
-            if (progress != null) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(colors.surfaceContainerHighest),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxHeight()
-                            .fillMaxWidth(progress.coerceIn(0.04f, 1f))
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(progressColor),
-                    )
-                }
-            } else {
-                Spacer(modifier = Modifier.height(4.dp))
             }
         }
     }

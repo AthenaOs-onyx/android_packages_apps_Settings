@@ -142,8 +142,9 @@ android_library {
         "org.lineageos.platform.internal",
         "LineagePreferenceLib",
 
-        // DerpFest dependencies
+        // ZeroOne dependencies
         "VendorSupport-preference",
+        "ZeroOneExpressiveUI",
         "androidx.palette_palette",
     ],
 

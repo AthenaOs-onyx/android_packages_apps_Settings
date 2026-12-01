@@ -131,6 +131,77 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         super.onResume();
         updateTheme();
         updateZeroSummary();
+        notifyHomepageSnapshotChanged();
+    }
+
+    @Override
+    public void onCategoriesChanged(java.util.Set<String> categories) {
+        super.onCategoriesChanged(categories);
+        notifyHomepageSnapshotChanged();
+    }
+
+    /** Collects every visible non-category preference (including injected dashboard tiles). */
+    public java.util.List<Preference> collectVisibleHomepagePreferences() {
+        final java.util.ArrayList<Preference> result = new java.util.ArrayList<>();
+        final PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            return result;
+        }
+        collectVisibleRecursive(screen, result);
+        return result;
+    }
+
+    private void collectVisibleRecursive(PreferenceGroup group, java.util.List<Preference> out) {
+        final int count = group.getPreferenceCount();
+        for (int i = 0; i < count; i++) {
+            final Preference pref = group.getPreference(i);
+            if (!pref.isVisible()) {
+                continue;
+            }
+            if (pref instanceof PreferenceCategory) {
+                collectVisibleRecursive((PreferenceCategory) pref, out);
+            } else {
+                out.add(pref);
+            }
+        }
+    }
+
+    /** Triggers the exact click/fragment/intent path of a live homepage preference by key. */
+    public boolean triggerHomepagePreferenceClick(String key) {
+        if (TextUtils.isEmpty(key)) {
+            return false;
+        }
+        final Preference pref = findPreference(key);
+        if (pref == null) {
+            return false;
+        }
+        if (onPreferenceTreeClick(pref)) {
+            return true;
+        }
+        if (pref.getIntent() != null && getContext() != null) {
+            getContext().startActivity(pref.getIntent());
+            return true;
+        }
+        return false;
+    }
+
+    private final Runnable mNotifySnapshotRunnable = () -> {
+        if (!isAdded()) return;
+        if (getActivity() instanceof SettingsHomepageActivity) {
+            org.zeroone.settings.ZeroOneHomepageEnhancer.onPreferencesChanged(
+                    (SettingsHomepageActivity) getActivity(), this);
+        }
+    };
+
+    private void notifyHomepageSnapshotChanged() {
+        final View view = getView();
+        if (view != null) {
+            view.removeCallbacks(mNotifySnapshotRunnable);
+            view.post(mNotifySnapshotRunnable);
+        } else if (getActivity() instanceof SettingsHomepageActivity) {
+            org.zeroone.settings.ZeroOneHomepageEnhancer.onPreferencesChanged(
+                    (SettingsHomepageActivity) getActivity(), this);
+        }
     }
 
     @Override
@@ -462,11 +533,33 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
 
     @Override
     protected RecyclerView.Adapter onCreateAdapter(PreferenceScreen preferenceScreen) {
-        if (mIsEmbeddingActivityEnabled && (getActivity() instanceof SettingsHomepageActivity)) {
-            return mHighlightMixin.onCreateAdapter(this, preferenceScreen, mScrollNeeded);
-        }
+        final RecyclerView.Adapter adapter =
+                (mIsEmbeddingActivityEnabled && (getActivity() instanceof SettingsHomepageActivity))
+                        ? mHighlightMixin.onCreateAdapter(this, preferenceScreen, mScrollNeeded)
+                        : new RoundCornerPreferenceAdapter(preferenceScreen);
+        adapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
+            @Override
+            public void onChanged() {
+                notifyHomepageSnapshotChanged();
+            }
 
-        return new RoundCornerPreferenceAdapter(preferenceScreen);
+            @Override
+            public void onItemRangeChanged(int positionStart, int itemCount) {
+                notifyHomepageSnapshotChanged();
+            }
+
+            @Override
+            public void onItemRangeInserted(int positionStart, int itemCount) {
+                notifyHomepageSnapshotChanged();
+            }
+
+            @Override
+            public void onItemRangeRemoved(int positionStart, int itemCount) {
+                notifyHomepageSnapshotChanged();
+            }
+        });
+        notifyHomepageSnapshotChanged();
+        return adapter;
     }
 
     @Override
