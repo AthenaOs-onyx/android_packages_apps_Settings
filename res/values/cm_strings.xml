@@ -180,4 +180,10 @@
     <string name="face_enrolling_close_to_continue">Fold phone during setup</string>
     <string name="face_enrolling_close_to_continue_description">The phone must be folded to set up or use Face Unlock</string>
     <string name="face_enrolling_do_it_later">Do it later</string>
+
+    <!-- Display: refresh rate per app -->
+    <string name="zo_app_refresh_rate_title">App refresh rate</string>
+    <string name="zo_app_refresh_rate_summary">Pick a refresh rate for each app</string>
+    <string name="zo_app_refresh_rate_default">System default</string>
+    <string name="zo_app_refresh_rate_value"><xliff:g id="rate" example="120">%1$d</xliff:g> Hz</string>
 </resources>
