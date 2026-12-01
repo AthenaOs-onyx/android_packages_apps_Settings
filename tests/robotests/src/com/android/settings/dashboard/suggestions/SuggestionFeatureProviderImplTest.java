@@ -98,9 +98,9 @@ public class SuggestionFeatureProviderImplTest {
     }
 
     @Test
-    public void getSuggestionFragment_shouldReturnDerpFestFragment() {
+    public void getSuggestionFragment_shouldReturnZeroOneFragment() {
         Class<? extends Fragment> fragment = mProvider.getSuggestionFragment();
 
-        assertThat(fragment).isEqualTo(DerpFestSuggestionFragment.class);
+        assertThat(fragment).isEqualTo(ZeroOneSuggestionFragment.class);
     }
 }

@@ -34,7 +34,7 @@ import com.android.settings.wifi.tether.WifiDeviceNameTextValidator;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.widget.LayoutPreference;
 
-public class DerpFestInfoPreferenceController extends AbstractPreferenceController {
+public class ZeroOneInfoPreferenceController extends AbstractPreferenceController {
 
     private static final String KEY_DERPFEST_INFO = "about_phone_info_header";
     private static final String KEY_DEVICE_NAME = "device_name_in_card";
@@ -45,7 +45,7 @@ public class DerpFestInfoPreferenceController extends AbstractPreferenceControll
     private TextView mDeviceNameView;
     private ValidatedEditTextPreference mDeviceNamePreference;
 
-    public DerpFestInfoPreferenceController(Context context) {
+    public ZeroOneInfoPreferenceController(Context context) {
         super(context);
     }
 

@@ -123,14 +123,14 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         super.onAttach(context);
         HighlightableMenu.fromXml(context, getPreferenceScreenResId());
         use(SupportPreferenceController.class).setActivity(getActivity());
-        updateDerpSummary();
+        updateZeroSummary();
     }
 
     @Override
     public void onResume() {
         super.onResume();
         updateTheme();
-        updateDerpSummary();
+        updateZeroSummary();
     }
 
     @Override
@@ -521,7 +521,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 : R.xml.top_level_settings;
     }
 
-    private void updateDerpSummary() {
+    private void updateZeroSummary() {
         Preference derpfest = findPreference(KEY_DERPFEST);
         if (derpfest != null) {
             String[] summaries = getContext().getResources().getStringArray(

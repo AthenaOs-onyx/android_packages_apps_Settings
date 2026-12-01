@@ -81,6 +81,6 @@ public class SuggestionFeatureProviderImpl implements SuggestionFeatureProvider 
     @Nullable
     @Override
     public Class<? extends Fragment> getSuggestionFragment() {
-        return DerpFestSuggestionFragment.class;
+        return ZeroOneSuggestionFragment.class;
     }
 }

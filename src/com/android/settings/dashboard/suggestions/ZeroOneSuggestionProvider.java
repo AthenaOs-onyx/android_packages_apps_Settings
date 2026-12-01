@@ -27,12 +27,12 @@ import java.util.Random;
 /**
  * Provides DerpFest-specific suggestions for the homepage suggestion card.
  */
-public class DerpFestSuggestionProvider {
+public class ZeroOneSuggestionProvider {
 
     /**
      * Represents a DerpFest suggestion with title, summary, icon, and intent.
      */
-    public static class DerpFestSuggestion implements Parcelable {
+    public static class ZeroOneSuggestion implements Parcelable {
         @NonNull
         public final String id;
         @NonNull
@@ -45,7 +45,7 @@ public class DerpFestSuggestionProvider {
         public final Intent intent;
         public final int flags;
 
-        public DerpFestSuggestion(@NonNull String id, @NonNull CharSequence title,
+        public ZeroOneSuggestion(@NonNull String id, @NonNull CharSequence title,
                 @Nullable CharSequence summary, @Nullable Icon icon, @NonNull Intent intent,
                 int flags) {
             this.id = id;
@@ -72,10 +72,10 @@ public class DerpFestSuggestionProvider {
             dest.writeInt(this.flags);
         }
 
-        public static final Creator<DerpFestSuggestion> CREATOR = new Creator<DerpFestSuggestion>() {
+        public static final Creator<ZeroOneSuggestion> CREATOR = new Creator<ZeroOneSuggestion>() {
             @Override
-            public DerpFestSuggestion createFromParcel(Parcel in) {
-                return new DerpFestSuggestion(
+            public ZeroOneSuggestion createFromParcel(Parcel in) {
+                return new ZeroOneSuggestion(
                         in.readString(),
                         in.readCharSequence(),
                         in.readCharSequence(),
@@ -86,8 +86,8 @@ public class DerpFestSuggestionProvider {
             }
 
             @Override
-            public DerpFestSuggestion[] newArray(int size) {
-                return new DerpFestSuggestion[size];
+            public ZeroOneSuggestion[] newArray(int size) {
+                return new ZeroOneSuggestion[size];
             }
         };
     }
@@ -108,20 +108,20 @@ public class DerpFestSuggestionProvider {
      * the next eligible card is forced once so random suggestions start.
      */
     @NonNull
-    public static List<DerpFestSuggestion> getSuggestions(@NonNull Context context) {
+    public static List<ZeroOneSuggestion> getSuggestions(@NonNull Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        DerpFestSuggestion welcome = getWelcomeSuggestion(context, prefs);
+        ZeroOneSuggestion welcome = getWelcomeSuggestion(context, prefs);
         if (welcome != null) {
             return Collections.singletonList(welcome);
         }
 
-        List<DerpFestSuggestion> available = getAvailableSuggestions(context);
+        List<ZeroOneSuggestion> available = getAvailableSuggestions(context);
         if (available.isEmpty()) {
             return Collections.emptyList();
         }
 
-        List<DerpFestSuggestion> remaining = new ArrayList<>();
-        for (DerpFestSuggestion suggestion : available) {
+        List<ZeroOneSuggestion> remaining = new ArrayList<>();
+        for (ZeroOneSuggestion suggestion : available) {
             if (!prefs.getBoolean(suggestion.id, false)) {
                 remaining.add(suggestion);
             }
@@ -136,7 +136,7 @@ public class DerpFestSuggestionProvider {
             Collections.swap(remaining, 0, remaining.size() - 1);
         }
 
-        DerpFestSuggestion chosen = remaining.get(0);
+        ZeroOneSuggestion chosen = remaining.get(0);
         prefs.edit()
                 .putString(KEY_LAST_SHOWN, chosen.id)
                 .putBoolean(KEY_SHOWN_LAST_LAUNCH, true)
@@ -146,7 +146,7 @@ public class DerpFestSuggestionProvider {
     }
 
     @Nullable
-    private static DerpFestSuggestion getWelcomeSuggestion(@NonNull Context context,
+    private static ZeroOneSuggestion getWelcomeSuggestion(@NonNull Context context,
             @NonNull SharedPreferences prefs) {
         if (prefs.getBoolean(ID_WELCOME, false)) {
             return null;
@@ -155,7 +155,7 @@ public class DerpFestSuggestionProvider {
         if (intent == null) {
             return null;
         }
-        return new DerpFestSuggestion(
+        return new ZeroOneSuggestion(
                 ID_WELCOME,
                 context.getString(R.string.derpfest_suggestion_welcome_title),
                 context.getString(R.string.derpfest_suggestion_welcome_summary),
@@ -201,12 +201,12 @@ public class DerpFestSuggestionProvider {
     }
 
     @NonNull
-    private static List<DerpFestSuggestion> getAvailableSuggestions(@NonNull Context context) {
-        List<DerpFestSuggestion> suggestions = new ArrayList<>();
+    private static List<ZeroOneSuggestion> getAvailableSuggestions(@NonNull Context context) {
+        List<ZeroOneSuggestion> suggestions = new ArrayList<>();
 
         Intent gamespaceIntent = createGamespaceIntent(context);
         if (gamespaceIntent != null) {
-            suggestions.add(new DerpFestSuggestion(
+            suggestions.add(new ZeroOneSuggestion(
                     "derpfest_gamespace",
                     context.getString(R.string.derpfest_suggestion_gamespace_title),
                     context.getString(R.string.derpfest_suggestion_gamespace_summary),
@@ -218,7 +218,7 @@ public class DerpFestSuggestionProvider {
 
         Intent customizationsIntent = createCustomizationsIntent(context);
         if (customizationsIntent != null) {
-            suggestions.add(new DerpFestSuggestion(
+            suggestions.add(new ZeroOneSuggestion(
                     "derpfest_customizations",
                     context.getString(R.string.derpfest_suggestion_customizations_title),
                     context.getString(R.string.derpfest_suggestion_customizations_summary),
@@ -230,7 +230,7 @@ public class DerpFestSuggestionProvider {
 
         Intent spoofingIntent = createSpoofingIntent(context);
         if (spoofingIntent != null) {
-            suggestions.add(new DerpFestSuggestion(
+            suggestions.add(new ZeroOneSuggestion(
                     "derpfest_spoofing",
                     context.getString(R.string.derpfest_suggestion_spoofing_title),
                     context.getString(R.string.derpfest_suggestion_spoofing_summary),
@@ -242,7 +242,7 @@ public class DerpFestSuggestionProvider {
 
         Intent buttonSettingsIntent = createButtonSettingsIntent(context);
         if (buttonSettingsIntent != null) {
-            suggestions.add(new DerpFestSuggestion(
+            suggestions.add(new ZeroOneSuggestion(
                     "derpfest_button_settings",
                     context.getString(R.string.derpfest_suggestion_button_settings_title),
                     context.getString(R.string.derpfest_suggestion_button_settings_summary),

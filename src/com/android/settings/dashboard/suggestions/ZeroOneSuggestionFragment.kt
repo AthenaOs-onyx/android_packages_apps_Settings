@@ -30,14 +30,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val SUGGESTIONS = "derpfest_suggestions"
-private const val TAG = "DerpFestSuggestionFrag"
+private const val TAG = "ZeroOneSuggestionFrag"
 private const val FLAG_IS_DISMISSIBLE = 1 shl 2
 
 /**
  * Fragment to display DerpFest-specific suggestions on the homepage.
  * This is a local implementation that doesn't require the Settings Intelligence service.
  */
-class DerpFestSuggestionFragment : InstrumentedFragment(), SplitLayoutListener {
+class ZeroOneSuggestionFragment : InstrumentedFragment(), SplitLayoutListener {
 
     private val scope = CoroutineScope(Job() + Dispatchers.Main)
     private lateinit var suggestionTile: View
@@ -69,7 +69,7 @@ class DerpFestSuggestionFragment : InstrumentedFragment(), SplitLayoutListener {
         // Restore the suggestion and skip reloading
         if (savedInstanceState != null) {
             Log.d(TAG, "Restoring suggestions")
-            savedInstanceState.getParcelableArrayList<DerpFestSuggestionProvider.DerpFestSuggestion>(
+            savedInstanceState.getParcelableArrayList<ZeroOneSuggestionProvider.ZeroOneSuggestion>(
                 SUGGESTIONS
             )?.takeIf { it.isNotEmpty() }?.let { suggestions ->
                 suggestionsRestored = true
@@ -121,7 +121,7 @@ class DerpFestSuggestionFragment : InstrumentedFragment(), SplitLayoutListener {
         startTime = SystemClock.uptimeMillis()
         scope.launch(Dispatchers.IO) {
             Log.d(TAG, "Start loading DerpFest suggestions")
-            val suggestions = DerpFestSuggestionProvider.getSuggestions(requireContext())
+            val suggestions = ZeroOneSuggestionProvider.getSuggestions(requireContext())
             Log.d(TAG, "Loaded suggestions: ${suggestions.size}")
             withContext(Dispatchers.Main) {
                 updateState(suggestions)
@@ -129,7 +129,7 @@ class DerpFestSuggestionFragment : InstrumentedFragment(), SplitLayoutListener {
         }
     }
 
-    private fun updateState(suggestions: List<DerpFestSuggestionProvider.DerpFestSuggestion>) {
+    private fun updateState(suggestions: List<ZeroOneSuggestionProvider.ZeroOneSuggestion>) {
         currentSuggestions.clear()
         if (suggestions.isEmpty()) {
             Log.d(TAG, "No suggestions available, removing")
@@ -170,12 +170,12 @@ class DerpFestSuggestionFragment : InstrumentedFragment(), SplitLayoutListener {
                     showSuggestionTile(false)
                     scope.launch(Dispatchers.IO) {
                         context?.let { ctx ->
-                            DerpFestSuggestionProvider.dismissSuggestion(ctx, dismissedId)
+                            ZeroOneSuggestionProvider.dismissSuggestion(ctx, dismissedId)
                         }
                         // After welcome, pick the next card in this session if one is due.
                         if (dismissedId == "derpfest_welcome") {
                             val next = context?.let {
-                                DerpFestSuggestionProvider.getSuggestions(it)
+                                ZeroOneSuggestionProvider.getSuggestions(it)
                             }.orEmpty()
                             withContext(Dispatchers.Main) {
                                 if (next.isNotEmpty()) {
@@ -220,6 +220,6 @@ class DerpFestSuggestionFragment : InstrumentedFragment(), SplitLayoutListener {
     }
 
     private companion object {
-        val currentSuggestions = arrayListOf<DerpFestSuggestionProvider.DerpFestSuggestion>()
+        val currentSuggestions = arrayListOf<ZeroOneSuggestionProvider.ZeroOneSuggestion>()
     }
 }

@@ -14,12 +14,12 @@ import androidx.annotation.VisibleForTesting;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
-public class DerpFestVersionPreferenceController extends BasePreferenceController {
+public class ZeroOneVersionPreferenceController extends BasePreferenceController {
 
     @VisibleForTesting
     static final String DERPFEST_VERSION_PROPERTY = "ro.zeroone.version";
 
-    public DerpFestVersionPreferenceController(Context context, String preferenceKey) {
+    public ZeroOneVersionPreferenceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
     }
 

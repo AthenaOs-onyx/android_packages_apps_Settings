@@ -25,7 +25,7 @@
             android:key="derpfest_branding_header"
             android:layout="@layout/brand_header_about"
             android:selectable="false"
-            settings:controller="com.android.settings.deviceinfo.aboutphone.DerpFestHeaderPreferenceController" />
+            settings:controller="com.android.settings.deviceinfo.aboutphone.ZeroOneHeaderPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -37,7 +37,7 @@
             android:summary="@string/derp_official_summary"
             android:layout="@layout/derp_official_banner"
             settings:enableCopying="false"
-            settings:controller="com.android.settings.deviceinfo.firmwareversion.DerpFestOfficialBannerController"/>
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.ZeroOneOfficialBannerController"/>
     </PreferenceCategory>
 
     <PreferenceCategory

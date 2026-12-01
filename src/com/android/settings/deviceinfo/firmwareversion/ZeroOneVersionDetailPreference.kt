@@ -16,7 +16,7 @@ import com.android.settingslib.metadata.PreferenceSummaryProvider
 import com.android.settingslib.preference.PreferenceBinding
 
 // LINT.IfChange
-class DerpFestVersionDetailPreference :
+class ZeroOneVersionDetailPreference :
     PreferenceMetadata, PreferenceSummaryProvider, PreferenceAvailabilityProvider,
     PreferenceBinding {
 
@@ -57,4 +57,4 @@ class DerpFestVersionDetailPreference :
         const val DERPFEST_VERSION_PROPERTY: String = "ro.zeroone.version"
     }
 }
-// LINT.ThenChange(DerpFestVersionPreferenceController.java)
+// LINT.ThenChange(ZeroOneVersionPreferenceController.java)

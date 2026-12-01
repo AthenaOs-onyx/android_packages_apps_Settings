@@ -38,7 +38,7 @@ import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.utils.ThreadUtils;
 import com.android.settingslib.widget.LayoutPreference;
 
-public class DerpFestHeaderPreferenceController extends BasePreferenceController
+public class ZeroOneHeaderPreferenceController extends BasePreferenceController
         implements DefaultLifecycleObserver {
 
     private static final String TAG = "DerpFestHeader";
@@ -65,7 +65,7 @@ public class DerpFestHeaderPreferenceController extends BasePreferenceController
     private int mGeneration;
     private boolean mListening;
 
-    public DerpFestHeaderPreferenceController(Context context, String key) {
+    public ZeroOneHeaderPreferenceController(Context context, String key) {
         super(context, key);
     }
 

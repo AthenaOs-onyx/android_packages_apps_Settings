@@ -27,7 +27,7 @@ import com.android.settings.slices.Sliceable;
 import com.android.settingslib.RestrictedLockUtils;
 import com.android.settingslib.RestrictedLockUtilsInternal;
 
-public class DerpFestOfficialBannerController extends BasePreferenceController {
+public class ZeroOneOfficialBannerController extends BasePreferenceController {
 
     private static final String TAG = "derpfestOfficialBannerCtrl";
 
@@ -35,7 +35,7 @@ public class DerpFestOfficialBannerController extends BasePreferenceController {
 
     private boolean mIsOfficialBuild = false;
 
-    public DerpFestOfficialBannerController(Context context, String key) {
+    public ZeroOneOfficialBannerController(Context context, String key) {
         super(context, key);
     }
 
