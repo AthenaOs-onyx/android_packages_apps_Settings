@@ -14,5 +14,5 @@
     <dimen name="suggestions_item_ripple_radius">8dp</dimen>
 
     <!-- Settings suggestions card -->
-    <dimen name="derpfest_card_radius">22dp</dimen>
+    <dimen name="zeroone_card_radius">22dp</dimen>
 </resources>

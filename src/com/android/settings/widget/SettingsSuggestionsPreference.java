@@ -79,7 +79,7 @@ public class SettingsSuggestionsPreference extends Preference {
         int paddingEnd = getPaddingEnd(context);
         
         // Get corner radius
-        float cornerRadius = context.getResources().getDimension(R.dimen.derpfest_card_radius);
+        float cornerRadius = context.getResources().getDimension(R.dimen.zeroone_card_radius);
         
         // Apply card styling
         cardView.setCardElevation(0f);

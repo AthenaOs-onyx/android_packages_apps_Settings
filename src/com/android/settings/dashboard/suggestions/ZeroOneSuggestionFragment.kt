@@ -29,12 +29,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private const val SUGGESTIONS = "derpfest_suggestions"
+private const val SUGGESTIONS = "zeroone_suggestions"
 private const val TAG = "ZeroOneSuggestionFrag"
 private const val FLAG_IS_DISMISSIBLE = 1 shl 2
 
 /**
- * Fragment to display DerpFest-specific suggestions on the homepage.
+ * Fragment to display ZeroOne-specific suggestions on the homepage.
  * This is a local implementation that doesn't require the Settings Intelligence service.
  */
 class ZeroOneSuggestionFragment : InstrumentedFragment(), SplitLayoutListener {
@@ -120,7 +120,7 @@ class ZeroOneSuggestionFragment : InstrumentedFragment(), SplitLayoutListener {
 
         startTime = SystemClock.uptimeMillis()
         scope.launch(Dispatchers.IO) {
-            Log.d(TAG, "Start loading DerpFest suggestions")
+            Log.d(TAG, "Start loading ZeroOne suggestions")
             val suggestions = ZeroOneSuggestionProvider.getSuggestions(requireContext())
             Log.d(TAG, "Loaded suggestions: ${suggestions.size}")
             withContext(Dispatchers.Main) {
@@ -173,7 +173,7 @@ class ZeroOneSuggestionFragment : InstrumentedFragment(), SplitLayoutListener {
                             ZeroOneSuggestionProvider.dismissSuggestion(ctx, dismissedId)
                         }
                         // After welcome, pick the next card in this session if one is due.
-                        if (dismissedId == "derpfest_welcome") {
+                        if (dismissedId == "zeroone_welcome") {
                             val next = context?.let {
                                 ZeroOneSuggestionProvider.getSuggestions(it)
                             }.orEmpty()

@@ -100,7 +100,7 @@
                 android:paddingTop="6dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="6dp"
-                android:text="@string/derpfest_whats_new"
+                android:text="@string/zeroone_whats_new"
                 android:textColor="@color/about_header_maintainer_chip_text"
                 android:textSize="14sp"
                 android:visibility="gone" />

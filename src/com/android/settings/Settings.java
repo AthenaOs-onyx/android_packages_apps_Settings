@@ -823,6 +823,6 @@ public class Settings extends SettingsActivity {
     public static class PrivateDnsSettingsActivity extends SettingsActivity { /* empty */ }
 
     /**
-     * DerpFest Customizations Activity
+     * ZeroOne Customizations Activity
      */
 }

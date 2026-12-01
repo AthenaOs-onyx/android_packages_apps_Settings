@@ -17,10 +17,10 @@
 package com.android.settings.gestures;
 
 import static android.provider.Settings.Secure.VOLUME_HUSH_GESTURE;
-import static android.provider.Settings.Secure.DERP_VOLUME_HUSH_MUTE;
-import static android.provider.Settings.Secure.DERP_VOLUME_HUSH_NORMAL;
-import static android.provider.Settings.Secure.DERP_VOLUME_HUSH_OFF;
-import static android.provider.Settings.Secure.DERP_VOLUME_HUSH_VIBRATE;
+import static android.provider.Settings.Secure.ZEROONE_VOLUME_HUSH_MUTE;
+import static android.provider.Settings.Secure.ZEROONE_VOLUME_HUSH_NORMAL;
+import static android.provider.Settings.Secure.ZEROONE_VOLUME_HUSH_OFF;
+import static android.provider.Settings.Secure.ZEROONE_VOLUME_HUSH_VIBRATE;
 
 import android.content.ContentResolver;
 import android.content.Context;
@@ -76,23 +76,23 @@ public class PreventRingingParentPreferenceController extends TogglePreferenceCo
 
         String preventRinging = Settings.Secure.getString(
                 mContext.getContentResolver(), VOLUME_HUSH_GESTURE);
-        if (preventRinging == null) preventRinging = DERP_VOLUME_HUSH_OFF;
-        return !preventRinging.equals(DERP_VOLUME_HUSH_OFF);
+        if (preventRinging == null) preventRinging = ZEROONE_VOLUME_HUSH_OFF;
+        return !preventRinging.equals(ZEROONE_VOLUME_HUSH_OFF);
     }
 
     @Override
     public boolean setChecked(boolean isChecked) {
         String preventRingingSetting = Settings.Secure.getString(
                 mContext.getContentResolver(), VOLUME_HUSH_GESTURE);
-        if (preventRingingSetting == null) preventRingingSetting = DERP_VOLUME_HUSH_OFF;
+        if (preventRingingSetting == null) preventRingingSetting = ZEROONE_VOLUME_HUSH_OFF;
 
-        final String newRingingSetting = preventRingingSetting.equals(DERP_VOLUME_HUSH_OFF)
-                ? DERP_VOLUME_HUSH_VIBRATE : preventRingingSetting;
+        final String newRingingSetting = preventRingingSetting.equals(ZEROONE_VOLUME_HUSH_OFF)
+                ? ZEROONE_VOLUME_HUSH_VIBRATE : preventRingingSetting;
 
         return Settings.Secure.putString(mContext.getContentResolver(),
                 VOLUME_HUSH_GESTURE, isChecked
                         ? newRingingSetting
-                        : DERP_VOLUME_HUSH_OFF);
+                        : ZEROONE_VOLUME_HUSH_OFF);
     }
 
     @Override
@@ -100,11 +100,11 @@ public class PreventRingingParentPreferenceController extends TogglePreferenceCo
         super.updateState(preference);
         String value = Settings.Secure.getString(
                 mContext.getContentResolver(), SECURE_KEY);
-        if (value == null) value = DERP_VOLUME_HUSH_OFF;
+        if (value == null) value = ZEROONE_VOLUME_HUSH_OFF;
         StringBuilder summary = new StringBuilder(
                 mContext.getString(R.string.switch_off_text));
         if (isVolumePowerKeyChordSetToHush()) {
-            if (!value.equals(DERP_VOLUME_HUSH_OFF)) {
+            if (!value.equals(ZEROONE_VOLUME_HUSH_OFF)) {
                 ArrayList<String> values =
                         new ArrayList<>(Arrays.asList(value.split(",", 0)));
                 if (!values.isEmpty()) {
@@ -217,12 +217,12 @@ public class PreventRingingParentPreferenceController extends TogglePreferenceCo
 
     private String getStringForMode(String mode) {
         switch (mode) {
-            case DERP_VOLUME_HUSH_VIBRATE:
+            case ZEROONE_VOLUME_HUSH_VIBRATE:
                 return mContext.getText(R.string.prevent_ringing_option_vibrate).toString();
-            case DERP_VOLUME_HUSH_MUTE:
+            case ZEROONE_VOLUME_HUSH_MUTE:
                 return mContext.getText(R.string.prevent_ringing_option_mute).toString();
         }
-        // DERP_VOLUME_HUSH_NORMAL
+        // ZEROONE_VOLUME_HUSH_NORMAL
         return mContext.getText(R.string.prevent_ringing_option_normal).toString();
     }
 }

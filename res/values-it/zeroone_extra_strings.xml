@@ -5,13 +5,13 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <!-- DerpFest -->
-    <string name="derpfest_title" translatable="false">DerpFest</string>
+    <!-- ZeroOne -->
+    <string name="zeroone_title" translatable="false">ZeroOne</string>
     <string name="about_device_name">Dispositivo</string>
 
-    <!-- About phone screen, DerpFest version -->
-    <string name="derpfest_version">Versione di DerpFest</string>
-    <string name="derpfest_version_default">Sconosciuto</string>
+    <!-- About phone screen, ZeroOne version -->
+    <string name="zeroone_version">Versione di ZeroOne</string>
+    <string name="zeroone_version_default">Sconosciuto</string>
 
     <!-- Hardware info -->
     <string name="soc_model">Modello SoC</string>
@@ -133,7 +133,7 @@
     <!-- Navigation Bar -->
     <string name="navigation_bar_enable_taskbar_title">Abilita taskbar</string>
 
-    <!-- Ver cool DerpFest Branding -->
+    <!-- Ver cool ZeroOne Branding -->
     <string name="very_cool_branding">h.</string>
     <string name="very_cool_version">Ursinia</string>
 
@@ -143,18 +143,18 @@
     <string name="more_device_info_summary">Mostra più informazioni sul dispositivo</string>
 
     <!-- About Phone Header -->
-    <string name="derpfest_device_title">Dispositivo</string>
-    <string name="derpfest_memory_storage_title">Memoria</string>
-    <string name="derpfest_battery_size_title">Capacità batteria</string>
-    <string name="derpfest_screen_res_title">Risoluzione schermo</string>
+    <string name="zeroone_device_title">Dispositivo</string>
+    <string name="zeroone_memory_storage_title">Memoria</string>
+    <string name="zeroone_battery_size_title">Capacità batteria</string>
+    <string name="zeroone_screen_res_title">Risoluzione schermo</string>
 
     <!-- My Device - Phone Number Category -->
     <string name="sim_num_info_cat">Numero di telefono</string>
 
-    <!-- DerpFest Customizations on homepage -->
-    <string name="derpfest_customizations_title">Personalizzazioni DerpFest</string>
-    <string name="derpfest_customizations_summary">Dove puoi trovare tutte le robe rotte</string>
-    <string name="menu_key_derpfest">top_level_derpfest_customizations</string>
+    <!-- ZeroOne Customizations on homepage -->
+    <string name="zeroone_customizations_title">Personalizzazioni ZeroOne</string>
+    <string name="zeroone_customizations_summary">Dove puoi trovare tutte le robe rotte</string>
+    <string name="menu_key_zeroone">top_level_zeroone_customizations</string>
 
     <!-- Per-app volume -->
     <string name="app_volume">Volume app</string>
@@ -314,8 +314,8 @@
     <string name="vpn_enforce_dns_title">Disabilita per VPN</string>
     <string name="vpn_enforce_dns_summary">Disabilita il DNS privato quando connesso a una VPN. Verrà ripristinato una volta disconnesso.</string>
 
-    <!-- DerpFest maintainer -->
-    <string name="derpfest_summary">Compilato da %s</string>
+    <!-- ZeroOne maintainer -->
+    <string name="zeroone_summary">Compilato da %s</string>
 
     <!-- Ramping ringer -->
     <string name="unit_seconds">Secondo(i)</string>
@@ -331,9 +331,9 @@
     <string name="show_ime_space_title">Mostra spazio pulsante IME</string>
     <string name="show_ime_space_summary">Abilità la funzionalità per cambiare rapidamente metodo di input e nascondere la tastiera sullo schermo dalla barra funzionalità sul fondo dello schermo mentre si scrive</string>
 
-    <!-- DerpFest official banner -->
-    <string name="derp_official_title">Lo sapevi?</string>
-    <string name="derp_official_summary">Stai attualmente utilizzando una build ufficiale di DerpFest.</string>
+    <!-- ZeroOne official banner -->
+    <string name="zeroone_official_title">Lo sapevi?</string>
+    <string name="zeroone_official_summary">Stai attualmente utilizzando una build ufficiale di ZeroOne.</string>
 
     <string name="app_list_search_apps">Cerca applicazioni</string>
     <string name="factory_reset_battery_low_dialog_title">Batteria scarica</string>

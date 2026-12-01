@@ -5,12 +5,12 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <!-- DerpFest -->
+    <!-- ZeroOne -->
     <string name="about_device_name">设备</string>
 
-    <!-- About phone screen, DerpFest version -->
-    <string name="derpfest_version">DerpFest 版本</string>
-    <string name="derpfest_version_default">未知</string>
+    <!-- About phone screen, ZeroOne version -->
+    <string name="zeroone_version">ZeroOne 版本</string>
+    <string name="zeroone_version_default">未知</string>
 
     <!-- Hardware info -->
     <string name="soc_model">SoC 型号</string>
@@ -132,7 +132,7 @@
     <!-- Navigation Bar -->
     <string name="navigation_bar_enable_taskbar_title">启用任务栏</string>
 
-    <!-- Ver cool DerpFest Branding -->
+    <!-- Ver cool ZeroOne Branding -->
     <string name="very_cool_branding">h.</string>
     <string name="very_cool_version">Ursinia</string>
 
@@ -142,10 +142,10 @@
     <string name="more_device_info_summary">显示设备的更多信息</string>
 
     <!-- About Phone Header -->
-    <string name="derpfest_device_title">设备</string>
-    <string name="derpfest_memory_storage_title">内存</string>
-    <string name="derpfest_battery_size_title">电池容量</string>
-    <string name="derpfest_screen_res_title">屏幕分辨率</string>
+    <string name="zeroone_device_title">设备</string>
+    <string name="zeroone_memory_storage_title">内存</string>
+    <string name="zeroone_battery_size_title">电池容量</string>
+    <string name="zeroone_screen_res_title">屏幕分辨率</string>
 
     <!-- My Device - Phone Number Category -->
     <string name="sim_num_info_cat">手机号码</string>
@@ -206,17 +206,17 @@
     <string name="doze_on_charge_title">在充电时始终显示息屏</string>
     <string name="doze_on_charge_summary">在充电时始终显示时间和信息</string>
 
-    <!-- DerpFest Customizations on homepage -->
-    <string name="derpfest_customizations_title">DerpFest 自定义设置</string>
-    <string name="derpfest_customizations_summary">Where the broken stuff is placed</string>
-    <string name="menu_key_derpfest">top_level_derpfest_customizations</string>
+    <!-- ZeroOne Customizations on homepage -->
+    <string name="zeroone_customizations_title">ZeroOne 自定义设置</string>
+    <string name="zeroone_customizations_summary">Where the broken stuff is placed</string>
+    <string name="menu_key_zeroone">top_level_zeroone_customizations</string>
 
-    <!-- DerpFest maintainer -->
-    <string name="derpfest_summary">由 %s 构建</string>
+    <!-- ZeroOne maintainer -->
+    <string name="zeroone_summary">由 %s 构建</string>
 
-    <!-- DerpFest official banner -->
-    <string name="derp_official_title">您知道吗？</string>
-    <string name="derp_official_summary">您正在运行 DerpFest 的官方构建。</string>
+    <!-- ZeroOne official banner -->
+    <string name="zeroone_official_title">您知道吗？</string>
+    <string name="zeroone_official_summary">您正在运行 ZeroOne 的官方构建。</string>
 
     <!-- SELinux Status -->
     <string name="selinux_status">SELinux 状态</string>

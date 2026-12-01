@@ -5,13 +5,13 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <!-- DerpFest -->
-    <string name="derpfest_title" translatable="false">DerpFest</string>
+    <!-- ZeroOne -->
+    <string name="zeroone_title" translatable="false">ZeroOne</string>
     <string name="about_device_name">裝置</string>
 
-    <!-- About phone screen, DerpFest version -->
-    <string name="derpfest_version">DerpFest 版本</string>
-    <string name="derpfest_version_default">未知</string>
+    <!-- About phone screen, ZeroOne version -->
+    <string name="zeroone_version">ZeroOne 版本</string>
+    <string name="zeroone_version_default">未知</string>
 
     <!-- Hardware info -->
     <string name="soc_model">SoC 型號</string>
@@ -36,21 +36,21 @@
     <string name="more_device_info_summary">顯示更多裝置資訊</string>
 
     <!-- About Phone Header -->
-    <string name="derpfest_device_title">裝置</string>
-    <string name="derpfest_memory_storage_title">記憶體</string>
-    <string name="derpfest_battery_size_title">電池容量</string>
-    <string name="derpfest_screen_res_title">螢幕解析度</string>
+    <string name="zeroone_device_title">裝置</string>
+    <string name="zeroone_memory_storage_title">記憶體</string>
+    <string name="zeroone_battery_size_title">電池容量</string>
+    <string name="zeroone_screen_res_title">螢幕解析度</string>
 
     <!-- My Device - Phone Number Category -->
     <string name="sim_num_info_cat">電話號碼</string>
 
-    <!-- DerpFest maintainer -->
-    <string name="derpfest_summary">由 %s 建構</string>
+    <!-- ZeroOne maintainer -->
+    <string name="zeroone_summary">由 %s 建構</string>
     <string name="zeroone_maintainer_unofficial">非官方維護者</string>
 
-    <!-- DerpFest official banner -->
-    <string name="derp_official_title">你知道嗎？</string>
-    <string name="derp_official_summary">您目前正在執行官方版本的 DerpFest。</string>
+    <!-- ZeroOne official banner -->
+    <string name="zeroone_official_title">你知道嗎？</string>
+    <string name="zeroone_official_summary">您目前正在執行官方版本的 ZeroOne。</string>
 
     <!-- Ambient wake -->
     <string name="doze_gesture_ambient_title">顯示環境顯示</string>
@@ -259,10 +259,10 @@
     <string name="back_gesture_haptic_title">觸覺回饋</string>
     <string name="back_gesture_haptic_summary">執行返回手勢時震動</string>
 
-    <!-- DerpFest Customizations on homepage -->
-    <string name="derpfest_customizations_title">DerpFest 自訂設定</string>
-    <string name="derpfest_customizations_summary">存放故障與實驗性功能的區域</string>
-    <string name="menu_key_derpfest">top_level_derpfest_customizations</string>
+    <!-- ZeroOne Customizations on homepage -->
+    <string name="zeroone_customizations_title">ZeroOne 自訂設定</string>
+    <string name="zeroone_customizations_summary">存放故障與實驗性功能的區域</string>
+    <string name="menu_key_zeroone">top_level_zeroone_customizations</string>
 
     <string name="scroll_fling_haptic_feedback_title">快速滑動捲動時震動</string>
     <string name="scroll_fling_haptic_feedback_summary">快速滑動捲動至邊緣時震動</string>
@@ -331,17 +331,17 @@
     <string name="button_settings_title">按鍵設定</string>
     <string name="gamespace_title">遊戲空間 (GameSpace)</string>
 
-    <string name="derpfest_suggestion_welcome_title">歡迎使用 DerpFest</string>
-    <string name="derpfest_suggestion_welcome_summary">探索全新的 ROM，打造專屬體驗</string>
-    <string name="derpfest_suggestion_gamespace_title">遊戲空間 (GameSpace)</string>
-    <!-- DerpFest suggestion summaries for homepage suggestion card [CHAR LIMIT=55] -->
-    <string name="derpfest_suggestion_gamespace_summary">最佳化您的遊戲體驗</string>
-    <string name="derpfest_suggestion_customizations_title">DerpFest 自訂設定</string>
-    <string name="derpfest_suggestion_customizations_summary">自訂您的裝置外觀與行為</string>
-    <string name="derpfest_suggestion_spoofing_title">偽裝設定</string>
-    <string name="derpfest_suggestion_spoofing_summary">管理裝置指紋與屬性</string>
-    <string name="derpfest_suggestion_button_settings_title">按鍵設定</string>
-    <string name="derpfest_suggestion_button_settings_summary">設定硬體按鍵動作</string>
+    <string name="zeroone_suggestion_welcome_title">歡迎使用 ZeroOne</string>
+    <string name="zeroone_suggestion_welcome_summary">探索全新的 ROM，打造專屬體驗</string>
+    <string name="zeroone_suggestion_gamespace_title">遊戲空間 (GameSpace)</string>
+    <!-- ZeroOne suggestion summaries for homepage suggestion card [CHAR LIMIT=55] -->
+    <string name="zeroone_suggestion_gamespace_summary">最佳化您的遊戲體驗</string>
+    <string name="zeroone_suggestion_customizations_title">ZeroOne 自訂設定</string>
+    <string name="zeroone_suggestion_customizations_summary">自訂您的裝置外觀與行為</string>
+    <string name="zeroone_suggestion_spoofing_title">偽裝設定</string>
+    <string name="zeroone_suggestion_spoofing_summary">管理裝置指紋與屬性</string>
+    <string name="zeroone_suggestion_button_settings_title">按鍵設定</string>
+    <string name="zeroone_suggestion_button_settings_summary">設定硬體按鍵動作</string>
 
     <!-- Smart 5G -->
     <string name="smart_5g_title">智慧 5G</string>

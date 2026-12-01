@@ -30,10 +30,10 @@
         settings:searchable="false"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController"/>
 
-    <!-- DerpFest version -->
+    <!-- ZeroOne version -->
     <Preference
-        android:key="derpfest_version"
-        android:title="@string/derpfest_version"
+        android:key="zeroone_version"
+        android:title="@string/zeroone_version"
         android:summary="@string/summary_placeholder"
         settings:enableCopying="true"
         settings:searchable="false"

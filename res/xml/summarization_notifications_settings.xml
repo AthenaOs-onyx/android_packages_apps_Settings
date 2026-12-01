@@ -67,7 +67,7 @@
 
     </PreferenceCategory>
 
-    <!-- DerpFest: on-device summary model management -->
+    <!-- ZeroOne: on-device summary model management -->
     <Preference
         android:key="notification_summarization_model"
         android:title="@string/notification_summarization_model_title"

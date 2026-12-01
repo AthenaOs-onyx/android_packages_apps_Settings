@@ -32,7 +32,7 @@ class DozeService : Service() {
     }
 
     companion object {
-        private const val TAG = "DerpFestDozeService"
+        private const val TAG = "ZeroOneDozeService"
         private const val DEBUG = false
     }
 

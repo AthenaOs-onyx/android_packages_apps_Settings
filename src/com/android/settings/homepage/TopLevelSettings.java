@@ -74,7 +74,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
 
     private static final String TAG = "TopLevelSettings";
-    private static final String KEY_DERPFEST = "top_level_derpfest";
+    private static final String KEY_ZEROONE = "top_level_zeroone";
     private static final String SAVED_HIGHLIGHT_MIXIN = "highlight_mixin";
     private static final String PREF_KEY_SUPPORT = "top_level_support";
 
@@ -615,13 +615,13 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     }
 
     private void updateZeroSummary() {
-        Preference derpfest = findPreference(KEY_DERPFEST);
-        if (derpfest != null) {
+        Preference zeroone = findPreference(KEY_ZEROONE);
+        if (zeroone != null) {
             String[] summaries = getContext().getResources().getStringArray(
                     R.array.zeroone_summaries);
             Random rnd = new Random();
             int summNO = rnd.nextInt(summaries.length);
-            derpfest.setSummary(summaries[summNO]);
+            zeroone.setSummary(summaries[summNO]);
         }
     }
 

@@ -6,7 +6,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- About phone screen, ZeroOne version -->
-    <string name="derpfest_version">ZeroOne version</string>
+    <string name="zeroone_version">ZeroOne version</string>
 
     <!-- Hardware info -->
     <string name="soc_model">SoC Model</string>
@@ -25,20 +25,20 @@
     <string name="copied_to_clipboard">Copied to clipboard</string>
     <string name="longpress_to_clipboard">Long-press to copy</string>
 
-    <!-- DerpFest maintainer: empty by default; device trees overlay with maintainer name.
+    <!-- ZeroOne maintainer: empty by default; device trees overlay with maintainer name.
          When empty, zeroone_maintainer_unofficial is shown (translatable). -->
-    <string name="derpfest_summary">Built by %s</string>
+    <string name="zeroone_summary">Built by %s</string>
     <string name="zeroone_maintainer"></string>
     <string name="zeroone_maintainer_unofficial">Unofficial Maintainer</string>
     <!-- Chip on the About phone header. Opens the changelog. -->
-    <string name="derpfest_whats_new">What\'s new</string>
+    <string name="zeroone_whats_new">What\'s new</string>
     <!-- TalkBack description for the About phone header when it opens the changelog.
-         %1$s is the maintainer line, %2$s is derpfest_whats_new. -->
-    <string name="derpfest_about_header_content_description">%1$s. %2$s</string>
+         %1$s is the maintainer line, %2$s is zeroone_whats_new. -->
+    <string name="zeroone_about_header_content_description">%1$s. %2$s</string>
 
     <!-- ZeroOne official banner -->
-    <string name="derp_official_title">Did you know?</string>
-    <string name="derp_official_summary">You\'re currently running an official build of ZeroOne.</string>
+    <string name="zeroone_official_title">Did you know?</string>
+    <string name="zeroone_official_summary">You\'re currently running an official build of ZeroOne.</string>
 
     <!-- About Device - Custom firmware version display -->
     <string name="about_device_firmware_version" translatable="false">Android 17</string>
@@ -281,9 +281,9 @@
     <string name="show_ime_space_summary">Enable the input method quick switch feature to switch input methods or hide the on-screen keyboard from the feature bar at the bottom of the screen when typing</string>
 
     <!-- ZeroOne Customizations on homepage -->
-    <string name="derpfest_customizations_title">ZeroOne Customizations</string>
-    <string name="derpfest_customizations_summary">Personalize visuals, motion, blur, and controls</string>
-    <string name="menu_key_derpfest">top_level_derpfest_customizations</string>
+    <string name="zeroone_customizations_title">ZeroOne Customizations</string>
+    <string name="zeroone_customizations_summary">Personalize visuals, motion, blur, and controls</string>
+    <string name="menu_key_zeroone">top_level_zeroone_customizations</string>
 
     <!-- Running services - Background processes tab -->
     <string name="background_processes_settings_title">Background processes</string>
@@ -316,16 +316,16 @@
     <string name="gamespace_title">GameSpace</string>
 
     <!-- ZeroOne homepage suggestion cards [CHAR LIMIT=55] -->
-    <string name="derpfest_suggestion_welcome_title">Welcome to ZeroOne</string>
-    <string name="derpfest_suggestion_welcome_summary">Explore your new ROM and make it yours</string>
-    <string name="derpfest_suggestion_gamespace_title">GameSpace</string>
-    <string name="derpfest_suggestion_gamespace_summary">Optimize your gaming experience</string>
-    <string name="derpfest_suggestion_customizations_title">ZeroOne Customizations</string>
-    <string name="derpfest_suggestion_customizations_summary">Customize your device appearance and behavior</string>
-    <string name="derpfest_suggestion_spoofing_title">Spoofing</string>
-    <string name="derpfest_suggestion_spoofing_summary">Manage device fingerprint and properties</string>
-    <string name="derpfest_suggestion_button_settings_title">Button settings</string>
-    <string name="derpfest_suggestion_button_settings_summary">Configure hardware button actions</string>
+    <string name="zeroone_suggestion_welcome_title">Welcome to ZeroOne</string>
+    <string name="zeroone_suggestion_welcome_summary">Explore your new ROM and make it yours</string>
+    <string name="zeroone_suggestion_gamespace_title">GameSpace</string>
+    <string name="zeroone_suggestion_gamespace_summary">Optimize your gaming experience</string>
+    <string name="zeroone_suggestion_customizations_title">ZeroOne Customizations</string>
+    <string name="zeroone_suggestion_customizations_summary">Customize your device appearance and behavior</string>
+    <string name="zeroone_suggestion_spoofing_title">Spoofing</string>
+    <string name="zeroone_suggestion_spoofing_summary">Manage device fingerprint and properties</string>
+    <string name="zeroone_suggestion_button_settings_title">Button settings</string>
+    <string name="zeroone_suggestion_button_settings_summary">Configure hardware button actions</string>
 
     <!-- AOD Schedule -->
     <string name="always_on_display_schedule_title">Always on display schedule</string>

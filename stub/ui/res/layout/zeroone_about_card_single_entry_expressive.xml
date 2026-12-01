@@ -8,14 +8,14 @@
     <LinearLayout
         android:gravity="center_vertical"
         android:layout_width="fill_parent"
-        android:layout_marginVertical="@dimen/derpfest_pref_vert"
+        android:layout_marginVertical="@dimen/zeroone_pref_vert"
         android:layout_height="wrap_content">
 
         <RelativeLayout
             android:layout_width="0.0dip"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/derpfest_cardview_margin_list"
-            android:layout_marginBottom="@dimen/derpfest_cardview_margin_list"
+            android:layout_marginTop="@dimen/zeroone_cardview_margin_list"
+            android:layout_marginBottom="@dimen/zeroone_cardview_margin_list"
             android:layout_weight="1.0">
             <TextView
                 android:id="@android:id/title"
@@ -26,7 +26,7 @@
                 android:paddingEnd="146dp"
                 android:singleLine="true"
                 android:maxLines="1"
-                style="@style/derpfest_about_cardview_text_primary" />
+                style="@style/zeroone_about_cardview_text_primary" />
 
             <Space
                 android:layout_width="0dp"
@@ -43,7 +43,7 @@
                 android:gravity="center_vertical"
                 android:layout_marginStart="18dp"
                 android:maxLines="1"
-                style="@style/derpfest_about_cardview_text_secondary"/>
+                style="@style/zeroone_about_cardview_text_secondary"/>
 
         </RelativeLayout>
     </LinearLayout>

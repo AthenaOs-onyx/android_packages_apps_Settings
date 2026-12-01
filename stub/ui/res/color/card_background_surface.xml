@@ -17,5 +17,5 @@
 
 <selector xmlns:android="http://schemas.android.com/apk/res/android"
           xmlns:androidprv="http://schemas.android.com/apk/prv/res/android">
-    <item android:color="@color/derpfest_card_background"/>
+    <item android:color="@color/zeroone_card_background"/>
 </selector>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="derpfest_about_cardview_text_primary">
+    <style name="zeroone_about_cardview_text_primary">
         <item name="android:textSize">16sp</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>
         <item name="android:textStyle">normal</item>
         <item name="android:fontFamily">@*android:string/config_headlineFontFamily</item>
     </style>
 
-    <style name="derpfest_about_cardview_text_secondary">
+    <style name="zeroone_about_cardview_text_secondary">
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">?android:attr/textColorSecondary</item>
         <item name="android:textStyle">normal</item>
@@ -17,13 +17,13 @@
         <item name="android:fontFamily">@*android:string/config_headlineFontFamily</item>
     </style>
 
-    <style name="TextAppearance.derpfestInfoTitle">
+    <style name="TextAppearance.zerooneInfoTitle">
         <item name="android:textColor">?android:attr/textColorPrimary</item>
         <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
-    <style name="TextAppearance.derpfestInfoSummary">
+    <style name="TextAppearance.zerooneInfoSummary">
         <item name="android:textColor">?android:attr/textColorSecondary</item>
         <item name="android:textSize">12.5sp</item>
         <item name="android:lineSpacingMultiplier">1.3</item>

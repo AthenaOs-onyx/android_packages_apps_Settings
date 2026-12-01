@@ -71,7 +71,7 @@ public class SystemSuggestionsController extends BasePreferenceController {
         // Add spoofing suggestion
         Intent spoofingIntent = createSpoofingIntent(context);
         if (spoofingIntent != null) {
-            // Get spoofing title from DerpFestCustomizations package
+            // Get spoofing title from ZeroOneCustomizations package
             String spoofingTitle = getStringFromPackage(context, "org.derpfest.customizations", 
                     "spoofing_title");
             if (spoofingTitle == null) {

@@ -36,10 +36,10 @@ import com.android.settingslib.widget.LayoutPreference;
 
 public class ZeroOneInfoPreferenceController extends AbstractPreferenceController {
 
-    private static final String KEY_DERPFEST_INFO = "about_phone_info_header";
+    private static final String KEY_ZEROONE_INFO = "about_phone_info_header";
     private static final String KEY_DEVICE_NAME = "device_name_in_card";
 
-    private static final String PROP_DERPFEST_DEVICE = "ro.product.model";
+    private static final String PROP_ZEROONE_DEVICE = "ro.product.model";
     
     private Fragment mFragment;
     private TextView mDeviceNameView;
@@ -56,11 +56,11 @@ public class ZeroOneInfoPreferenceController extends AbstractPreferenceControlle
     @Override
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
-        final LayoutPreference derpfestInfoPreference = screen.findPreference(KEY_DERPFEST_INFO);
-        final TextView device = (TextView) derpfestInfoPreference.findViewById(R.id.device_summary);
-        final TextView storage = (TextView) derpfestInfoPreference.findViewById(R.id.memory_storage_summary);
-        final TextView battery = (TextView) derpfestInfoPreference.findViewById(R.id.battery_size_summary);
-        final TextView infoScreen = (TextView) derpfestInfoPreference.findViewById(R.id.screen_res_summary);
+        final LayoutPreference zerooneInfoPreference = screen.findPreference(KEY_ZEROONE_INFO);
+        final TextView device = (TextView) zerooneInfoPreference.findViewById(R.id.device_summary);
+        final TextView storage = (TextView) zerooneInfoPreference.findViewById(R.id.memory_storage_summary);
+        final TextView battery = (TextView) zerooneInfoPreference.findViewById(R.id.battery_size_summary);
+        final TextView infoScreen = (TextView) zerooneInfoPreference.findViewById(R.id.screen_res_summary);
         
         // Display device name (editable) instead of model
         mDeviceNameView = device;
@@ -151,6 +151,6 @@ public class ZeroOneInfoPreferenceController extends AbstractPreferenceControlle
 
     @Override
     public String getPreferenceKey() {
-        return KEY_DERPFEST_INFO;
+        return KEY_ZEROONE_INFO;
     }
 }

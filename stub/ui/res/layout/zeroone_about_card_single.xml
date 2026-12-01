@@ -3,14 +3,14 @@
     android:layout_width="fill_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/card_single_background_ripple"
-    android:layout_marginHorizontal="@dimen/derpfest_cardview_padding"
+    android:layout_marginHorizontal="@dimen/zeroone_cardview_padding"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <LinearLayout
         android:gravity="center_vertical"
         android:layout_width="fill_parent"
-        android:layout_marginVertical="@dimen/derpfest_pref_vert"
+        android:layout_marginVertical="@dimen/zeroone_pref_vert"
         android:layout_height="wrap_content">
 
         <FrameLayout
@@ -33,21 +33,21 @@
         <RelativeLayout
             android:layout_width="0.0dip"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/derpfest_cardview_margin_list"
-            android:layout_marginBottom="@dimen/derpfest_cardview_margin_list"
+            android:layout_marginTop="@dimen/zeroone_cardview_margin_list"
+            android:layout_marginBottom="@dimen/zeroone_cardview_margin_list"
             android:layout_weight="1.0"
-            android:layout_marginEnd="@dimen/derpfest_cardview_padding">
+            android:layout_marginEnd="@dimen/zeroone_cardview_padding">
             <TextView
                 android:id="@android:id/title"
                 android:ellipsize="marquee"
                 android:fadingEdge="horizontal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/derpfest_cardview_padding"
+                android:layout_marginStart="@dimen/zeroone_cardview_padding"
                 android:paddingEnd="128dp"
                 android:singleLine="true"
                 android:maxLines="1"
-                style="@style/derpfest_about_cardview_text_primary" />
+                style="@style/zeroone_about_cardview_text_primary" />
 
             <Space
                 android:layout_width="0dp"
@@ -64,7 +64,7 @@
                 android:gravity="center_vertical"
                 android:layout_marginStart="18dp"
                 android:maxLines="1"
-                style="@style/derpfest_about_cardview_text_secondary"/>
+                style="@style/zeroone_about_cardview_text_secondary"/>
 
         </RelativeLayout>
         <LinearLayout

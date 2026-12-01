@@ -25,12 +25,12 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Provides DerpFest-specific suggestions for the homepage suggestion card.
+ * Provides ZeroOne-specific suggestions for the homepage suggestion card.
  */
 public class ZeroOneSuggestionProvider {
 
     /**
-     * Represents a DerpFest suggestion with title, summary, icon, and intent.
+     * Represents a ZeroOne suggestion with title, summary, icon, and intent.
      */
     public static class ZeroOneSuggestion implements Parcelable {
         @NonNull
@@ -93,15 +93,15 @@ public class ZeroOneSuggestionProvider {
     }
 
     private static final int FLAG_IS_DISMISSIBLE = 1 << 2;
-    private static final String PREFS_NAME = "derpfest_suggestions_dismissed";
+    private static final String PREFS_NAME = "zeroone_suggestions_dismissed";
     private static final String KEY_LAST_SHOWN = "last_shown";
     private static final String KEY_SHOWN_LAST_LAUNCH = "shown_last_launch";
     private static final String KEY_FORCE_NEXT_SHOW = "force_next_show";
-    private static final String ID_WELCOME = "derpfest_welcome";
+    private static final String ID_WELCOME = "zeroone_welcome";
     private static final float SHOW_PROBABILITY = 0.4f;
 
     /**
-     * Gets a single DerpFest suggestion for this homepage visit, or none.
+     * Gets a single ZeroOne suggestion for this homepage visit, or none.
      * A welcome card is shown until the user dismisses it. Other cards appear
      * only on some launches, never two visits in a row, and dismissed
      * suggestions are never shown again. After the welcome card is dismissed,
@@ -157,8 +157,8 @@ public class ZeroOneSuggestionProvider {
         }
         return new ZeroOneSuggestion(
                 ID_WELCOME,
-                context.getString(R.string.derpfest_suggestion_welcome_title),
-                context.getString(R.string.derpfest_suggestion_welcome_summary),
+                context.getString(R.string.zeroone_suggestion_welcome_title),
+                context.getString(R.string.zeroone_suggestion_welcome_summary),
                 Icon.createWithResource(context, R.drawable.ic_zeroone_suggestions_logo),
                 intent,
                 FLAG_IS_DISMISSIBLE
@@ -207,9 +207,9 @@ public class ZeroOneSuggestionProvider {
         Intent gamespaceIntent = createGamespaceIntent(context);
         if (gamespaceIntent != null) {
             suggestions.add(new ZeroOneSuggestion(
-                    "derpfest_gamespace",
-                    context.getString(R.string.derpfest_suggestion_gamespace_title),
-                    context.getString(R.string.derpfest_suggestion_gamespace_summary),
+                    "zeroone_gamespace",
+                    context.getString(R.string.zeroone_suggestion_gamespace_title),
+                    context.getString(R.string.zeroone_suggestion_gamespace_summary),
                     Icon.createWithResource(context, R.drawable.ic_zeroone_suggestions_logo),
                     gamespaceIntent,
                     FLAG_IS_DISMISSIBLE
@@ -219,9 +219,9 @@ public class ZeroOneSuggestionProvider {
         Intent customizationsIntent = createCustomizationsIntent(context);
         if (customizationsIntent != null) {
             suggestions.add(new ZeroOneSuggestion(
-                    "derpfest_customizations",
-                    context.getString(R.string.derpfest_suggestion_customizations_title),
-                    context.getString(R.string.derpfest_suggestion_customizations_summary),
+                    "zeroone_customizations",
+                    context.getString(R.string.zeroone_suggestion_customizations_title),
+                    context.getString(R.string.zeroone_suggestion_customizations_summary),
                     Icon.createWithResource(context, R.drawable.ic_zeroone_suggestions_logo),
                     customizationsIntent,
                     FLAG_IS_DISMISSIBLE
@@ -231,9 +231,9 @@ public class ZeroOneSuggestionProvider {
         Intent spoofingIntent = createSpoofingIntent(context);
         if (spoofingIntent != null) {
             suggestions.add(new ZeroOneSuggestion(
-                    "derpfest_spoofing",
-                    context.getString(R.string.derpfest_suggestion_spoofing_title),
-                    context.getString(R.string.derpfest_suggestion_spoofing_summary),
+                    "zeroone_spoofing",
+                    context.getString(R.string.zeroone_suggestion_spoofing_title),
+                    context.getString(R.string.zeroone_suggestion_spoofing_summary),
                     Icon.createWithResource(context, R.drawable.ic_zeroone_suggestions_logo),
                     spoofingIntent,
                     FLAG_IS_DISMISSIBLE
@@ -243,9 +243,9 @@ public class ZeroOneSuggestionProvider {
         Intent buttonSettingsIntent = createButtonSettingsIntent(context);
         if (buttonSettingsIntent != null) {
             suggestions.add(new ZeroOneSuggestion(
-                    "derpfest_button_settings",
-                    context.getString(R.string.derpfest_suggestion_button_settings_title),
-                    context.getString(R.string.derpfest_suggestion_button_settings_summary),
+                    "zeroone_button_settings",
+                    context.getString(R.string.zeroone_suggestion_button_settings_title),
+                    context.getString(R.string.zeroone_suggestion_button_settings_summary),
                     Icon.createWithResource(context, R.drawable.ic_zeroone_suggestions_logo),
                     buttonSettingsIntent,
                     FLAG_IS_DISMISSIBLE

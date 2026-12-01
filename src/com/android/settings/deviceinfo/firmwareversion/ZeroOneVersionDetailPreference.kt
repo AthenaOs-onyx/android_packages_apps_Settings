@@ -21,13 +21,13 @@ class ZeroOneVersionDetailPreference :
     PreferenceBinding {
 
     override val key: String
-        get() = "derpfest_version"
+        get() = "zeroone_version"
 
     override val purpose: Int
         get() = R.string.os_firmware_version_purpose
 
     override val title: Int
-        get() = R.string.derpfest_version
+        get() = R.string.zeroone_version
 
     override val indexable
         get() = false
@@ -35,7 +35,7 @@ class ZeroOneVersionDetailPreference :
     override fun tags(context: Context) = arrayOf(TAG_DEVICE_STATE_PREFERENCE)
 
     override val availabilityDescription =
-        "The device must have a DerpFest version property set."
+        "The device must have a ZeroOne version property set."
 
     override fun getAvailabilityStability() = PreconditionStability.STABLE_UNTIL_APK_UPDATE
 

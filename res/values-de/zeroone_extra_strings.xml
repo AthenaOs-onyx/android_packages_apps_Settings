@@ -5,8 +5,8 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <!-- About phone screen, DerpFest version -->
-    <string name="derpfest_version">DerpFest-Version</string>
+    <!-- About phone screen, ZeroOne version -->
+    <string name="zeroone_version">ZeroOne-Version</string>
 
     <!-- Hardware info -->
     <string name="soc_model">SoC-Modell</string>
@@ -30,21 +30,21 @@
     <string name="more_device_info">Weitere Informationen</string>
 
     <!-- About Phone Header -->
-    <string name="derpfest_device_title">Gerät</string>
-    <string name="derpfest_memory_storage_title">Speicher</string>
-    <string name="derpfest_battery_size_title">Batteriekapazität</string>
-    <string name="derpfest_screen_res_title">Bildschirmauflösung</string>
+    <string name="zeroone_device_title">Gerät</string>
+    <string name="zeroone_memory_storage_title">Speicher</string>
+    <string name="zeroone_battery_size_title">Batteriekapazität</string>
+    <string name="zeroone_screen_res_title">Bildschirmauflösung</string>
 
     <!-- My Device - Phone Number Category -->
     <string name="sim_num_info_cat">Telefonnummer</string>
 
-    <!-- DerpFest maintainer -->
-    <string name="derpfest_summary">Gebaut von %s</string>
+    <!-- ZeroOne maintainer -->
+    <string name="zeroone_summary">Gebaut von %s</string>
     <string name="zeroone_maintainer_unofficial">Inoffizieller Maintainer</string>
 
-    <!-- DerpFest official banner -->
-    <string name="derp_official_title">Wusstest Du schon?</string>
-    <string name="derp_official_summary">Du verwendest derzeit eine offizielle Build von DerpFest.</string>
+    <!-- ZeroOne official banner -->
+    <string name="zeroone_official_title">Wusstest Du schon?</string>
+    <string name="zeroone_official_summary">Du verwendest derzeit eine offizielle Build von ZeroOne.</string>
 
     <!-- Ambient wake -->
     <string name="doze_gesture_ambient_title">Inaktivitätsdisplay anzeigen</string>
@@ -237,17 +237,17 @@
     <string name="settings_suggestions_title">Weitere Einstellungen gesucht?</string>
     <string name="button_settings_title">Tasteneinstellungen</string>
 
-    <!-- DerpFest homepage suggestion cards [CHAR LIMIT=55] -->
-    <string name="derpfest_suggestion_welcome_title">Willkommen bei DerpFest</string>
-    <string name="derpfest_suggestion_welcome_summary">Entdecke deine neue ROM und passe sie an, wie es dir gefällt</string>
-    <string name="derpfest_suggestion_gamespace_title">GameSpace</string>
-    <string name="derpfest_suggestion_gamespace_summary">Optimiere dein Spielerlebnis</string>
-    <string name="derpfest_suggestion_customizations_title">DerpFest-Einstellungen</string>
-    <string name="derpfest_suggestion_customizations_summary">Passe Aussehen und Verhalten deines Geräts an</string>
-    <string name="derpfest_suggestion_spoofing_title">Spoofing</string>
-    <string name="derpfest_suggestion_spoofing_summary">Geräte-Fingerprint und Eigenschaften verwalten</string>
-    <string name="derpfest_suggestion_button_settings_title">Tasteneinstellungen</string>
-    <string name="derpfest_suggestion_button_settings_summary">Aktionen der Hardwaretasten festlegen</string>
+    <!-- ZeroOne homepage suggestion cards [CHAR LIMIT=55] -->
+    <string name="zeroone_suggestion_welcome_title">Willkommen bei ZeroOne</string>
+    <string name="zeroone_suggestion_welcome_summary">Entdecke deine neue ROM und passe sie an, wie es dir gefällt</string>
+    <string name="zeroone_suggestion_gamespace_title">GameSpace</string>
+    <string name="zeroone_suggestion_gamespace_summary">Optimiere dein Spielerlebnis</string>
+    <string name="zeroone_suggestion_customizations_title">ZeroOne-Einstellungen</string>
+    <string name="zeroone_suggestion_customizations_summary">Passe Aussehen und Verhalten deines Geräts an</string>
+    <string name="zeroone_suggestion_spoofing_title">Spoofing</string>
+    <string name="zeroone_suggestion_spoofing_summary">Geräte-Fingerprint und Eigenschaften verwalten</string>
+    <string name="zeroone_suggestion_button_settings_title">Tasteneinstellungen</string>
+    <string name="zeroone_suggestion_button_settings_summary">Aktionen der Hardwaretasten festlegen</string>
 
     <!-- Clear calling -->
     <string name="clear_calling_footer">"Um deine Privatsphäre zu schützen, sendet die Funktion „Glasklare Anrufe“ keine Audioinhalte oder Gespräche an Google.
@@ -323,10 +323,10 @@ Die Funktion „Glasklare Anrufe“ ist bei der WLAN-Telefonie und in den meiste
     <string name="back_gesture_haptic_title">Haptisches Feedback</string>
     <string name="back_gesture_haptic_summary">Bei einer Zurück-Geste vibrieren</string>
 
-    <!-- DerpFest customizations -->
-    <string name="derpfest_customizations_title">DerpFest-Einstellungen</string>
-    <string name="derpfest_customizations_summary">Hier liegt das kaputte Zeug</string>
-    <string name="menu_key_derpfest">top_level_derpfest_customizations</string>
+    <!-- ZeroOne customizations -->
+    <string name="zeroone_customizations_title">ZeroOne-Einstellungen</string>
+    <string name="zeroone_customizations_summary">Hier liegt das kaputte Zeug</string>
+    <string name="menu_key_zeroone">top_level_zeroone_customizations</string>
     <string name="gamespace_title">GameSpace</string>
     <string name="hide_developer_status_title">Entwicklerstatus verbergen</string>
     <string name="hide_developer_status_summary">Entwicklerstatus für ausgewählte Apps verbergen</string>

@@ -12,19 +12,19 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- Ver cool DerpFest Nranding -->
-    <string name="very_cool_branding">DerpFest</string>
+    <!-- Ver cool ZeroOne Nranding -->
+    <string name="very_cool_branding">ZeroOne</string>
     <string name="very_cool_version">15.2</string>
 
     <!-- About Phone -->
-    <string name="keywords_top_level_device_info">about phone, derpfest, device name</string>
+    <string name="keywords_top_level_device_info">about phone, zeroone, device name</string>
     <string name="more_device_info">Більше</string>
     <string name="more_device_info_summary">Більше інформації про пристрій</string>
 
     <!-- About Phone Header -->
-    <string name="derpfest_device_title">Пристрій</string>
-    <string name="derpfest_memory_storage_title">БАРАН</string>
-    <string name="derpfest_screen_res_title">Роздільна здатність</string>
+    <string name="zeroone_device_title">Пристрій</string>
+    <string name="zeroone_memory_storage_title">БАРАН</string>
+    <string name="zeroone_screen_res_title">Роздільна здатність</string>
 
         <!-- My Device - Phone Number Category -->
     <string name="sim_num_info_cat">Номер телефону</string>

@@ -525,7 +525,7 @@ fun QuickToggleTile(
     }
 }
 
-/** Navigation row for opening category fragments and DerpFestParts activities. */
+/** Navigation row for opening category fragments and ZeroOneParts activities. */
 @Composable
 fun NavRow(
     title: String,

@@ -29,9 +29,9 @@ import com.android.settingslib.RestrictedLockUtilsInternal;
 
 public class ZeroOneOfficialBannerController extends BasePreferenceController {
 
-    private static final String TAG = "derpfestOfficialBannerCtrl";
+    private static final String TAG = "ZeroOneOfficialBannerCtrl";
 
-    private static final String KEY_DERP_VERSION_PROP = "ro.zeroone.releasetype";
+    private static final String KEY_ZEROONE_VERSION_PROP = "ro.zeroone.releasetype";
 
     private boolean mIsOfficialBuild = false;
 
@@ -41,7 +41,7 @@ public class ZeroOneOfficialBannerController extends BasePreferenceController {
 
     @Override
     public int getAvailabilityStatus() {
-        String mAvailable = SystemProperties.get(KEY_DERP_VERSION_PROP,
+        String mAvailable = SystemProperties.get(KEY_ZEROONE_VERSION_PROP,
                 mContext.getString(R.string.unknown));
         String maintainer = mContext.getString(R.string.zeroone_maintainer);
         // Only show banner when build is official and device tree set a maintainer (non-empty)

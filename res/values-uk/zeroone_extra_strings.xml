@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="pattern_custom">Кастомний</string>
-    <string name="derpfest_customizations_title">Кастомізація DerpFest</string>
+    <string name="zeroone_customizations_title">Кастомізація ZeroOne</string>
     <string name="prevent_ringing_option_normal">Нормальний</string>
     <string name="per_app_config_empty_text">Жодна з встановлених програм не підтримує поточні налаштування</string>
     <string name="display_cutout_force_fullscreen_search_apps">Шукати програми</string>
     <string name="back_gesture_haptic_title">Тактильний зворотний зв\'язок</string>
     <string name="always_on_display_schedule_title">Розклад Always on display</string>
     <string name="timeout_summary_1min">1 хвилина</string>
-    <string name="derpfest_screen_res_title">Роздільна здатність</string>
+    <string name="zeroone_screen_res_title">Роздільна здатність</string>
     <string name="incall_vibrate_disconnect_title">Вібрація при відключенні</string>
     <string name="adaptive_playback_timeout_10_min_summary">Увімкнено (10 хвилин)</string>
-    <string name="derp_official_title">Ви знали?</string>
+    <string name="zeroone_official_title">Ви знали?</string>
     <string name="always_on_display_schedule_mixed_sunrise">Вмикається від якогось часу до сходу сонця</string>
     <string name="per_app_refresh_rate_summary">Налаштуйте частоту оновлення окремо для кожної програми</string>
     <string name="custom_timeout_summary_20mins">20 хвилин</string>
@@ -21,11 +21,11 @@
     <string name="adaptive_playback_screen_title">Смарт-пауза</string>
     <string name="wifi_hotspot_client_limit_title">Обмеження на кількість підключених пристроїв</string>
     <string name="custom_timeout_summary_2hours">2 години</string>
-    <string name="derpfest_version_default">Невідомий</string>
+    <string name="zeroone_version_default">Невідомий</string>
     <string name="total_ram">Загальна ОЗУ</string>
     <string name="swipe_to_screenshot_gesture_summary">Проведіть трьома пальцями, щоб зробити знімок екрана</string>
     <string name="prevent_ringing_option_cycle_summary">Увімкнено (перемикання режимів)</string>
-    <string name="derpfest_summary">Зібрано %s</string>
+    <string name="zeroone_summary">Зібрано %s</string>
     <string name="copied_to_clipboard">Скопійовано до буфера обміну</string>
     <string name="per_app_refresh_rate_title">Налаштування частоти оновлення для кожного додатка</string>
     <string name="doze_on_charge_title">Завжди показувати під час заряджання</string>
@@ -46,7 +46,7 @@
     <string name="custom_timeout_summary_15secs">15 секунд</string>
     <string name="custom_vibration_pattern_title">Кастомний патерн</string>
     <string name="touch_haptic_title">Інші налаштування для тактильного зворотного зв\'язку</string>
-    <string name="derpfest_device_title">Пристрій</string>
+    <string name="zeroone_device_title">Пристрій</string>
     <string name="wifi_hotspot_ap_band_title">Частота точки доступу</string>
     <string name="bluetooth_timeout_summary">Bluetooth вимкнеться після <xliff:g id="timeout_description">%1$s</xliff:g>, якщо не буде підключено жодного пристрою</string>
     <string name="pulse_on_new_tracks_summary">Показувати ambient display під час відтворення нової музичної композиції</string>
@@ -63,7 +63,7 @@
     <string name="more_device_info_summary">Показати більше інформації про пристрій</string>
     <string name="app_volume">Гучність програми</string>
     <string name="haptic_on_power_menu_title">Меню живлення</string>
-    <string name="derpfest_version">Версія DerpFest</string>
+    <string name="zeroone_version">Версія ZeroOne</string>
     <string name="back_gesture_arrow_summary">Показати анімовану стрілку для жесту назад</string>
     <string name="wifi_hotspot_client_manager_title">Підключені пристрої</string>
     <string name="enable_blurs_on_windows_title">Увімкнути блюр</string>
@@ -72,7 +72,7 @@
     <string name="adaptive_playback_timeout_none">Без тайм-ауту</string>
     <string name="display_cutout_force_fullscreen_summary">Змусити програми ігнорувати простір під вирізом</string>
     <string name="notification_sound_vib_screen_on_title">Набридливі сповіщення</string>
-    <string name="derp_official_summary">Наразі ви використовуєте офіційний білд DerpFest.</string>
+    <string name="zeroone_official_summary">Наразі ви використовуєте офіційний білд ZeroOne.</string>
     <string name="back_gesture_haptic_summary">Вібрація при виконанні жесту назад</string>
     <string name="adaptive_playback_disabled_summary">Вимкнено</string>
     <string name="vpn_enforce_dns_summary">Вимикає приватний DNS при підключенні до VPN. Він відновиться після відключення.</string>
@@ -87,7 +87,7 @@
     <string name="hdr_display_title">Покращена яскравість HDR</string>
     <string name="custom_timeout_summary_36hours">36 годин</string>
     <string name="gesture_wake">Повністю прокинути</string>
-    <string name="derpfest_memory_storage_title">Пам\'ять</string>
+    <string name="zeroone_memory_storage_title">Пам\'ять</string>
     <string name="incall_vibrate_connect_title">Вібрація при підключенні</string>
     <string name="adaptive_playback_enabled">Використовувати розумну паузу</string>
     <string name="navbar_gesture_handle_category">Хендл жесту</string>
@@ -97,7 +97,7 @@
     <string name="timeout_summary_30mins">30 хвилин</string>
     <string name="battery_saver_refresh_rate_summary">Використовувати частоту оновлення екрану 60 Гц, щоб заощадити енергію, коли увімкнено режим економії енергії</string>
     <string name="adaptive_playback_timeout_title">Використовувати таймаут</string>
-    <string name="derpfest_customizations_summary">Де зберігаються зламані штуки</string>
+    <string name="zeroone_customizations_summary">Де зберігаються зламані штуки</string>
     <string name="navigation_bar_enable_taskbar_title">Увімкнути таскбар</string>
     <string name="display_cutout_force_fullscreen_search">Пошук</string>
     <string name="custom_timeout_summary_48hours">48 годин</string>
@@ -150,7 +150,7 @@
     <string name="enable_blurs_on_windows_summary">Вмикає ефект розмиття у деяких елементах інтерфейсу</string>
     <string name="unit_pixels">dp</string>
     <string name="custom_timeout_summary_2mins">2 хвилини</string>
-    <string name="derpfest_battery_size_title">Ємність акумулятора</string>
+    <string name="zeroone_battery_size_title">Ємність акумулятора</string>
     <string name="usb_default_config_title">Конфігурація USB</string>
     <string name="swipe_to_screenshot_gesture_title">Свайп для скріншота</string>
     <string name="wifi_do_not_validate_eap_server_warning">Сертифікат не вказано. Ваше з\'єднання не буде приватним.</string>
@@ -210,7 +210,7 @@
     <string name="vibration_pattern_title">Шаблон вібрації дзвінка</string>
     <string name="timeout_summary_1hour">1 година</string>
     <string name="incall_vibration_category">Параметри вібрації під час дзвінка</string>
-    <string name="menu_key_derpfest">top_level_derpfest_customizations</string>
+    <string name="menu_key_zeroone">top_level_zeroone_customizations</string>
     <string name="android_security_title">Рівень патчу безпеки AOSP</string>
     <string name="wifi_hotspot_block_client_dialog_title">Заблокувати пристрій</string>
     <string name="wifi_hotspot_connected_clients_list_title">Підключені пристрої</string>

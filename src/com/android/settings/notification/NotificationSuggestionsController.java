@@ -58,10 +58,10 @@ public class NotificationSuggestionsController extends BasePreferenceController 
 
         List<SettingsSuggestionsPreference.SuggestionItem> suggestions = new ArrayList<>();
 
-        // Add notifications suggestion (DerpFestCustomizations)
+        // Add notifications suggestion (ZeroOneCustomizations)
         Intent notificationsIntent = createNotificationsIntent(context);
         if (notificationsIntent != null) {
-            // Get notifications title from DerpFestCustomizations package
+            // Get notifications title from ZeroOneCustomizations package
             String notificationsTitle = getStringFromPackage(context, "org.derpfest.customizations", 
                     "notifications_title");
             if (notificationsTitle == null) {
@@ -76,7 +76,7 @@ public class NotificationSuggestionsController extends BasePreferenceController 
         // Add edge light suggestion
         Intent edgeLightIntent = createEdgeLightIntent(context);
         if (edgeLightIntent != null) {
-            // Get edge light title from DerpFestCustomizations package
+            // Get edge light title from ZeroOneCustomizations package
             String edgeLightTitle = getStringFromPackage(context, "org.derpfest.customizations",
                     "edge_light_title");
             if (edgeLightTitle == null) {

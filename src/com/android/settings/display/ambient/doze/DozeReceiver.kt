@@ -20,6 +20,6 @@ class DozeReceiver : BroadcastReceiver() {
 
     companion object {
         private const val DEBUG = false
-        private const val TAG = "DerpFestDoze"
+        private const val TAG = "ZeroOneDoze"
     }
 }

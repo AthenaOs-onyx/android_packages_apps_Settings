@@ -41,7 +41,7 @@ import com.android.settingslib.widget.LayoutPreference;
 public class ZeroOneHeaderPreferenceController extends BasePreferenceController
         implements DefaultLifecycleObserver {
 
-    private static final String TAG = "DerpFestHeader";
+    private static final String TAG = "ZeroOneHeader";
     private static final int CAPTURE_ATTEMPTS = 20;
     private static final long CAPTURE_INTERVAL_MS = 150L;
     private static final String CHANGELOG_ACTIVITY = "org.zeroone.changelog.MainActivity";
@@ -136,9 +136,9 @@ public class ZeroOneHeaderPreferenceController extends BasePreferenceController
         }
         card.setOnClickListener(v -> openChangelog());
         card.setContentDescription(mContext.getString(
-                R.string.derpfest_about_header_content_description,
+                R.string.zeroone_about_header_content_description,
                 getMaintainerLabel(),
-                mContext.getString(R.string.derpfest_whats_new)));
+                mContext.getString(R.string.zeroone_whats_new)));
     }
 
     private ComponentName findChangelogActivity() {
@@ -175,7 +175,7 @@ public class ZeroOneHeaderPreferenceController extends BasePreferenceController
         if (TextUtils.isEmpty(maintainer)) {
             maintainer = mContext.getString(R.string.zeroone_maintainer_unofficial);
         }
-        return String.format(mContext.getString(R.string.derpfest_summary), maintainer);
+        return String.format(mContext.getString(R.string.zeroone_summary), maintainer);
     }
 
     private void refreshWallpaper() {

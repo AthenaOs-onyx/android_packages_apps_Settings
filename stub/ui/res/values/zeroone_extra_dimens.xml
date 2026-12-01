@@ -15,16 +15,16 @@
 -->
 <resources>
 
-    <dimen name="derpfest_cardview_padding">16dp</dimen>
-    <dimen name="derpfest_cardview_margin_list">16dip</dimen>
-    <dimen name="derpfest_pref_vert">5.5dp</dimen>
-    <dimen name="derpfest_card_radius">22dp</dimen>
-    <dimen name="derpfest_card_side_margin">18dp</dimen>
+    <dimen name="zeroone_cardview_padding">16dp</dimen>
+    <dimen name="zeroone_cardview_margin_list">16dip</dimen>
+    <dimen name="zeroone_pref_vert">5.5dp</dimen>
+    <dimen name="zeroone_card_radius">22dp</dimen>
+    <dimen name="zeroone_card_side_margin">18dp</dimen>
 
-    <dimen name="derpfest_dashboard_tile_image_size">46dp</dimen>
-    <dimen name="derpfest_dashboard_tile_foreground_image_size">16dp</dimen>
+    <dimen name="zeroone_dashboard_tile_image_size">46dp</dimen>
+    <dimen name="zeroone_dashboard_tile_foreground_image_size">16dp</dimen>
 
-    <dimen name="derpfest_hw_info_icons">30dp</dimen>
-    <dimen name="derpfest_vertical_padding">20dp</dimen>
+    <dimen name="zeroone_hw_info_icons">30dp</dimen>
+    <dimen name="zeroone_vertical_padding">20dp</dimen>
 
 </resources>

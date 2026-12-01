@@ -20,9 +20,9 @@
 
     <PreferenceCategory
         android:order="-200">
-        <!-- DerpFest Cool Branding -->
+        <!-- ZeroOne Cool Branding -->
         <com.android.settingslib.widget.LayoutPreference
-            android:key="derpfest_branding_header"
+            android:key="zeroone_branding_header"
             android:layout="@layout/brand_header_about"
             android:selectable="false"
             settings:controller="com.android.settings.deviceinfo.aboutphone.ZeroOneHeaderPreferenceController" />
@@ -30,11 +30,11 @@
 
     <PreferenceCategory
         android:order="-190">
-        <!-- DerpFest official banner -->
+        <!-- ZeroOne official banner -->
         <com.android.settingslib.widget.LayoutPreference
             android:key="zeroone_official_banner"
-            android:title="@string/derp_official_title"
-            android:summary="@string/derp_official_summary"
+            android:title="@string/zeroone_official_title"
+            android:summary="@string/zeroone_official_summary"
             android:layout="@layout/zeroone_official_banner"
             settings:enableCopying="false"
             settings:controller="com.android.settings.deviceinfo.firmwareversion.ZeroOneOfficialBannerController"/>

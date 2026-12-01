@@ -14,15 +14,15 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- About Phone -->
-    <string name="keywords_top_level_device_info">關於手機, derpfest, 裝置名稱</string>
+    <string name="keywords_top_level_device_info">關於手機, zeroone, 裝置名稱</string>
     <string name="more_device_info">更多資訊</string>
     <string name="more_device_info_summary">顯示更多裝置資訊</string>
 
     <!-- About Phone Header -->
-    <string name="derpfest_device_title">裝置</string>
-    <string name="derpfest_memory_storage_title">記憶體</string>
-    <string name="derpfest_battery_size_title">電池容量</string>
-    <string name="derpfest_screen_res_title">螢幕解析度</string>
+    <string name="zeroone_device_title">裝置</string>
+    <string name="zeroone_memory_storage_title">記憶體</string>
+    <string name="zeroone_battery_size_title">電池容量</string>
+    <string name="zeroone_screen_res_title">螢幕解析度</string>
 
     <!-- My Device - Phone Number Category -->
     <string name="sim_num_info_cat">電話號碼</string>
