@@ -37,20 +37,34 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.AccessibilityNew
+import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryFull
+import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DevicesOther
+import androidx.compose.material.icons.rounded.DoNotDisturbOn
+import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.LocationOn
+import androidx.compose.material.icons.rounded.ManageAccounts
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.SelfImprovement
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -208,6 +222,32 @@ private val PROMOTED_KEYS = setOf(
     "top_level_about_device",
 )
 
+private fun resolveExtraSettingIcon(key: String, title: String, summary: String?): ImageVector {
+    val k = key.lowercase(Locale.US)
+    val t = title.lowercase(Locale.US)
+    val s = summary.orEmpty().lowercase(Locale.US)
+    return when {
+        "wallpaper" in k || "theme" in k || "wallpaper" in t || "style" in t -> Icons.Rounded.Palette
+        "accessibility" in k || "accessibility" in t -> Icons.Rounded.AccessibilityNew
+        "location" in k || "location" in t -> Icons.Rounded.LocationOn
+        "password" in k || "credential" in k || "autofill" in k || "password" in t || "passkey" in t -> Icons.Rounded.Key
+        "emergency" in k || "safety" in t || "emergency" in t || "sos" in s -> Icons.Rounded.HealthAndSafety
+        "wellbeing" in k || "wellbeing" in t || "parental" in t || "screen time" in s -> Icons.Rounded.SelfImprovement
+        "mode" in k || "zen" in k || "priority" in k || "do not disturb" in s || t == "modes" -> Icons.Rounded.DoNotDisturbOn
+        "backup" in k || "accounts" in k || "backup" in t || "accounts" in t -> Icons.Rounded.ManageAccounts
+        "google" in k || "gms" in k || "google" in s || "account" in k -> Icons.Rounded.AccountCircle
+        "security" in k || "privacy" in k || "security" in t || "privacy" in t -> Icons.Rounded.Shield
+        "system" in k || "update" in k || "ota" in k || "update" in t -> Icons.Rounded.SystemUpdate
+        "display" in k || "brightness" in k -> Icons.Rounded.Brightness6
+        "sound" in k || "audio" in k -> Icons.AutoMirrored.Rounded.VolumeUp
+        "battery" in k -> Icons.Rounded.BatteryFull
+        "storage" in k -> Icons.Rounded.Storage
+        "help" in k || "support" in k || "tip" in k || "help" in t -> Icons.AutoMirrored.Rounded.HelpOutline
+        "about" in k -> Icons.Rounded.Info
+        else -> Icons.Rounded.Tune
+    }
+}
+
 private fun formatSecurityPatchShort(): String {
     val raw = Build.VERSION.SECURITY_PATCH
     if (raw.isNullOrBlank()) return ""
@@ -314,10 +354,14 @@ fun ZeroOneHomepageDashboard(
             }
         }
 
-        val extraItems = remember(liveItems, bentoCards) {
+        val hubTitle = stringResource(R.string.zeroone_home_hub_title)
+        val extraItems = remember(liveItems, bentoCards, hubTitle) {
             val used = bentoCards.mapTo(HashSet()) { it.key }
             liveItems.filter { item ->
-                item.key !in used && item.key !in PROMOTED_KEYS
+                item.key !in used &&
+                    item.key !in PROMOTED_KEYS &&
+                    !item.key.contains("zeroone.hub", ignoreCase = true) &&
+                    !item.title.equals(hubTitle, ignoreCase = true)
             }
         }
 
@@ -325,7 +369,7 @@ fun ZeroOneHomepageDashboard(
             modifier = modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .padding(top = 6.dp, bottom = 28.dp),
+                .padding(top = 10.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             // 1. Device Hero Card (taps open About phone)
@@ -390,7 +434,7 @@ fun ZeroOneHomepageDashboard(
                         ConnectedNavRow(
                             title = item.title,
                             summary = item.summary,
-                            icon = Icons.Rounded.Tune,
+                            icon = resolveExtraSettingIcon(item.key, item.title, item.summary),
                             tone = ExpressiveTone.forIndex(index),
                             index = index,
                             count = extraItems.size,
@@ -509,7 +553,7 @@ private fun DeviceHeroCard(
 
 @Composable
 private fun ZeroOneHubBannerCard(onClick: () -> Unit) {
-    val tone = rememberTonePair(ExpressiveTone.AMBER)
+    val tone = rememberTonePair(ExpressiveTone.PRIMARY)
     val interactionSource = remember { MutableInteractionSource() }
     val (shape, scale) = rememberExpressiveCardShape(interactionSource, baseRadius = 32.dp)
     val title = stringResource(R.string.zeroone_home_hub_title)
@@ -562,6 +606,13 @@ private fun ZeroOneHubBannerCard(onClick: () -> Unit) {
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            Spacer(Modifier.width(8.dp))
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                contentDescription = null,
+                tint = tone.supporting,
+                modifier = Modifier.size(22.dp),
+            )
         }
     }
 }

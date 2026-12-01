@@ -110,6 +110,14 @@ object ZeroOneHomepageEnhancer {
         val dp = { v: Int -> (v * density).toInt() }
 
         appBarContainer.orientation = LinearLayout.VERTICAL
+        if (appBarContainer.paddingBottom < dp(10)) {
+            appBarContainer.setPadding(
+                appBarContainer.paddingLeft,
+                appBarContainer.paddingTop,
+                appBarContainer.paddingRight,
+                dp(10),
+            )
+        }
 
         if (appBarContainer.findViewWithTag<View>(TAG_HEADER_ROW) == null) {
             val headerRow = LinearLayout(activity).apply {
@@ -151,7 +159,7 @@ object ZeroOneHomepageEnhancer {
                     ),
                     lobes = 8,
                 )
-                setImageResource(R.drawable.ic_homepage_zeroone_hub)
+                setImageResource(R.drawable.ic_zeroone_hub_foreground)
                 imageTintList = ColorStateList.valueOf(
                     ContextCompat.getColor(
                         activity,
@@ -159,7 +167,7 @@ object ZeroOneHomepageEnhancer {
                     ),
                 )
                 scaleType = ImageView.ScaleType.CENTER_INSIDE
-                setPadding(dp(11), dp(11), dp(11), dp(11))
+                setPadding(dp(12), dp(12), dp(12), dp(12))
                 layoutParams = LinearLayout.LayoutParams(hubButtonSize, hubButtonSize)
                 setOnClickListener {
                     runCatching { activity.startActivity(ZeroOneHubLink.intent(null)) }
