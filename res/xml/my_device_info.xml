@@ -157,12 +157,11 @@
             android:summary="@string/summary_placeholder"
             settings:enableCopying="true"
             settings:controller="com.android.settings.deviceinfo.firmwareversion.LineageVersionDetailPreferenceController"/>
-        <!-- Lineage version -->
-        <!-- DerpFest version -->
+        <!-- ZeroOne version -->
         <Preference
             android:key="derpfest_version"
             android:order="43"
-            android:title="@string/derpfest_version"
+            android:title="@string/zeroone_about_zeroone_version"
             android:summary="@string/summary_placeholder"
             settings:enableCopying="true"
             settings:controller="com.android.settings.deviceinfo.firmwareversion.ZeroOneVersionPreferenceController"/>
