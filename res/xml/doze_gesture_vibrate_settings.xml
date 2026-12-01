@@ -8,7 +8,7 @@
     xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:title="@string/doze_vibrate">
 
-    <org.derpfest.support.preferences.SecureSettingSeekBarPreference
+    <org.zeroone.support.preferences.SecureSettingSeekBarPreference
         android:key="doze_gesture_vibrate"
         android:title="@string/doze_vibrate"
         android:summary="@string/doze_vibrate_summary"

@@ -67,7 +67,7 @@ android_library {
         "res",
         "res-export", // for external usage
         "res-product",
-        "res-derp",
+        "res-zeroone",
         "stub/ui/res",
     ],
     optional_uses_libs: ["com.android.extensions.appfunctions"],

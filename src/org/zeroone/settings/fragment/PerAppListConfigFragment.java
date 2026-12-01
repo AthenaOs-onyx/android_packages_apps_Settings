@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.settings.fragment;
+package org.zeroone.settings.fragment;
 
 import android.content.Context;
 
@@ -13,7 +13,7 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 
 import java.util.List;
 
-import org.derpfest.settings.widget.AppListPreference;
+import org.zeroone.settings.widget.AppListPreference;
 
 public abstract class PerAppListConfigFragment extends BasePerAppConfigFragment {
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package org.derpfest.settings.fragment;
+package org.zeroone.settings.fragment;
 
 import android.app.settings.SettingsEnums;
 import android.content.Context;

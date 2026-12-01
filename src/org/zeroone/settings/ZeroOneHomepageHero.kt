@@ -504,7 +504,7 @@ private fun DeviceSpotlightCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.ic_settings_derpfest_filled),
+                        painter = painterResource(R.drawable.ic_settings_zeroone_filled),
                         contentDescription = null,
                         colorFilter = ColorFilter.tint(colors.onPrimaryContainer),
                         modifier = Modifier.size(28.dp),

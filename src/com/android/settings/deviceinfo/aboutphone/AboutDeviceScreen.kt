@@ -636,7 +636,7 @@ private fun AboutHeroCard(
 
             // Crisp vector DerpFest branding logo
             Image(
-                painter = painterResource(R.drawable.derp_branding_image),
+                painter = painterResource(R.drawable.zeroone_branding_image),
                 contentDescription = stringResource(R.string.about_settings),
                 contentScale = ContentScale.Fit,
                 colorFilter = ColorFilter.tint(fgColor),

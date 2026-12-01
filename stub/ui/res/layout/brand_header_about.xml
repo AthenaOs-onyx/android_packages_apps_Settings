@@ -54,13 +54,13 @@
             android:paddingBottom="20dp">
 
             <ImageView
-                android:id="@+id/derp_branding_image"
+                android:id="@+id/zeroone_branding_image"
                 android:layout_width="260dp"
                 android:layout_height="48dp"
                 android:adjustViewBounds="true"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
-                android:src="@drawable/derp_branding_image"
+                android:src="@drawable/zeroone_branding_image"
                 android:tint="@color/about_header_maintainer_chip_text" />
 
             <TextView

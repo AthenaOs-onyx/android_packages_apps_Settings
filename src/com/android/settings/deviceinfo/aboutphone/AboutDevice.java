@@ -166,7 +166,7 @@ public class AboutDevice extends SettingsPreferenceFragment
                         Context context, boolean enabled) {
                     final ArrayList<SearchIndexableResource> result = new ArrayList<>();
                     final SearchIndexableResource sir = new SearchIndexableResource(context);
-                    sir.xmlResId = R.xml.derpfest_about_device;
+                    sir.xmlResId = R.xml.zeroone_about_device;
                     result.add(sir);
                     return result;
                 }

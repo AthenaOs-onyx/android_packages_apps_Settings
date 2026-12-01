@@ -159,7 +159,7 @@ public class ZeroOneSuggestionProvider {
                 ID_WELCOME,
                 context.getString(R.string.derpfest_suggestion_welcome_title),
                 context.getString(R.string.derpfest_suggestion_welcome_summary),
-                Icon.createWithResource(context, R.drawable.ic_derpfest_suggestions_logo),
+                Icon.createWithResource(context, R.drawable.ic_zeroone_suggestions_logo),
                 intent,
                 FLAG_IS_DISMISSIBLE
         );
@@ -210,7 +210,7 @@ public class ZeroOneSuggestionProvider {
                     "derpfest_gamespace",
                     context.getString(R.string.derpfest_suggestion_gamespace_title),
                     context.getString(R.string.derpfest_suggestion_gamespace_summary),
-                    Icon.createWithResource(context, R.drawable.ic_derpfest_suggestions_logo),
+                    Icon.createWithResource(context, R.drawable.ic_zeroone_suggestions_logo),
                     gamespaceIntent,
                     FLAG_IS_DISMISSIBLE
             ));
@@ -222,7 +222,7 @@ public class ZeroOneSuggestionProvider {
                     "derpfest_customizations",
                     context.getString(R.string.derpfest_suggestion_customizations_title),
                     context.getString(R.string.derpfest_suggestion_customizations_summary),
-                    Icon.createWithResource(context, R.drawable.ic_derpfest_suggestions_logo),
+                    Icon.createWithResource(context, R.drawable.ic_zeroone_suggestions_logo),
                     customizationsIntent,
                     FLAG_IS_DISMISSIBLE
             ));
@@ -234,7 +234,7 @@ public class ZeroOneSuggestionProvider {
                     "derpfest_spoofing",
                     context.getString(R.string.derpfest_suggestion_spoofing_title),
                     context.getString(R.string.derpfest_suggestion_spoofing_summary),
-                    Icon.createWithResource(context, R.drawable.ic_derpfest_suggestions_logo),
+                    Icon.createWithResource(context, R.drawable.ic_zeroone_suggestions_logo),
                     spoofingIntent,
                     FLAG_IS_DISMISSIBLE
             ));
@@ -246,7 +246,7 @@ public class ZeroOneSuggestionProvider {
                     "derpfest_button_settings",
                     context.getString(R.string.derpfest_suggestion_button_settings_title),
                     context.getString(R.string.derpfest_suggestion_button_settings_summary),
-                    Icon.createWithResource(context, R.drawable.ic_derpfest_suggestions_logo),
+                    Icon.createWithResource(context, R.drawable.ic_zeroone_suggestions_logo),
                     buttonSettingsIntent,
                     FLAG_IS_DISMISSIBLE
             ));

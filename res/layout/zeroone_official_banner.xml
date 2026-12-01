@@ -31,7 +31,7 @@
                 android:layout_marginEnd="16dp"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
-                android:src="@drawable/ic_derp_official_banner"
+                android:src="@drawable/ic_zeroone_official_banner"
                 android:tint="?android:attr/colorControlNormal"/>
 
             <TextView

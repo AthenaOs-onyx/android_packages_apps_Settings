@@ -32,10 +32,10 @@
         android:order="-190">
         <!-- DerpFest official banner -->
         <com.android.settingslib.widget.LayoutPreference
-            android:key="derp_official_banner"
+            android:key="zeroone_official_banner"
             android:title="@string/derp_official_title"
             android:summary="@string/derp_official_summary"
-            android:layout="@layout/derp_official_banner"
+            android:layout="@layout/zeroone_official_banner"
             settings:enableCopying="false"
             settings:controller="com.android.settings.deviceinfo.firmwareversion.ZeroOneOfficialBannerController"/>
     </PreferenceCategory>
@@ -55,7 +55,7 @@
         android:title="@string/firmware_version"
         android:summary="@string/summary_placeholder"
         android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
-        android:layout="@layout/derpfest_about_card_single_entry"
+        android:layout="@layout/zeroone_about_card_single_entry"
         settings:controller="com.android.settings.deviceinfo.aboutphone.AboutDeviceFirmwareVersionPreferenceController"/>
 
     <!-- Security patch level -->
@@ -63,7 +63,7 @@
         android:key="security_patch_level"
         android:title="@string/security_patch"
         android:summary="@string/summary_placeholder"
-        android:layout="@layout/derpfest_about_card_single_entry"
+        android:layout="@layout/zeroone_about_card_single_entry"
         settings:controller="com.android.settings.deviceinfo.aboutphone.AboutDeviceSecurityPatchLevelPreferenceController"/>
 
     <!-- Build number -->
@@ -72,14 +72,14 @@
         android:title="@string/build_number"
         android:summary="@string/summary_placeholder"
         settings:enableCopying="true"
-        android:layout="@layout/derpfest_about_card_single_entry"
+        android:layout="@layout/zeroone_about_card_single_entry"
         settings:controller="com.android.settings.deviceinfo.BuildNumberPreferenceController"/>
 
     <!-- Device Info -->
     <com.android.settingslib.widget.LayoutPreference
         android:key="top_level_about_device"
         android:title="@string/more_device_info"
-        android:layout="@layout/derpfest_about_card_single_entry"
+        android:layout="@layout/zeroone_about_card_single_entry"
         android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"
         settings:controller="com.android.settings.deviceinfo.firmwareversion.MoreInfoPreferenceController"/>        
 
