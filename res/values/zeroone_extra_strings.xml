@@ -302,6 +302,10 @@
     <string name="hide_developer_status_title">Hide developer status</string>
     <string name="hide_developer_status_summary">Hide developer status to selected apps</string>
 
+    <!-- Override mock location restriction -->
+    <string name="override_mock_location_restriction_title">Override mock location restriction</string>
+    <string name="override_mock_location_restriction_summary">Report mock locations as real so apps cannot detect or restrict mock location providers</string>
+
     <!-- Locale Picker -->
     <string name="clear_search_query_description">Clear query</string>
     <string name="language_picker_page">Language picker page</string>
