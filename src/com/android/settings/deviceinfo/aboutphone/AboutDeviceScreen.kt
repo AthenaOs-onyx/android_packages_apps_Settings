@@ -8,7 +8,9 @@ package com.android.settings.deviceinfo.aboutphone
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
 import android.os.StatFs
 import android.os.SystemProperties
@@ -105,15 +107,17 @@ import kotlinx.coroutines.withContext
 import org.zeroone.settings.ZeroOneHubLink
 import org.zeroone.support.expressive.ConnectedGroup
 import org.zeroone.support.expressive.ConnectedNavRow
-import org.zeroone.support.expressive.CookieShape
 import org.zeroone.support.expressive.ExpressiveChip
 import org.zeroone.support.expressive.ExpressiveSectionLabel
 import org.zeroone.support.expressive.ExpressiveTone
 import org.zeroone.support.expressive.Haptic
+import org.zeroone.support.expressive.IconBadgeShape
+import org.zeroone.support.expressive.LocalIconBadgeShape
 import org.zeroone.support.expressive.WavyLinearProgressBar
 import org.zeroone.support.expressive.ZeroOneExpressiveTheme
 import org.zeroone.support.expressive.expressiveSquish
 import org.zeroone.support.expressive.rememberHaptic
+import org.zeroone.support.expressive.rememberIconBadgeShape
 
 private const val PROP_ZEROONE_VERSION = "ro.zeroone.version"
 private const val PROP_LINEAGE_VERSION = "ro.lineage.display.version"
@@ -255,11 +259,7 @@ private fun AboutDeviceScreen(
                 fraction = data.storageUsedFraction,
                 onClick = {
                     haptic(Haptic.CLICK)
-                    launchSubSetting(
-                        context,
-                        StorageDashboardFragment::class.java.name,
-                        R.string.storage_settings,
-                    )
+                    launchStorageSettings(context)
                 },
             )
 
@@ -418,11 +418,7 @@ private fun AboutDeviceScreen(
                     index = 2,
                     count = 4,
                     onClick = {
-                        launchSubSetting(
-                            context,
-                            StorageDashboardFragment::class.java.name,
-                            R.string.storage_settings,
-                        )
+                        launchStorageSettings(context)
                     },
                 )
                 ConnectedNavRow(
@@ -501,7 +497,12 @@ private fun AboutExpressiveHero(
     onOpenHub: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val backdropShape = remember { CookieShape(lobes = 10, depth = 0.065f) }
+    val badgeStyle = LocalIconBadgeShape.current
+    val backdropShape = rememberIconBadgeShape(
+        badgeStyle = if (badgeStyle == IconBadgeShape.NONE) IconBadgeShape.SQUIRCLE else badgeStyle,
+        lobes = 10,
+        depth = 0.065f,
+    )
 
     Column(
         modifier = Modifier
@@ -826,10 +827,25 @@ private fun readFullKernelVersion(fallback: String): String =
             ?.takeIf { it.isNotBlank() } ?: fallback
     }.getOrDefault(fallback)
 
+private fun launchStorageSettings(context: Context) {
+    val launched = runCatching {
+        context.startActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
+        true
+    }.getOrDefault(false)
+    if (!launched) {
+        launchSubSetting(
+            context,
+            StorageDashboardFragment::class.java.name,
+            R.string.storage_settings,
+        )
+    }
+}
+
 private fun launchSubSetting(context: Context, destination: String, titleRes: Int) {
     SubSettingLauncher(context)
         .setDestination(destination)
         .setTitleRes(titleRes)
+        .setArguments(Bundle())
         .setSourceMetricsCategory(MetricsEvent.DEVICEINFO)
         .launch()
 }

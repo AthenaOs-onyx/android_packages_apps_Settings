@@ -78,4 +78,28 @@
     <string name="zeroone_about_imei_hold">Tap to view</string>
     <string name="zeroone_about_zeroone_version">ZeroOne version</string>
     <string name="zeroone_about_copied_toast">Device info copied</string>
+
+    <!-- Settings homepage composition & icon badge shape editor -->
+    <string name="zeroone_home_customize">Customize layout</string>
+    <string name="zeroone_home_customize_title">Settings layout &amp; icons</string>
+    <string name="zeroone_home_layout_section">Homepage style</string>
+    <string name="zeroone_home_layout_bento_full">Bento</string>
+    <string name="zeroone_home_layout_bento_compact">Compact</string>
+    <string name="zeroone_home_layout_list">List</string>
+    <string name="zeroone_home_columns_section">Grid columns</string>
+    <string name="zeroone_home_columns_auto">Auto</string>
+    <string name="zeroone_home_columns_two">2 cols</string>
+    <string name="zeroone_home_columns_three">3 cols</string>
+    <string name="zeroone_home_icon_shape_section">Icon background shape</string>
+    <string name="zeroone_icon_shape_scallop">Star</string>
+    <string name="zeroone_icon_shape_circle">Circle</string>
+    <string name="zeroone_icon_shape_squircle">Squircle</string>
+    <string name="zeroone_icon_shape_rounded">Rounded</string>
+    <string name="zeroone_icon_shape_none">Clean</string>
+    <string name="zeroone_home_cards_section">Header cards</string>
+    <string name="zeroone_home_show_hero">Device info card</string>
+    <string name="zeroone_home_show_hub">ZeroOne Hub card</string>
+    <string name="zeroone_home_bento_tiles_section">Featured Bento tiles</string>
+    <string name="zeroone_home_reset_layout">Reset</string>
+    <string name="zeroone_home_done">Done</string>
 </resources>

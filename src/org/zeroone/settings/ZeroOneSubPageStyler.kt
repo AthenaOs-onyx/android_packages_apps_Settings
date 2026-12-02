@@ -71,10 +71,15 @@ object ZeroOneSubPageStyler {
         navButton.setTag(R.id.zeroone_tag_nav_styled, true)
 
         // Ensure >= 48 dp accessible touch target while keeping a clean 40 dp visual disc.
+        // Replace SettingsLib's layered expressive back drawable (which embeds its own filled
+        // circle and turns into a solid dot when imageTintList is applied) with a crisp vector
+        // arrow over ZeroOne's borderless tonal circular disc.
         val size = dp(48)
         navButton.minimumWidth = size
         navButton.minimumHeight = size
         navButton.setBackgroundResource(R.drawable.zeroone_circle_nav_bg)
+        navButton.setImageResource(R.drawable.ic_arrow_back)
+        navButton.scaleType = android.widget.ImageView.ScaleType.CENTER_INSIDE
         navButton.imageTintList = ColorStateList.valueOf(
             ContextCompat.getColor(activity, ThemeR.color.settingslib_materialColorOnSurface),
         )

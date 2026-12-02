@@ -1100,9 +1100,10 @@ public final class Utils extends com.android.settingslib.Utils {
      * {@link VolumeInfo}, it is returned. If it is not valid, null is returned.
      */
     @Nullable
-    public static VolumeInfo maybeInitializeVolume(StorageManager sm, Bundle bundle) {
-        final String volumeId = bundle.getString(VolumeInfo.EXTRA_VOLUME_ID,
-                VolumeInfo.ID_PRIVATE_INTERNAL);
+    public static VolumeInfo maybeInitializeVolume(StorageManager sm, @Nullable Bundle bundle) {
+        final String volumeId = bundle != null
+                ? bundle.getString(VolumeInfo.EXTRA_VOLUME_ID, VolumeInfo.ID_PRIVATE_INTERNAL)
+                : VolumeInfo.ID_PRIVATE_INTERNAL;
         final VolumeInfo volume = sm.findVolumeById(volumeId);
         return isVolumeValid(volume) ? volume : null;
     }

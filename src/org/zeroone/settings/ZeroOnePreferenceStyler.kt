@@ -242,27 +242,37 @@ object ZeroOnePreferenceStyler {
             )
         }
         val dp = { v: Int -> (v * context.resources.displayMetrics.density).toInt() }
+        val styleMode = CookieBadgeDrawable.readStyleMode(context)
         val badgeSize = dp(40)
-        val pad = dp(9)
+        val pad = if (styleMode == CookieBadgeDrawable.STYLE_NONE) dp(6) else dp(9)
         val lobes = when (pos % 4) {
             0 -> 8
             1 -> 6
             2 -> 10
             else -> 7
         }
-        iconView.background = CookieBadgeDrawable(
-            fillColor = ContextCompat.getColor(
-                context,
-                ThemeR.color.settingslib_materialColorPrimaryContainer,
-            ),
-            lobes = lobes,
-        )
+        iconView.background = if (styleMode == CookieBadgeDrawable.STYLE_NONE) {
+            null
+        } else {
+            CookieBadgeDrawable(
+                fillColor = ContextCompat.getColor(
+                    context,
+                    ThemeR.color.settingslib_materialColorPrimaryContainer,
+                ),
+                lobes = lobes,
+                styleMode = styleMode,
+            )
+        }
         iconView.setPaddingRelative(pad, pad, pad, pad)
         iconView.scaleType = ImageView.ScaleType.FIT_CENTER
         iconView.imageTintList = ColorStateList.valueOf(
             ContextCompat.getColor(
                 context,
-                ThemeR.color.settingslib_materialColorOnPrimaryContainer,
+                if (styleMode == CookieBadgeDrawable.STYLE_NONE) {
+                    ThemeR.color.settingslib_materialColorPrimary
+                } else {
+                    ThemeR.color.settingslib_materialColorOnPrimaryContainer
+                },
             ),
         )
         iconView.layoutParams?.let { lp ->

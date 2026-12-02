@@ -150,6 +150,9 @@ object ZeroOneHomepageEnhancer {
             }
 
             val hubButtonSize = dp(48)
+            val badgeStyle = CookieBadgeDrawable.readStyleMode(activity).let {
+                if (it == CookieBadgeDrawable.STYLE_NONE) CookieBadgeDrawable.STYLE_CIRCLE else it
+            }
             val hubButton = ImageButton(activity).apply {
                 contentDescription = activity.getString(R.string.zeroone_home_hub_cd)
                 background = CookieBadgeDrawable(
@@ -158,6 +161,7 @@ object ZeroOneHomepageEnhancer {
                         ThemeR.color.settingslib_materialColorPrimary,
                     ),
                     lobes = 8,
+                    styleMode = badgeStyle,
                 )
                 setImageResource(R.drawable.ic_zeroone_hub_foreground)
                 imageTintList = ColorStateList.valueOf(
