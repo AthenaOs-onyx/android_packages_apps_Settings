@@ -41,4 +41,15 @@
     <string name="smart_pixels_summary">Save battery by shutting off extra pixels</string>
     <string name="smart_pixels_enable_title">Enable Smart Pixels</string>
     <string name="smart_pixels_percent">Percent of pixels to disable</string>
+
+    <!-- Play Store detach -->
+    <string name="play_store_detach_title">Detach from Play Store</string>
+    <string name="play_store_detach_summary">Hide selected apps from Google Play Store to prevent updates</string>
+    <string name="play_store_detach_enable">Detach apps from Play Store</string>
+    <string name="play_store_detach_apps">Detached apps</string>
+    <string name="play_store_detach_apps_count">Detached apps (<xliff:g id="count" example="3">%1$d</xliff:g>)</string>
+    <string name="play_store_detach_loading">Loading apps…</string>
+    <string name="play_store_detach_no_apps">No apps found</string>
+    <string name="play_store_detach_footer">Selected apps are hidden from Google Play Store so they will not appear in updates or auto-update. Reopen Play Store if it is already running for changes to take effect.</string>
+    <string name="play_store_detach_save_failed">Could not save app selection</string>
 </resources>

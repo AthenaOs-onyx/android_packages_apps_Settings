@@ -66,6 +66,7 @@ import com.android.settings.applications.assist.ManageAssist;
 import com.android.settings.applications.contacts.ContactsStorageSettings;
 import com.android.settings.applications.manageapplications.ManageApplications;
 import com.android.settings.applications.managedomainurls.ManageDomainUrls;
+import com.android.settings.applications.playstore.PlayStoreDetachSettings;
 import com.android.settings.applications.specialaccess.deviceadmin.DeviceAdminSettings;
 import com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesDetails;
 import com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesSettings;
@@ -380,6 +381,7 @@ public class SettingsGateway {
             ConnectedDeviceDashboardFragment.class.getName(),
             UsbDetailsFragment.class.getName(),
             AppDashboardFragment.class.getName(),
+            PlayStoreDetachSettings.class.getName(),
             WifiCallingDisclaimerFragment.class.getName(),
             AccountDashboardFragment.class.getName(),
             EnterprisePrivacySettings.class.getName(),
