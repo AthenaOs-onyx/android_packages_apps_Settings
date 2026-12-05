@@ -17,7 +17,13 @@ import kotlin.math.roundToInt
 class DisplayRefreshRateLimitController(context: Context, key: String) :
     BasePreferenceController(context, key), Preference.OnPreferenceChangeListener {
 
-    private fun supportedRates(): List<Int> {
+    private enum class Mode {
+        ADAPTIVE,
+        HIGH,
+        STANDARD,
+    }
+
+    private fun supportedRates(): List<Float> {
         val display =
             mContext.getSystemService(DisplayManager::class.java)?.getDisplay(Display.DEFAULT_DISPLAY)
                 ?: return emptyList()
@@ -27,8 +33,8 @@ class DisplayRefreshRateLimitController(context: Context, key: String) :
                 it.physicalWidth == activeMode.physicalWidth &&
                     it.physicalHeight == activeMode.physicalHeight
             }
-            .map { it.refreshRate.roundToInt() }
-            .distinct()
+            .map { it.refreshRate }
+            .distinctBy { it.roundToInt() }
             .sorted()
     }
 
@@ -37,25 +43,59 @@ class DisplayRefreshRateLimitController(context: Context, key: String) :
 
     override fun updateState(preference: Preference) {
         val list = preference as ListPreference
-        val rates = supportedRates()
+        val rates = supportedRates().takeIf { it.size > 1 } ?: return
+        val lowest = rates.first().roundToInt()
+        val highest = rates.last().roundToInt()
         val resolver = mContext.contentResolver
-        val limit = Settings.System.getFloat(resolver, Settings.System.PEAK_REFRESH_RATE, 0f)
-        list.entries = (listOf(mContext.getString(R.string.zo_app_refresh_rate_default)) +
-            rates.map { mContext.getString(R.string.zo_app_refresh_rate_value, it) }).toTypedArray()
-        list.entryValues = (listOf("") + rates.map { it.toString() }).toTypedArray()
-        list.value = rates.firstOrNull { limit.isFinite() && it == limit.roundToInt() }
-            ?.toString().orEmpty()
-        list.summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
+        val minRate = Settings.System.getFloat(resolver, Settings.System.MIN_REFRESH_RATE, 0f)
+        val peakRate = Settings.System.getFloat(resolver, Settings.System.PEAK_REFRESH_RATE, 0f)
+        val min = when {
+            minRate == Float.POSITIVE_INFINITY -> highest
+            minRate.isFinite() -> minRate.roundToInt()
+            else -> 0
+        }
+        val peak = when {
+            !peakRate.isFinite() || peakRate == 0f -> highest
+            else -> peakRate.roundToInt().coerceAtLeast(min)
+        }
+
+        list.entries = arrayOf(
+            mContext.getString(R.string.zo_display_refresh_rate_adaptive, lowest, highest),
+            mContext.getString(R.string.zo_app_refresh_rate_value, highest),
+            mContext.getString(R.string.zo_app_refresh_rate_value, lowest),
+        )
+        list.entryValues = Mode.entries.map { it.name }.toTypedArray()
+        list.value = when {
+            min <= lowest && peak == highest -> Mode.ADAPTIVE.name
+            min == highest && peak == highest -> Mode.HIGH.name
+            min == lowest && peak == lowest -> Mode.STANDARD.name
+            else -> ""
+        }
+        list.summaryProvider = Preference.SummaryProvider<ListPreference> {
+            it.entry ?: mContext.getString(R.string.zo_display_refresh_rate_custom)
+        }
         list.onPreferenceChangeListener = this
     }
 
     override fun onPreferenceChange(preference: Preference, value: Any): Boolean {
-        val selected = value as? String ?: return false
-        val resolver = mContext.contentResolver
-        if (selected.isEmpty()) {
-            return Settings.System.putString(resolver, Settings.System.PEAK_REFRESH_RATE, null)
+        val rates = supportedRates().takeIf { it.size > 1 } ?: return false
+        val lowest = rates.first()
+        val highest = rates.last()
+        val (min, peak) = when (value) {
+            Mode.ADAPTIVE.name -> lowest to highest
+            Mode.HIGH.name -> highest to highest
+            Mode.STANDARD.name -> lowest to lowest
+            else -> return false
         }
-        val rate = selected.toIntOrNull()?.takeIf { it in supportedRates() } ?: return false
-        return Settings.System.putFloat(resolver, Settings.System.PEAK_REFRESH_RATE, rate.toFloat())
+        val resolver = mContext.contentResolver
+        val previousMin = Settings.System.getString(resolver, Settings.System.MIN_REFRESH_RATE)
+        if (!Settings.System.putFloat(resolver, Settings.System.MIN_REFRESH_RATE, min)) {
+            return false
+        }
+        if (!Settings.System.putFloat(resolver, Settings.System.PEAK_REFRESH_RATE, peak)) {
+            Settings.System.putString(resolver, Settings.System.MIN_REFRESH_RATE, previousMin)
+            return false
+        }
+        return true
     }
 }

@@ -181,8 +181,10 @@
     <string name="face_enrolling_close_to_continue_description">The phone must be folded to set up or use Face Unlock</string>
     <string name="face_enrolling_do_it_later">Do it later</string>
 
-    <!-- Display: refresh rate per app -->
-    <string name="zo_display_refresh_rate_limit">Maximum refresh rate</string>
+    <!-- Display: global refresh rate -->
+    <string name="zo_display_refresh_rate_limit">Refresh rate</string>
+    <string name="zo_display_refresh_rate_adaptive">Adaptive (<xliff:g id="minimum" example="60">%1$d</xliff:g>–<xliff:g id="maximum" example="120">%2$d</xliff:g> Hz)</string>
+    <string name="zo_display_refresh_rate_custom">Custom</string>
     <string name="zo_aod_clock_style">Clock style</string>
     <string name="zo_aod_clock_shared">Also applies to the lock screen</string>
     <string name="zo_aod_clock_default">Default clock</string>
