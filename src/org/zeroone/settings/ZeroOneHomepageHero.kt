@@ -21,6 +21,7 @@ import android.os.StatFs
 import android.os.SystemProperties
 import android.provider.Settings
 import android.text.format.Formatter
+import android.util.TypedValue
 import android.view.Display
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -90,8 +91,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -107,6 +112,7 @@ import com.android.settings.core.SubSettingLauncher
 import com.android.settings.deviceinfo.aboutphone.AboutDevice
 import java.text.SimpleDateFormat
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.roundToInt
 import org.zeroone.support.expressive.ConnectedGroup
 import org.zeroone.support.expressive.ConnectedNavRow
@@ -122,6 +128,7 @@ import org.zeroone.support.expressive.ZeroOneExpressiveTheme
 import org.zeroone.support.expressive.rememberExpressiveCardShape
 import org.zeroone.support.expressive.rememberHaptic
 import org.zeroone.support.expressive.TonePair
+import org.zeroone.support.expressive.rememberTonePair
 
 private const val PROP_ZEROONE_VERSION = "ro.zeroone.version"
 
@@ -727,24 +734,140 @@ private fun DeviceHeroCard(
     }
 }
 
+/**
+ * Card colors are picked against the page background, not copied from Monet roles. Monet's
+ * container roles share the hue of the tinted page background and sit a few lightness points
+ * from it, so cards blended into the page. Each card keeps its own tone's hue, but:
+ * - on a tinted background, a hue within [MIN_HUE_GAP] of the background turns to the
+ *   opposite side of the color wheel;
+ * - lightness steps away from the background until the card reaches [CARD_CONTRAST_DARK] /
+ *   [CARD_CONTRAST_LIGHT] against it (pure black included);
+ * - text and badge colors are then chosen for the resulting card.
+ */
 @Composable
 private fun settingsTone(tone: ExpressiveTone): TonePair {
-    val colors = MaterialTheme.colorScheme
-    val (container, ink, accent) = when (tone) {
-        ExpressiveTone.PRIMARY, ExpressiveTone.AMBER ->
-            Triple(colors.primaryContainer, colors.onPrimaryContainer, colors.primary)
-        ExpressiveTone.TEAL, ExpressiveTone.MINT ->
-            Triple(colors.secondaryContainer, colors.onSecondaryContainer, colors.secondary)
-        ExpressiveTone.TERTIARY, ExpressiveTone.CORAL ->
-            Triple(colors.tertiaryContainer, colors.onTertiaryContainer, colors.tertiary)
+    val background = rememberPageBackground()
+    val base = rememberTonePair(tone)
+    return remember(base, background) { separateFromBackground(base, background) }
+}
+
+@Composable
+private fun rememberPageBackground(): Color {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val fallback = MaterialTheme.colorScheme.surfaceContainerLow
+    return remember(context, configuration, fallback) {
+        val value = TypedValue()
+        val resolved = context.theme.resolveAttribute(android.R.attr.colorBackground, value, true)
+        if (resolved && value.type in TypedValue.TYPE_FIRST_COLOR_INT..TypedValue.TYPE_LAST_COLOR_INT) {
+            Color(value.data).copy(alpha = 1f)
+        } else {
+            fallback
+        }
     }
+}
+
+private const val MIN_HUE_GAP = 45f
+private const val CARD_CONTRAST_DARK = 1.6f
+private const val CARD_CONTRAST_LIGHT = 1.3f
+
+private class Hsl(val hue: Float, val saturation: Float, val lightness: Float)
+
+private fun Color.toHsl(): Hsl {
+    val max = maxOf(red, green, blue)
+    val min = minOf(red, green, blue)
+    val lightness = (max + min) / 2f
+    val delta = max - min
+    if (delta < 1e-4f) return Hsl(0f, 0f, lightness)
+    val saturation = delta / (1f - abs(2f * lightness - 1f))
+    val hue = when (max) {
+        red -> 60f * (((green - blue) / delta) % 6f)
+        green -> 60f * ((blue - red) / delta + 2f)
+        else -> 60f * ((red - green) / delta + 4f)
+    }
+    return Hsl((hue + 360f) % 360f, saturation.coerceIn(0f, 1f), lightness)
+}
+
+private fun hsl(hue: Float, saturation: Float, lightness: Float): Color = Color.hsl(
+    hue = ((hue % 360f) + 360f) % 360f,
+    saturation = saturation.coerceIn(0f, 1f),
+    lightness = lightness.coerceIn(0f, 1f),
+)
+
+private fun hueGap(a: Float, b: Float): Float {
+    val d = abs(a - b) % 360f
+    return if (d > 180f) 360f - d else d
+}
+
+private fun contrast(a: Color, b: Color): Float {
+    val la = a.compositeOver(b).luminance() + 0.05f
+    val lb = b.luminance() + 0.05f
+    return maxOf(la, lb) / minOf(la, lb)
+}
+
+private fun readableOn(ink: Color, surface: Color, minRatio: Float): Color {
+    if (contrast(ink, surface) >= minRatio) return ink
+    val target = if (surface.luminance() > 0.35f) Color(0xFF0E1118) else Color(0xFFF6F7FB)
+    for (step in 1..20) {
+        val candidate = lerp(ink, target, step / 20f)
+        if (contrast(candidate, surface) >= minRatio) return candidate
+    }
+    return target
+}
+
+private fun separateFromBackground(base: TonePair, background: Color): TonePair {
+    val bg = background.toHsl()
+    val card = base.container.toHsl()
+    val bgLuminance = background.luminance()
+    val darkPage = bgLuminance < 0.18f
+
+    // A tinted page (Monet surfaces are) must not share the card's hue.
+    val tintedPage = bg.saturation > 0.12f && bg.lightness in 0.05f..0.97f
+    val hue = if (tintedPage && hueGap(card.hue, bg.hue) < MIN_HUE_GAP) card.hue + 180f else card.hue
+    // Grey or washed-out cards need chroma to read as their own surface.
+    val saturation = card.saturation.coerceIn(if (darkPage) 0.28f else 0.34f, 0.62f)
+
+    // Step lightness away from the page until the card separates from it.
+    val (minLight, maxLight) = if (darkPage) 0.14f to 0.42f else 0.58f to 0.92f
+    val direction = when {
+        darkPage -> 1f
+        bgLuminance > 0.5f -> -1f
+        base.container.luminance() >= bgLuminance -> 1f
+        else -> -1f
+    }
+    val target = if (darkPage) CARD_CONTRAST_DARK else CARD_CONTRAST_LIGHT
+    var lightness = card.lightness.coerceIn(minLight, maxLight)
+    var container = hsl(hue, saturation, lightness)
+    while (contrast(container, background) < target) {
+        val next = (lightness + direction * 0.01f).coerceIn(minLight, maxLight)
+        if (next == lightness) break
+        lightness = next
+        container = hsl(hue, saturation, lightness)
+    }
+
+    val lightCard = container.luminance() > 0.35f
+    val badge = if (lightCard) {
+        lerp(container, Color.White, 0.70f)
+    } else {
+        hsl(hue, saturation + 0.06f, (lightness + 0.13f).coerceAtMost(0.55f))
+    }
+    val onContainer = readableOn(
+        if (lightCard) hsl(hue, 0.50f, 0.17f) else hsl(hue, 0.32f, 0.94f),
+        container,
+        minRatio = 7.0f,
+    )
+    val onBadge = readableOn(
+        if (badge.luminance() > 0.35f) hsl(hue, 0.60f, 0.32f) else hsl(hue, 0.38f, 0.96f),
+        badge,
+        minRatio = 4.5f,
+    )
     return TonePair(
         container = container,
-        onContainer = ink,
-        supporting = ink.copy(alpha = 0.85f),
-        badge = ink.copy(alpha = 0.12f),
-        onBadge = ink,
-        accent = accent,
+        onContainer = onContainer,
+        supporting = readableOn(onContainer.copy(alpha = 0.78f), container, minRatio = 4.5f),
+        badge = badge,
+        onBadge = onBadge,
+        accent = hsl(hue, saturation + 0.18f, if (lightCard) 0.36f else 0.78f),
     )
 }
 
