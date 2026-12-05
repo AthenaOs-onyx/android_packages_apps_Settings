@@ -172,17 +172,11 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             return false;
         }
         final Preference pref = findPreference(key);
-        if (pref == null) {
+        if (pref == null || !pref.isVisible() || !pref.isEnabled() || !pref.isSelectable()) {
             return false;
         }
-        if (onPreferenceTreeClick(pref)) {
-            return true;
-        }
-        if (pref.getIntent() != null && getContext() != null) {
-            getContext().startActivity(pref.getIntent());
-            return true;
-        }
-        return false;
+        pref.performClick();
+        return true;
     }
 
     private final Runnable mNotifySnapshotRunnable = () -> {

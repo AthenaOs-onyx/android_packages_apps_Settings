@@ -33,6 +33,8 @@ import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.display.AmbientDisplayAlwaysOnPreferenceScreenController.isAodSuppressedByBedtime
 import com.android.settings.display.ambient.AmbientAdditionalSettingsPreference
 import com.android.settings.display.ambient.AmbientAODSchedulePreference
+import com.android.settings.display.ambient.AmbientClockStylePreference
+import com.android.settings.display.ambient.AmbientFingerprintRingPreference
 import com.android.settings.display.ambient.AmbientDisplayIllustration
 import com.android.settings.display.ambient.AmbientDisplayMainSwitchPreference
 import com.android.settings.display.ambient.AmbientDisplayStorage
@@ -178,6 +180,10 @@ open class AmbientDisplayAlwaysOnPreferenceScreen(context: Context) :
             +AmbientDisplayIllustration(context)
             +AmbientDisplayMainSwitchPreference()
             +ambientAODSchedulePreference
+            +AmbientClockStylePreference()
+            if (context.resources.getBoolean(com.android.internal.R.bool.config_screen_off_udfps_enabled)) {
+                +AmbientFingerprintRingPreference()
+            }
             if (context.isAmbientInactivityDetectionAvailable) {
                 +AmbientInactivityDetectionPreference(context)
             }

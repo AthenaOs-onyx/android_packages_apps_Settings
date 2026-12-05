@@ -108,7 +108,6 @@ open class DisplayScreen :
                 R.string.category_name_display_controls,
             ) order -150 +=
                 {
-                    +PeakRefreshRateSwitchPreference()
                     if (Flags.catalystScreensaver()) +ScreensaverScreen.KEY
                 }
         }

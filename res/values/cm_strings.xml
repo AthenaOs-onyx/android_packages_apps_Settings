@@ -182,6 +182,12 @@
     <string name="face_enrolling_do_it_later">Do it later</string>
 
     <!-- Display: refresh rate per app -->
+    <string name="zo_display_refresh_rate_limit">Maximum refresh rate</string>
+    <string name="zo_aod_clock_style">Clock style</string>
+    <string name="zo_aod_clock_shared">Also applies to the lock screen</string>
+    <string name="zo_aod_clock_default">Default clock</string>
+    <string name="zo_aod_fingerprint_ring">Screen-off fingerprint ring</string>
+    <string name="zo_aod_fingerprint_ring_summary">Show a ring on Always-on display and briefly after locking when Always-on display is off</string>
     <string name="zo_app_refresh_rate_title">App refresh rate</string>
     <string name="zo_app_refresh_rate_summary">Pick a refresh rate for each app</string>
     <string name="zo_app_refresh_rate_default">System default</string>
