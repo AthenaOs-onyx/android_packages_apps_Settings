@@ -121,7 +121,7 @@ import org.zeroone.support.expressive.LocalIconBadgeShape
 import org.zeroone.support.expressive.ZeroOneExpressiveTheme
 import org.zeroone.support.expressive.rememberExpressiveCardShape
 import org.zeroone.support.expressive.rememberHaptic
-import org.zeroone.support.expressive.rememberTonePair
+import org.zeroone.support.expressive.TonePair
 
 private const val PROP_ZEROONE_VERSION = "ro.zeroone.version"
 
@@ -728,8 +728,29 @@ private fun DeviceHeroCard(
 }
 
 @Composable
+private fun settingsTone(tone: ExpressiveTone): TonePair {
+    val colors = MaterialTheme.colorScheme
+    val (container, ink, accent) = when (tone) {
+        ExpressiveTone.PRIMARY, ExpressiveTone.AMBER ->
+            Triple(colors.primaryContainer, colors.onPrimaryContainer, colors.primary)
+        ExpressiveTone.TEAL, ExpressiveTone.MINT ->
+            Triple(colors.secondaryContainer, colors.onSecondaryContainer, colors.secondary)
+        ExpressiveTone.TERTIARY, ExpressiveTone.CORAL ->
+            Triple(colors.tertiaryContainer, colors.onTertiaryContainer, colors.tertiary)
+    }
+    return TonePair(
+        container = container,
+        onContainer = ink,
+        supporting = ink.copy(alpha = 0.85f),
+        badge = ink.copy(alpha = 0.12f),
+        onBadge = ink,
+        accent = accent,
+    )
+}
+
+@Composable
 private fun ZeroOneHubBannerCard(onClick: () -> Unit) {
-    val tone = rememberTonePair(ExpressiveTone.PRIMARY)
+    val tone = settingsTone(ExpressiveTone.PRIMARY)
     val interactionSource = remember { MutableInteractionSource() }
     val (shape, scale) = rememberExpressiveCardShape(interactionSource, baseRadius = 32.dp)
     val title = stringResource(R.string.zeroone_home_hub_title)
@@ -800,7 +821,7 @@ private fun CategoryBentoCard(
     modifier: Modifier = Modifier,
     compact: Boolean = false,
 ) {
-    val tone = rememberTonePair(model.tone)
+    val tone = settingsTone(model.tone)
     val interactionSource = remember { MutableInteractionSource() }
     val (shape, scale) = rememberExpressiveCardShape(
         interactionSource,
