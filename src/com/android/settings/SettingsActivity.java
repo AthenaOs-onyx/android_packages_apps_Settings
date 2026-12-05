@@ -173,9 +173,6 @@ public class SettingsActivity extends SettingsBaseActivity
 
     private static final String EXTRA_UI_OPTIONS = "settings:ui_options";
 
-    private static final int EXPRESSIVE_BACK_ICON =
-            com.android.settingslib.collapsingtoolbar.R.drawable.settingslib_expressive_icon_back;
-
     private String mFragmentClass;
     private String mHighlightMenuKey;
 
@@ -397,7 +394,8 @@ public class SettingsActivity extends SettingsBaseActivity
             actionBar.setDisplayHomeAsUpEnabled(isActionBarButtonEnabled);
             actionBar.setHomeButtonEnabled(isActionBarButtonEnabled);
             if (SettingsThemeHelper.isExpressiveTheme(this)) {
-                actionBar.setHomeAsUpIndicator(EXPRESSIVE_BACK_ICON);
+                // The navigation button already supplies a background and a foreground tint.
+                actionBar.setHomeAsUpIndicator(R.drawable.ic_arrow_back);
             }
             actionBar.setDisplayShowTitleEnabled(true);
         }
