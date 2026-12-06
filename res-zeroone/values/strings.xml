@@ -99,7 +99,21 @@
     <string name="zeroone_home_cards_section">Header cards</string>
     <string name="zeroone_home_show_hero">Device info card</string>
     <string name="zeroone_home_show_hub">ZeroOne Hub card</string>
-    <string name="zeroone_home_bento_tiles_section">Featured Bento tiles</string>
+    <string name="zeroone_home_bento_tiles_section">Arrange, resize &amp; color cards</string>
+    <string name="zeroone_home_card_size_section">Card size</string>
+    <string name="zeroone_home_size_compact">Compact</string>
+    <string name="zeroone_home_size_balanced">Medium</string>
+    <string name="zeroone_home_size_large">Large</string>
+    <string name="zeroone_home_color_mode_section">Card color style</string>
+    <string name="zeroone_home_color_dynamic">Dynamic</string>
+    <string name="zeroone_home_color_monet">Monet</string>
+    <string name="zeroone_home_color_neutral">Neutral</string>
+    <string name="zeroone_home_color_custom">Custom</string>
+    <string name="zeroone_home_card_width_tile">Tile</string>
+    <string name="zeroone_home_card_width_wide">Wide</string>
+    <string name="zeroone_home_card_color_auto">Auto</string>
+    <string name="zeroone_home_open_icon_packs">Icon packs &amp; Theme Store</string>
+    <string name="zeroone_home_open_icon_packs_summary">Change system, Settings &amp; status bar icons</string>
     <string name="zeroone_home_reset_layout">Reset</string>
     <string name="zeroone_home_done">Done</string>
 </resources>
