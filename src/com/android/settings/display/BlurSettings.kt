@@ -145,6 +145,11 @@ class BlurSettings : Fragment() {
         fun readHeadsUpBlur() =
             Settings.System.getInt(cr, Settings.System.HEADS_UP_BLUR, 1) != 0
 
+        fun readHeadsUpCornerRadius(): Int {
+            val raw = Settings.System.getInt(cr, Settings.System.HEADS_UP_CORNER_RADIUS, DEFAULT_CORNER_RADIUS_DP)
+            return if (raw < 0) DEFAULT_CORNER_RADIUS_DP else raw.coerceIn(0, MAX_CORNER_RADIUS_DP)
+        }
+
         var blursEnabled by remember { mutableStateOf(readBlursEnabled()) }
         var shadeIntensity by remember { mutableIntStateOf(readIntensity(Settings.System.BLUR_INTENSITY)) }
         var shadeOpacity by remember { mutableIntStateOf(readOpacity(Settings.System.SHADE_BLUR_OPACITY)) }
@@ -155,6 +160,9 @@ class BlurSettings : Fragment() {
         }
         var headsUpOpacity by remember {
             mutableIntStateOf(readOpacity(Settings.System.HEADS_UP_BLUR_OPACITY))
+        }
+        var headsUpCornerRadius by remember {
+            mutableIntStateOf(readHeadsUpCornerRadius())
         }
 
         var volumeIntensity by remember {
@@ -173,6 +181,7 @@ class BlurSettings : Fragment() {
                     headsUpBlur = readHeadsUpBlur()
                     headsUpIntensity = readIntensity(Settings.System.HEADS_UP_BLUR_INTENSITY)
                     headsUpOpacity = readOpacity(Settings.System.HEADS_UP_BLUR_OPACITY)
+                    headsUpCornerRadius = readHeadsUpCornerRadius()
                     volumeIntensity = readIntensity(Settings.System.VOLUME_BLUR_INTENSITY)
                     volumeOpacity = readOpacity(Settings.System.VOLUME_BLUR_OPACITY)
                 }
@@ -184,6 +193,7 @@ class BlurSettings : Fragment() {
                 Settings.System.getUriFor(Settings.System.HEADS_UP_BLUR),
                 Settings.System.getUriFor(Settings.System.HEADS_UP_BLUR_INTENSITY),
                 Settings.System.getUriFor(Settings.System.HEADS_UP_BLUR_OPACITY),
+                Settings.System.getUriFor(Settings.System.HEADS_UP_CORNER_RADIUS),
                 Settings.System.getUriFor(Settings.System.VOLUME_BLUR_INTENSITY),
                 Settings.System.getUriFor(Settings.System.VOLUME_BLUR_OPACITY),
             ).forEach { uri ->
@@ -195,8 +205,10 @@ class BlurSettings : Fragment() {
         val hasCustomValues =
             shadeIntensity != DEFAULT_BLUR_INTENSITY ||
                 shadeOpacity != DEFAULT_OPACITY ||
+                !headsUpBlur ||
                 headsUpIntensity != DEFAULT_BLUR_INTENSITY ||
                 headsUpOpacity != DEFAULT_OPACITY ||
+                headsUpCornerRadius != DEFAULT_CORNER_RADIUS_DP ||
                 volumeIntensity != DEFAULT_BLUR_INTENSITY ||
                 volumeOpacity != DEFAULT_OPACITY
 
@@ -220,6 +232,7 @@ class BlurSettings : Fragment() {
                         shadeOpacityPct = shadeOpacity,
                         headsUpFrosted = blursEnabled && headsUpBlur && headsUpIntensity > 0,
                         headsUpOpacityPct = headsUpOpacity,
+                        headsUpCornerRadiusDp = headsUpCornerRadius,
                         volumeFrosted = blursEnabled && volumeIntensity > 0,
                         volumeOpacityPct = volumeOpacity,
                     )
@@ -239,14 +252,18 @@ class BlurSettings : Fragment() {
                                     onClick = {
                                         shadeIntensity = DEFAULT_BLUR_INTENSITY
                                         shadeOpacity = DEFAULT_OPACITY
+                                        headsUpBlur = true
                                         headsUpIntensity = DEFAULT_BLUR_INTENSITY
                                         headsUpOpacity = DEFAULT_OPACITY
+                                        headsUpCornerRadius = DEFAULT_CORNER_RADIUS_DP
                                         volumeIntensity = DEFAULT_BLUR_INTENSITY
                                         volumeOpacity = DEFAULT_OPACITY
                                         Settings.System.putInt(cr, Settings.System.BLUR_INTENSITY, DEFAULT_BLUR_INTENSITY)
                                         Settings.System.putInt(cr, Settings.System.SHADE_BLUR_OPACITY, DEFAULT_OPACITY)
+                                        Settings.System.putInt(cr, Settings.System.HEADS_UP_BLUR, 1)
                                         Settings.System.putInt(cr, Settings.System.HEADS_UP_BLUR_INTENSITY, DEFAULT_BLUR_INTENSITY)
                                         Settings.System.putInt(cr, Settings.System.HEADS_UP_BLUR_OPACITY, DEFAULT_OPACITY)
+                                        Settings.System.putInt(cr, Settings.System.HEADS_UP_CORNER_RADIUS, DEFAULT_CORNER_RADIUS_DP)
                                         Settings.System.putInt(cr, Settings.System.VOLUME_BLUR_INTENSITY, DEFAULT_BLUR_INTENSITY)
                                         Settings.System.putInt(cr, Settings.System.VOLUME_BLUR_OPACITY, DEFAULT_OPACITY)
                                     },
@@ -387,6 +404,28 @@ class BlurSettings : Fragment() {
                                 )
                             },
                         )
+
+                        SettingSlider(
+                            title = stringResource(R.string.zeroone_blur_headsup_corner_radius_title),
+                            value = if (headsUpCornerRadius < 0) DEFAULT_CORNER_RADIUS_UI else headsUpCornerRadius,
+                            min = 0,
+                            max = MAX_CORNER_RADIUS_DP,
+                            step = 1,
+                            continuous = true,
+                            enabled = true,
+                            valueLabel = { dp ->
+                                if (headsUpCornerRadius < 0) stringResource(R.string.zeroone_blur_opacity_default)
+                                else stringResource(R.string.zeroone_blur_corner_radius_value, dp)
+                            },
+                            onValueChange = { headsUpCornerRadius = it },
+                            onValueChangeFinished = { finalDp ->
+                                Settings.System.putInt(
+                                    cr,
+                                    Settings.System.HEADS_UP_CORNER_RADIUS,
+                                    finalDp.coerceIn(0, MAX_CORNER_RADIUS_DP),
+                                )
+                            },
+                        )
                     }
                 }
 
@@ -456,6 +495,7 @@ class BlurSettings : Fragment() {
         shadeOpacityPct: Int,
         headsUpFrosted: Boolean,
         headsUpOpacityPct: Int,
+        headsUpCornerRadiusDp: Int,
         volumeFrosted: Boolean,
         volumeOpacityPct: Int,
     ) {
@@ -544,6 +584,7 @@ class BlurSettings : Fragment() {
                     QSContent(
                         headsUpFrosted = headsUpFrosted,
                         headsUpOpacityPct = headsUpOpacityPct,
+                        headsUpCornerRadiusDp = headsUpCornerRadiusDp,
                         volumeFrosted = volumeFrosted,
                         volumeOpacityPct = volumeOpacityPct,
                     )
@@ -654,6 +695,7 @@ class BlurSettings : Fragment() {
     private fun QSContent(
         headsUpFrosted: Boolean,
         headsUpOpacityPct: Int,
+        headsUpCornerRadiusDp: Int,
         volumeFrosted: Boolean,
         volumeOpacityPct: Int,
     ) {
@@ -688,15 +730,20 @@ class BlurSettings : Fragment() {
                 verticalArrangement = Arrangement.spacedBy(7.dp),
             ) {
                 // Live heads-up preview banner
+                val previewHeadsUpRadius = if (headsUpCornerRadiusDp < 0) {
+                    14.dp
+                } else {
+                    (headsUpCornerRadiusDp * 0.55f).coerceIn(0f, 18f).dp
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(previewHeadsUpRadius))
                         .background(colors.surfaceBright.copy(alpha = headsUpAlpha))
                         .border(
                             0.5.dp,
                             colors.outlineVariant.copy(alpha = if (headsUpFrosted) 0.45f else 0.2f),
-                            RoundedCornerShape(14.dp),
+                            RoundedCornerShape(previewHeadsUpRadius),
                         )
                         .padding(horizontal = 8.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -882,6 +929,9 @@ class BlurSettings : Fragment() {
         private const val DEFAULT_SHADE_OPACITY_UI = 60
         private const val DEFAULT_HEADSUP_OPACITY_UI = 65
         private const val DEFAULT_VOLUME_OPACITY_UI = 65
+        private const val DEFAULT_CORNER_RADIUS_DP = -1
+        private const val DEFAULT_CORNER_RADIUS_UI = 24
+        private const val MAX_CORNER_RADIUS_DP = 32
         private const val MAX_PREVIEW_BLUR_RADIUS_DP = 34f
     }
 }

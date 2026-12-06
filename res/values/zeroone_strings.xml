@@ -27,6 +27,8 @@
     <string name="zeroone_blur_opacity_default">Default</string>
     <string name="zeroone_blur_opacity_value">%1$d%%</string>
     <string name="zeroone_blur_headsup_intensity_title">Heads-up blur intensity</string>
+    <string name="zeroone_blur_headsup_corner_radius_title">Heads-up corner radius</string>
+    <string name="zeroone_blur_corner_radius_value">%1$d dp</string>
     <string name="zeroone_blur_volume_intensity_title">Volume panel blur intensity</string>
     <string name="zeroone_blur_volume_zero_note">At 0%, volume panel blur is disabled over apps and games</string>
     <!-- Settings suggestions: the Quick Settings page of ZeroOne Hub -->
