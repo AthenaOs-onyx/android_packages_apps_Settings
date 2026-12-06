@@ -90,6 +90,12 @@
             android:title="@*lineageos.platform:string/charging_speed"
             settings:controller="com.android.settings.fuelgauge.ChargingSpeedPreferenceController"
             settings:requiresService="lineagehealth" />
+
+        <!-- Reverse charging -->
+        <SwitchPreferenceCompat
+            android:key="zeroone_reverse_charging"
+            android:title="@string/zeroone_reverse_charging_title"
+            settings:controller="com.android.settings.fuelgauge.ReverseChargingPreferenceController" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory

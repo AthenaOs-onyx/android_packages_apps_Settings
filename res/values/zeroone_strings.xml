@@ -33,4 +33,9 @@
     <string name="zeroone_blur_volume_zero_note">At 0%, volume panel blur is disabled over apps and games</string>
     <!-- Settings suggestions: the Quick Settings page of ZeroOne Hub -->
     <string name="zeroone_qs_title">Quick Settings</string>
+
+    <!-- Battery: reverse charging toggle -->
+    <string name="zeroone_reverse_charging_title">Reverse charging</string>
+    <string name="zeroone_reverse_charging_summary_wired">Charge other devices over USB-C</string>
+    <string name="zeroone_reverse_charging_summary_wireless">Share battery wirelessly with other devices</string>
 </resources>
