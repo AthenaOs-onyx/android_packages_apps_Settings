@@ -76,9 +76,63 @@ object ZeroOnePreferenceStyler {
         // Remove default divider lines so connected-group 2 dp gaps stay crisp.
         recyclerView.itemAnimator?.changeDuration = 120L
 
+        var observedAdapter: RecyclerView.Adapter<*>? = null
+        val restyleRunnable = Runnable {
+            for (i in 0 until recyclerView.childCount) {
+                styleChild(recyclerView, recyclerView.getChildAt(i))
+            }
+        }
+        val dataObserver = object : RecyclerView.AdapterDataObserver() {
+            private fun scheduleRestyle() {
+                recyclerView.removeCallbacks(restyleRunnable)
+                recyclerView.post(restyleRunnable)
+            }
+
+            override fun onChanged() = scheduleRestyle()
+            override fun onItemRangeChanged(positionStart: Int, itemCount: Int) = scheduleRestyle()
+            override fun onItemRangeChanged(positionStart: Int, itemCount: Int, payload: Any?) = scheduleRestyle()
+            override fun onItemRangeInserted(positionStart: Int, itemCount: Int) = scheduleRestyle()
+            override fun onItemRangeRemoved(positionStart: Int, itemCount: Int) = scheduleRestyle()
+            override fun onItemRangeMoved(fromPosition: Int, toPosition: Int, itemCount: Int) = scheduleRestyle()
+        }
+
+        fun ensureAdapterObserved() {
+            val adapter = recyclerView.adapter
+            if (adapter === observedAdapter) return
+            try {
+                observedAdapter?.unregisterAdapterDataObserver(dataObserver)
+            } catch (_: IllegalStateException) {
+            }
+            observedAdapter = adapter
+            if (adapter != null) {
+                try {
+                    adapter.registerAdapterDataObserver(dataObserver)
+                } catch (_: IllegalStateException) {
+                }
+            }
+        }
+
+        recyclerView.addOnAttachStateChangeListener(
+            object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(v: View) {
+                    ensureAdapterObserved()
+                }
+
+                override fun onViewDetachedFromWindow(v: View) {
+                    recyclerView.removeCallbacks(restyleRunnable)
+                    try {
+                        observedAdapter?.unregisterAdapterDataObserver(dataObserver)
+                    } catch (_: IllegalStateException) {
+                    }
+                    observedAdapter = null
+                }
+            },
+        )
+
         recyclerView.addOnChildAttachStateChangeListener(
             object : RecyclerView.OnChildAttachStateChangeListener {
                 override fun onChildViewAttachedToWindow(view: View) {
+                    ensureAdapterObserved()
                     styleChild(recyclerView, view)
                 }
 
@@ -135,8 +189,13 @@ object ZeroOnePreferenceStyler {
             ThemeR.color.settingslib_materialColorSurfaceBright,
         )
         val density = context.resources.displayMetrics.density
-        val padH = (30 * density).toInt()
-        val padV = (14 * density).toInt()
+        // settingslib_expressive_preference already enforces minHeight=72dp and 16dp vertical
+        // text-frame padding; keep vertical padding equal to the 2dp gap inset (matching
+        // SettingsLib's round background) and report the exact same padding from the drawable so
+        // SettingsPreferenceGroupAdapter in-place rebinds (e.g. toggling a SwitchPreferenceCompat)
+        // never shrink or shift the row.
+        val padH = (32 * density).toInt()
+        val padV = (2 * density).toInt()
         view.background = ConnectedRowDrawable.create(
             context = context,
             position = groupPos,
@@ -145,6 +204,8 @@ object ZeroOnePreferenceStyler {
             outerRadiusDp = 28f,
             innerRadiusDp = 8f,
             gapDp = 2f,
+            contentPaddingHorizontalDp = 32f,
+            contentPaddingVerticalDp = 2f,
         )
         view.setPaddingRelative(padH, padV, padH, padV)
     }
