@@ -30,7 +30,7 @@
 
     <!-- Status bar & Quick Settings screen -->
     <string name="athena_statusbar_screen_title">Status bar &amp; Quick Settings</string>
-    <string name="athena_statusbar_screen_summary">Battery bar, logo color, panel haptics</string>
+    <string name="athena_statusbar_screen_summary">Battery bar, network icons, logo color, panel haptics</string>
     <string name="athena_battery_bar_category">Battery bar</string>
     <string name="athena_battery_bar_title">Battery bar</string>
     <string name="athena_battery_bar_summary">Show a thin battery level bar at the edge of the status bar</string>
@@ -69,4 +69,10 @@
     <string name="athena_color_cyan">Cyan</string>
     <string name="athena_color_purple">Purple</string>
     <string name="athena_color_orange">Orange</string>
+    <!-- Mobile network icons -->
+    <string name="athena_mobile_network_category">Mobile network</string>
+    <string name="athena_show_fiveg_for_fourg_title">Show 5G instead of 4G</string>
+    <string name="athena_show_fiveg_for_fourg_summary">Show the 5G and 5G+ icons for 4G and 4G+ connections</string>
+    <string name="athena_small_network_type_title">Small network type icon</string>
+    <string name="athena_small_network_type_summary">Draw a small network type icon over the signal icon</string>
 </resources>
