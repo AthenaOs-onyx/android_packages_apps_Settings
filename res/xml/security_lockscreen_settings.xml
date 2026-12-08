@@ -94,6 +94,13 @@
             android:title="@string/lockscreen_double_line_clock_setting_toggle"
             android:summary="@string/lockscreen_double_line_clock_summary"
             settings:controller="com.android.settings.display.LockscreenClockPreferenceController" />
+
+        <!-- Dark status bar -->
+        <org.zeroone.support.preferences.SystemSettingSwitchPreference
+            android:key="lockscreen_dark_status_bar"
+            android:title="@string/lockscreen_dark_status_bar_title"
+            android:summary="@string/lockscreen_dark_status_bar_summary"
+            android:defaultValue="false" />
     </PreferenceCategory>
 
     <PreferenceCategory

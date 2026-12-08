@@ -66,6 +66,7 @@ import com.android.settings.applications.assist.ManageAssist;
 import com.android.settings.applications.contacts.ContactsStorageSettings;
 import com.android.settings.applications.manageapplications.ManageApplications;
 import com.android.settings.applications.managedomainurls.ManageDomainUrls;
+import com.android.settings.applications.playstore.PlayStoreDetachSettings;
 import com.android.settings.applications.specialaccess.deviceadmin.DeviceAdminSettings;
 import com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesDetails;
 import com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesSettings;
@@ -113,6 +114,7 @@ import com.android.settings.display.ColorContrastFragment;
 import com.android.settings.display.NightDisplaySettings;
 import com.android.settings.display.ScreenTimeoutSettings;
 import com.android.settings.display.SmartAutoRotatePreferenceFragment;
+import com.android.settings.display.SmartPixels;
 import com.android.settings.display.darkmode.DarkModeSettingsFragment;
 import com.android.settings.dream.DreamSettings;
 import com.android.settings.enterprise.EnterprisePrivacySettings;
@@ -204,6 +206,7 @@ import com.android.settings.security.SecurityAdvancedSettings;
 import com.android.settings.security.SecuritySettings;
 import com.android.settings.security.applock.AppLockSettings;
 import com.android.settings.shortcut.CreateShortcut;
+import com.android.settings.sound.AdaptivePlayback;
 import com.android.settings.sound.MediaControlsSettings;
 import com.android.settings.sound.VolumeSteps;
 import com.android.settings.supervision.SupervisionDashboardFragment;
@@ -247,6 +250,7 @@ public class SettingsGateway {
             SavedAccessPointsWifiSettings2.class.getName(),
             TetherSettings.class.getName(),
             SmartAutoRotatePreferenceFragment.class.getName(),
+            SmartPixels.class.getName(),
             WifiP2pSettings.class.getName(),
             WifiTetherSettings.class.getName(),
             BackgroundCheckSummary.class.getName(),
@@ -378,6 +382,7 @@ public class SettingsGateway {
             ConnectedDeviceDashboardFragment.class.getName(),
             UsbDetailsFragment.class.getName(),
             AppDashboardFragment.class.getName(),
+            PlayStoreDetachSettings.class.getName(),
             WifiCallingDisclaimerFragment.class.getName(),
             AccountDashboardFragment.class.getName(),
             EnterprisePrivacySettings.class.getName(),
@@ -401,6 +406,7 @@ public class SettingsGateway {
             InteractAcrossProfilesDetails.class.getName(),
             MediaControlsSettings.class.getName(),
             VolumeSteps.class.getName(),
+            AdaptivePlayback.class.getName(),
             NetworkProviderSettings.class.getName(),
             NetworkSelectSettings.class.getName(),
             AlarmsAndRemindersDetails.class.getName(),
