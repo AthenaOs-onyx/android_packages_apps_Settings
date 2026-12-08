@@ -117,6 +117,8 @@ import com.android.settings.display.NightDisplaySettings;
 import com.android.settings.display.ScreenTimeoutSettings;
 import com.android.settings.display.SmartAutoRotatePreferenceFragment;
 import com.android.settings.display.SmartPixels;
+import com.android.settings.athena.AthenaDozeBrightness;
+import com.android.settings.athena.AthenaStatusBarSettings;
 import com.android.settings.display.darkmode.DarkModeSettingsFragment;
 import com.android.settings.dream.DreamSettings;
 import com.android.settings.enterprise.EnterprisePrivacySettings;
@@ -253,6 +255,8 @@ public class SettingsGateway {
             TetherSettings.class.getName(),
             SmartAutoRotatePreferenceFragment.class.getName(),
             SmartPixels.class.getName(),
+            AthenaDozeBrightness.class.getName(),
+            AthenaStatusBarSettings.class.getName(),
             WifiP2pSettings.class.getName(),
             WifiTetherSettings.class.getName(),
             BackgroundCheckSummary.class.getName(),
