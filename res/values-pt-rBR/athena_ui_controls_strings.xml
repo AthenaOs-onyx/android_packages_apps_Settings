@@ -25,7 +25,7 @@
     <string name="athena_doze_brightness_footer">0 mantém o padrão do aparelho e o sensor de luz. Enquanto houver um valor personalizado, o sensor de luz não é usado no Always-on Display.</string>
 
     <string name="athena_statusbar_screen_title">Barra de status e painel rápido</string>
-    <string name="athena_statusbar_screen_summary">Barra de bateria, cor do logo, vibração do painel</string>
+    <string name="athena_statusbar_screen_summary">Barra de bateria, ícones de rede, cor do logo, vibração do painel</string>
     <string name="athena_battery_bar_category">Barra de bateria</string>
     <string name="athena_battery_bar_title">Barra de bateria</string>
     <string name="athena_battery_bar_summary">Mostra uma barra fina com o nível da bateria na borda da barra de status</string>
@@ -63,4 +63,9 @@
     <string name="athena_color_cyan">Ciano</string>
     <string name="athena_color_purple">Roxo</string>
     <string name="athena_color_orange">Laranja</string>
+    <string name="athena_mobile_network_category">Rede móvel</string>
+    <string name="athena_show_fiveg_for_fourg_title">Mostrar 5G no lugar de 4G</string>
+    <string name="athena_show_fiveg_for_fourg_summary">Mostra os ícones 5G e 5G+ em conexões 4G e 4G+</string>
+    <string name="athena_small_network_type_title">Ícone pequeno do tipo de rede</string>
+    <string name="athena_small_network_type_summary">Mostra um ícone pequeno do tipo de rede sobre o ícone de sinal</string>
 </resources>

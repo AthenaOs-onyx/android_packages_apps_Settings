@@ -20,7 +20,8 @@ import com.android.settingslib.search.SearchIndexable;
 import org.zeroone.support.preferences.CustomSeekBarPreference;
 
 /**
- * Status bar & Quick Settings: battery bar (Settings.System.STATUSBAR_BATTERY_BAR*), status
+ * Status bar & Quick Settings: battery bar (Settings.System.STATUSBAR_BATTERY_BAR*), mobile
+ * network icons (SHOW_FIVEG_FOR_FOURG_ICON, STATUS_BAR_SMALL_NETWORK_TYPE), status
  * bar logo color (STATUS_BAR_LOGO_COLOR / _PICKER) and the panel opening haptic
  * (QS_FLING_HAPTIC). Switches and lists persist themselves to Settings.System; the thickness
  * seek bar is written here, and the custom logo color is only enabled in "custom" mode.

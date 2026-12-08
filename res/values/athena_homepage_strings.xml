@@ -28,7 +28,7 @@
     <string name="athena_home_layout_athena" translatable="false">ATHENA</string>
     <!-- Settings home: shortcuts to the ATHENA SystemUI control screens (shown when present). -->
     <string name="athena_home_statusbar_title">Status bar &amp; Quick Settings</string>
-    <string name="athena_home_statusbar_summary">Battery bar, logo color, panel haptics</string>
+    <string name="athena_home_statusbar_summary">Battery bar, network icons, logo color, panel haptics</string>
     <string name="athena_home_doze_brightness_title">Always-on display brightness</string>
     <string name="athena_home_doze_brightness_summary">Custom brightness for the always-on and ambient display</string>
 </resources>

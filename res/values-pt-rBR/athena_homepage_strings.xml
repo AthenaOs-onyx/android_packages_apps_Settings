@@ -16,7 +16,7 @@
     <string name="athena_home_lockscreen_summary">Relógio, atalhos e o que mostrar</string>
     <string name="athena_home_smart_pixels_summary">Proteção contra burn-in e economia de energia</string>
     <string name="athena_home_statusbar_title">Barra de status e painel rápido</string>
-    <string name="athena_home_statusbar_summary">Barra de bateria, cor do logo, vibração do painel</string>
+    <string name="athena_home_statusbar_summary">Barra de bateria, ícones de rede, cor do logo, vibração do painel</string>
     <string name="athena_home_doze_brightness_title">Brilho do Always-on Display</string>
     <string name="athena_home_doze_brightness_summary">Brilho personalizado para o Always-on Display e o display ambiente</string>
 </resources>
