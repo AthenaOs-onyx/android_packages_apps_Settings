@@ -56,4 +56,12 @@
     <!-- Application downgrade -->
     <string name="app_downgrade_title">Allow app downgrade</string>
     <string name="app_downgrade_summary">This allows you to downgrade applications. Note that this may lead to crashes and data corruption.</string>
+
+    <!-- In-display fingerprint icon and animation -->
+    <string name="udfps_icon_picker_title">Fingerprint icon</string>
+    <string name="udfps_icon_picker_summary">Choose the icon shown over the in-display fingerprint sensor</string>
+    <string name="udfps_icon_default">Glow ring</string>
+    <string name="udfps_recog_animation_effect_title">Fingerprint animation</string>
+    <string name="udfps_recog_animation_effect_summary">Choose the animation played while a fingerprint is being recognized</string>
+    <string name="udfps_animation_none">None</string>
 </resources>
