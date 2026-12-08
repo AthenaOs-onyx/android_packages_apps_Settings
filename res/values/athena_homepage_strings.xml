@@ -26,4 +26,9 @@
     <string name="athena_home_smart_pixels_summary">Burn-in protection and power saving</string>
     <!-- Settings home: name of the ATHENA homepage style in the layout editor. -->
     <string name="athena_home_layout_athena" translatable="false">ATHENA</string>
+    <!-- Settings home: shortcuts to the ATHENA SystemUI control screens (shown when present). -->
+    <string name="athena_home_statusbar_title">Status bar &amp; Quick Settings</string>
+    <string name="athena_home_statusbar_summary">Battery bar, logo color, panel haptics</string>
+    <string name="athena_home_doze_brightness_title">Always-on display brightness</string>
+    <string name="athena_home_doze_brightness_summary">Custom brightness for the always-on and ambient display</string>
 </resources>

@@ -39,6 +39,7 @@ import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BatteryFull
 import androidx.compose.material.icons.rounded.Bluetooth
+import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.DoNotDisturbOn
 import androidx.compose.material.icons.rounded.FamilyRestroom
 import androidx.compose.material.icons.rounded.GridView
@@ -114,6 +115,14 @@ internal object AthenaPalette {
 
 private const val ATHENA_CENTER_PACKAGE = "org.athena.center"
 private const val ATHENA_CENTER_ACTIVITY = "org.athena.center.MainActivity"
+
+// ATHENA screens from the athena-17-ui-controls change. Referenced by name and shown only when
+// the class is present, so this homepage does not depend on that change being merged.
+private const val ATHENA_STATUSBAR_FRAGMENT = "com.android.settings.athena.AthenaStatusBarSettings"
+private const val ATHENA_DOZE_FRAGMENT = "com.android.settings.athena.AthenaDozeBrightness"
+
+private fun settingsClassExists(className: String): Boolean =
+    runCatching { Class.forName(className, false, AthenaPalette::class.java.classLoader) }.isSuccess
 
 private val ATHENA_VERSION_PROPS = listOf(
     "ro.athena.display.version",
@@ -297,8 +306,14 @@ internal fun AthenaHomepageSections(
     val pixelsTitle = stringResource(R.string.smart_pixels_title)
     val pixelsSummary = stringResource(R.string.athena_home_smart_pixels_summary)
     val moreTitle = stringResource(R.string.athena_home_group_more)
+    val statusBarTitle = stringResource(R.string.athena_home_statusbar_title)
+    val statusBarSummary = stringResource(R.string.athena_home_statusbar_summary)
+    val dozeTitle = stringResource(R.string.athena_home_doze_brightness_title)
+    val dozeSummary = stringResource(R.string.athena_home_doze_brightness_summary)
+    val hasStatusBarScreen = remember { settingsClassExists(ATHENA_STATUSBAR_FRAGMENT) }
+    val hasDozeScreen = remember { settingsClassExists(ATHENA_DOZE_FRAGMENT) }
 
-    val groups = remember(items, hasAthenaCenter) {
+    val groups = remember(items, hasAthenaCenter, hasStatusBarScreen, hasDozeScreen) {
         val byKey = items.associateBy { it.key }
         val used = HashSet<String>()
         fun live(key: String): AthenaRow? {
@@ -341,6 +356,26 @@ internal fun AthenaHomepageSections(
                         .setTitleRes(R.string.smart_pixels_title)
                         .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
                         .launch()
+                }
+                if (hasStatusBarScreen) {
+                    rows += AthenaRow("athena_statusbar", statusBarTitle, statusBarSummary, Icons.Rounded.Tune) {
+                        haptic(Haptic.CLICK)
+                        SubSettingLauncher(context)
+                            .setDestination(ATHENA_STATUSBAR_FRAGMENT)
+                            .setTitleRes(R.string.athena_home_statusbar_title)
+                            .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
+                            .launch()
+                    }
+                }
+                if (hasDozeScreen) {
+                    rows += AthenaRow("athena_doze_brightness", dozeTitle, dozeSummary, Icons.Rounded.Brightness6) {
+                        haptic(Haptic.CLICK)
+                        SubSettingLauncher(context)
+                            .setDestination(ATHENA_DOZE_FRAGMENT)
+                            .setTitleRes(R.string.athena_home_doze_brightness_title)
+                            .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
+                            .launch()
+                    }
                 }
             }
             spec.keys.forEach { key -> live(key)?.let { rows += it } }
