@@ -49,4 +49,28 @@
     <string name="athena_home_ram_value"><xliff:g id="gigabytes" example="12">%1$d</xliff:g> GB</string>
     <!-- Sub-pages: accessibility label of the round back button in the toolbar. -->
     <string name="athena_navigate_up">Navigate up</string>
+    <!-- Settings home (modern): accessibility hint of the device row, which opens About phone. -->
+    <string name="athena_home_about_cd">Open About phone</string>
+    <!-- Settings home: battery state under the battery meter. -->
+    <string name="athena_home_battery_charging">Charging</string>
+    <string name="athena_home_battery_discharging">On battery</string>
+    <!-- Settings home: free storage under the storage meter, e.g. "42 GB free". -->
+    <string name="athena_home_storage_free"><xliff:g id="size" example="42 GB">%1$s</xliff:g> free</string>
+    <!-- Settings home: shortcut labels on the device card. -->
+    <string name="athena_home_qs_internet">Internet</string>
+    <string name="athena_home_qs_dark_theme">Dark theme</string>
+    <string name="athena_home_qs_battery_saver">Battery saver</string>
+    <!-- Settings home: ATHENA HUB card. Product name, do not translate. -->
+    <string name="athena_home_hub_banner_title" translatable="false">ATHENA HUB</string>
+    <string name="athena_home_hub_banner_body">Your way: status bar, themes, lock screen and effects.</string>
+    <string name="athena_home_hub_customize">Customize</string>
+    <!-- Settings home: grid blocks that group the top-level entries. -->
+    <string name="athena_home_block_network">Network &amp; devices</string>
+    <string name="athena_home_block_apps">Apps &amp; notifications</string>
+    <string name="athena_home_block_display">Display &amp; sound</string>
+    <string name="athena_home_block_security">Security &amp; privacy</string>
+    <string name="athena_home_block_power">Battery &amp; storage</string>
+    <string name="athena_home_block_system">System</string>
+    <!-- Settings home: refresh rate tag on the Display & sound block, e.g. "120 Hz". -->
+    <string name="athena_home_tag_hz"><xliff:g id="hz" example="120">%1$d</xliff:g> Hz</string>
 </resources>

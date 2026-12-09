@@ -6,26 +6,35 @@
 package org.zeroone.settings
 
 import android.animation.ValueAnimator
-import android.app.ActivityManager
 import android.app.settings.SettingsEnums
 import android.bluetooth.BluetoothManager
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
+import android.hardware.display.DisplayManager
+import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Environment
+import android.os.PowerManager
 import android.os.StatFs
 import android.os.SystemProperties
 import android.provider.Settings
+import android.text.format.Formatter
+import android.view.Display
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -46,62 +55,73 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.AccessibilityNew
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BatteryFull
+import androidx.compose.material.icons.rounded.BatterySaver
 import androidx.compose.material.icons.rounded.Bluetooth
 import androidx.compose.material.icons.rounded.Brightness6
+import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.DoNotDisturbOn
 import androidx.compose.material.icons.rounded.FamilyRestroom
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.ManageAccounts
-import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.SelfImprovement
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material.icons.rounded.Wifi
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.android.settings.R
@@ -111,7 +131,7 @@ import com.android.settings.display.SmartPixels
 import com.android.settings.security.LockscreenDashboardFragment
 import java.text.NumberFormat
 import java.util.Locale
-import kotlin.math.ceil
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.zeroone.support.expressive.Haptic
@@ -200,44 +220,71 @@ private fun resolveHubTarget(context: Context): AthenaHubTarget = when {
     else -> AthenaHubTarget.NONE
 }
 
-/** Live values for the device banner chips and the Wi-Fi / Bluetooth tiles. Null = unknown. */
+/** Live values for the device card, shortcuts and block tags. Null = unknown (item hidden). */
 private data class AthenaDeviceStats(
     val batteryPct: Int?,
+    val charging: Boolean?,
     val storageUsedPct: Int?,
-    val ramGb: Int?,
+    val storageFree: String?,
     val wifiOn: Boolean?,
     val bluetoothOn: Boolean?,
+    val internetOn: Boolean?,
+    val darkThemeOn: Boolean?,
+    val batterySaverOn: Boolean?,
+    val refreshRateHz: Int?,
 )
 
-/** Cheap reads (battery property, StatFs, MemoryInfo, adapter state). Call off the main thread. */
+/**
+ * Cheap reads (battery property, StatFs, adapter/connectivity/power state, display mode).
+ * Call off the main thread; every value is wrapped so one failure only hides its own item.
+ */
 private fun readAthenaDeviceStats(context: Context): AthenaDeviceStats {
+    val bm = runCatching { context.getSystemService(BatteryManager::class.java) }.getOrNull()
     val battery = runCatching {
-        context.getSystemService(BatteryManager::class.java)
-            ?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-            ?.takeIf { it in 0..100 }
+        bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)?.takeIf { it in 0..100 }
     }.getOrNull()
-    val storage = runCatching {
+    val charging = runCatching { bm?.isCharging }.getOrNull()
+    var storagePct: Int? = null
+    var storageFree: String? = null
+    runCatching {
         val stat = StatFs(Environment.getDataDirectory().path)
         val total = stat.totalBytes
+        val free = stat.availableBytes.coerceAtLeast(0L)
         if (total > 0L) {
-            (((total - stat.availableBytes).coerceAtLeast(0L) * 100L) / total).toInt().coerceIn(0, 100)
-        } else {
-            null
+            storagePct = (((total - free).coerceAtLeast(0L) * 100L) / total).toInt().coerceIn(0, 100)
+            storageFree = Formatter.formatShortFileSize(context, free)
         }
-    }.getOrNull()
-    val ram = runCatching {
-        val am = context.getSystemService(ActivityManager::class.java) ?: return@runCatching null
-        val info = ActivityManager.MemoryInfo()
-        am.getMemoryInfo(info)
-        val gib = info.totalMem / (1024.0 * 1024.0 * 1024.0)
-        if (gib > 0.0) ceil(gib).toInt() else null
-    }.getOrNull()
+    }
     val wifi = runCatching { context.getSystemService(WifiManager::class.java)?.isWifiEnabled }
         .getOrNull()
     val bluetooth = runCatching {
         context.getSystemService(BluetoothManager::class.java)?.adapter?.isEnabled
     }.getOrNull()
-    return AthenaDeviceStats(battery, storage, ram, wifi, bluetooth)
+    val internet = runCatching {
+        context.getSystemService(ConnectivityManager::class.java)?.let { it.activeNetwork != null }
+    }.getOrNull()
+    val dark = runCatching {
+        (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+    }.getOrNull()
+    val saver = runCatching { context.getSystemService(PowerManager::class.java)?.isPowerSaveMode }
+        .getOrNull()
+    val refresh = runCatching {
+        context.getSystemService(DisplayManager::class.java)
+            ?.getDisplay(Display.DEFAULT_DISPLAY)?.mode?.refreshRate?.roundToInt()
+    }.getOrNull()
+    return AthenaDeviceStats(
+        batteryPct = battery,
+        charging = charging,
+        storageUsedPct = storagePct,
+        storageFree = storageFree,
+        wifiOn = wifi,
+        bluetoothOn = bluetooth,
+        internetOn = internet,
+        darkThemeOn = dark,
+        batterySaverOn = saver,
+        refreshRateHz = refresh,
+    )
 }
 
 /** Opens a Settings action (e.g. Wi-Fi settings) inside this app; false when it cannot. */
@@ -367,12 +414,87 @@ private data class AthenaGroup(
     val rows: List<AthenaRow>,
 )
 
+/** A home block: a few top-level entries shown as one tile in the 2-column grid. */
+private enum class AthenaBlockTone { PRIMARY, SECONDARY, TERTIARY }
+
+private data class AthenaBlockSpec(
+    val id: String,
+    @StringRes val titleRes: Int,
+    val icon: ImageVector,
+    val tone: AthenaBlockTone,
+    val keys: List<String>,
+)
+
+/** Grid blocks, in order. Keys that are not on the device are skipped; empty blocks are hidden. */
+private val ATHENA_BLOCKS = listOf(
+    AthenaBlockSpec(
+        id = "network",
+        titleRes = R.string.athena_home_block_network,
+        icon = Icons.Rounded.Wifi,
+        tone = AthenaBlockTone.PRIMARY,
+        keys = listOf("top_level_network", "top_level_connected_devices"),
+    ),
+    AthenaBlockSpec(
+        id = "apps",
+        titleRes = R.string.athena_home_block_apps,
+        icon = Icons.Rounded.Apps,
+        tone = AthenaBlockTone.SECONDARY,
+        keys = listOf("top_level_apps", "top_level_notifications", "top_level_priority_modes"),
+    ),
+    AthenaBlockSpec(
+        id = "display",
+        titleRes = R.string.athena_home_block_display,
+        icon = Icons.Rounded.Palette,
+        tone = AthenaBlockTone.TERTIARY,
+        keys = listOf("top_level_display", "top_level_sound", "top_level_wallpaper"),
+    ),
+    AthenaBlockSpec(
+        id = "security",
+        titleRes = R.string.athena_home_block_security,
+        icon = Icons.Rounded.Shield,
+        tone = AthenaBlockTone.PRIMARY,
+        keys = listOf(
+            "top_level_safety_center",
+            "top_level_security",
+            "top_level_privacy",
+            "top_level_location",
+            "top_level_emergency",
+        ),
+    ),
+    AthenaBlockSpec(
+        id = "power",
+        titleRes = R.string.athena_home_block_power,
+        icon = Icons.Rounded.BatteryFull,
+        tone = AthenaBlockTone.SECONDARY,
+        keys = listOf("top_level_battery", "top_level_storage"),
+    ),
+    AthenaBlockSpec(
+        id = "system",
+        titleRes = R.string.athena_home_block_system,
+        icon = Icons.Rounded.Settings,
+        tone = AthenaBlockTone.TERTIARY,
+        keys = listOf("top_level_system", "top_level_about_device"),
+    ),
+)
+
+private data class AthenaBlock(
+    val id: String,
+    val title: String,
+    val summary: String,
+    val tag: String?,
+    val icon: ImageVector,
+    val tone: AthenaBlockTone,
+    val rows: List<AthenaRow>,
+)
+
 /**
- * The ATHENA homepage body: device banner, ATHENA Hub + Wi-Fi/Bluetooth tiles, then the
- * top-level entries grouped in cards.
- * Every visible top-level preference ends up in exactly one group; injected tiles and keys no
- * group lists go to "More settings", so nothing that TopLevelSettings shows is lost.
+ * The ATHENA homepage body (modern layout): device card (storage / battery meters and four
+ * shortcuts), the ATHENA HUB card, a 2-column grid of blocks that group the top-level entries,
+ * then every other entry in rounded groups. Every visible top-level preference stays reachable:
+ * a block opens it directly (one entry) or lists its entries in a bottom sheet (several), and
+ * anything no block or group lists goes to "More settings".
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AthenaHomepageSections(
     items: List<LiveHomepageItem>,
@@ -391,8 +513,7 @@ internal fun AthenaHomepageSections(
             runCatching { readAthenaDeviceStats(appContext) }.getOrNull()
         }
     }
-    val hasNetwork = items.any { it.key == "top_level_network" }
-    val hasConnectedDevices = items.any { it.key == "top_level_connected_devices" }
+    val itemKeys = remember(items) { items.mapTo(HashSet()) { it.key } }
 
     val lockTitle = stringResource(R.string.lockscreen_settings_title)
     val lockSummary = stringResource(R.string.athena_home_lockscreen_summary)
@@ -406,29 +527,54 @@ internal fun AthenaHomepageSections(
     val hasStatusBarScreen = remember { settingsClassExists(ATHENA_STATUSBAR_FRAGMENT) }
     val hasDozeScreen = remember { settingsClassExists(ATHENA_DOZE_FRAGMENT) }
 
-    val groups = remember(items, hasStatusBarScreen, hasDozeScreen) {
+    fun rowFor(item: LiveHomepageItem): AthenaRow = AthenaRow(
+        key = item.key,
+        title = item.title,
+        summary = item.summary,
+        icon = ATHENA_ICONS[item.key] ?: iconForExtraTile(item),
+        onClick = {
+            haptic(Haptic.CLICK)
+            onItemClick(item.key)
+        },
+    )
+
+    // Blocks: only keys present on this device; a block with no entries is not shown.
+    val blockTitles = ATHENA_BLOCKS.associate { it.id to stringResource(it.titleRes) }
+    val blocks = remember(items) {
         val byKey = items.associateBy { it.key }
-        val used = HashSet<String>()
+        ATHENA_BLOCKS.mapNotNull { spec ->
+            val rows = spec.keys.mapNotNull { key -> byKey[key]?.let { rowFor(it) } }
+            if (rows.isEmpty()) {
+                null
+            } else {
+                AthenaBlock(
+                    id = spec.id,
+                    title = blockTitles[spec.id].orEmpty(),
+                    summary = rows.joinToString(", ") { it.title },
+                    tag = null,
+                    icon = spec.icon,
+                    tone = spec.tone,
+                    rows = rows,
+                )
+            }
+        }
+    }
+    val blockKeys = remember(blocks) { blocks.flatMap { b -> b.rows.map { it.key } }.toHashSet() }
+
+    // Everything else, in the existing groups; leftovers (injected tiles...) in "More settings".
+    val groups = remember(items, blockKeys, hasStatusBarScreen, hasDozeScreen) {
+        val byKey = items.associateBy { it.key }
+        val used = HashSet<String>(blockKeys)
         fun live(key: String): AthenaRow? {
+            if (key in used) return null
             val item = byKey[key] ?: return null
             used += key
-            return AthenaRow(
-                key = key,
-                title = item.title,
-                summary = item.summary,
-                icon = ATHENA_ICONS[key] ?: iconForExtraTile(item),
-                onClick = {
-                    haptic(Haptic.CLICK)
-                    onItemClick(key)
-                },
-            )
+            return rowFor(item)
         }
 
         val out = ATHENA_GROUPS.map { spec ->
             val rows = mutableListOf<AthenaRow>()
             if (spec.accent == AthenaAccent.GOLD) {
-                // Personalization: the ATHENA customization screens first. AthenaCenter itself is
-                // the ATHENA Hub tile above the list, so it has no row here.
                 rows += AthenaRow("athena_lockscreen", lockTitle, lockSummary, Icons.Rounded.Lock) {
                     haptic(Haptic.CLICK)
                     SubSettingLauncher(context)
@@ -474,103 +620,157 @@ internal fun AthenaHomepageSections(
         if (extra.isEmpty()) out else out + AthenaGroup(moreTitle, AthenaAccent.PRIMARY, extra)
     }
 
-    val showHubTile = hubTarget != AthenaHubTarget.NONE || hasHubItem
-    val showConnectivityTiles = hasNetwork && hasConnectedDevices
+    var openBlock by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        AthenaDeviceBanner(
+        AthenaDeviceCard(
             deviceName = deviceName,
             versionLabel = versionLabel,
             stats = stats,
-            onClick = {
+            onOpenAbout = {
                 haptic(Haptic.CLICK)
-                openAthenaCenter(context)
+                openAboutDevice(context)
+            },
+            onOpenStorage = if ("top_level_storage" in itemKeys) {
+                { haptic(Haptic.CLICK); onItemClick("top_level_storage") }
+            } else {
+                null
+            },
+            onOpenBattery = if ("top_level_battery" in itemKeys) {
+                { haptic(Haptic.CLICK); onItemClick("top_level_battery") }
+            } else {
+                null
+            },
+            onShortcut = { shortcut ->
+                haptic(Haptic.CLICK)
+                if (shortcut == AthenaShortcut.INTERNET && "top_level_network" in itemKeys) {
+                    // Internet is the top-level "Network & internet" screen itself.
+                    onItemClick("top_level_network")
+                } else {
+                    val (action, fallbackKey) = when (shortcut) {
+                        AthenaShortcut.INTERNET ->
+                            Settings.ACTION_WIRELESS_SETTINGS to "top_level_network"
+                        AthenaShortcut.BLUETOOTH ->
+                            Settings.ACTION_BLUETOOTH_SETTINGS to "top_level_connected_devices"
+                        AthenaShortcut.DARK_THEME -> ACTION_DARK_THEME_SETTINGS to "top_level_display"
+                        AthenaShortcut.BATTERY_SAVER ->
+                            Settings.ACTION_BATTERY_SAVER_SETTINGS to "top_level_battery"
+                    }
+                    if (!openSettingsAction(context, action) && fallbackKey in itemKeys) {
+                        onItemClick(fallbackKey)
+                    }
+                }
             },
         )
 
-        if (showHubTile) {
-            val openHub: () -> Unit = {
-                haptic(Haptic.CLICK)
-                val opened = when (hubTarget) {
-                    AthenaHubTarget.ATHENA_CENTER -> athenaCenterIntent(context)
-                        ?.let { runCatching { context.startActivity(it) }.isSuccess } ?: false
-                    AthenaHubTarget.ZEROONE_HUB ->
-                        runCatching { context.startActivity(ZeroOneHubLink.intent(null)) }.isSuccess
-                    AthenaHubTarget.NONE -> false
-                }
-                if (!opened && hasHubItem) onItemClick("top_level_zeroone_hub")
+        if (hubTarget != AthenaHubTarget.NONE || hasHubItem) {
+            AthenaHubCard(
+                onCustomize = {
+                    haptic(Haptic.CLICK)
+                    val opened = when (hubTarget) {
+                        AthenaHubTarget.ATHENA_CENTER -> athenaCenterIntent(context)
+                            ?.let { runCatching { context.startActivity(it) }.isSuccess } ?: false
+                        AthenaHubTarget.ZEROONE_HUB ->
+                            runCatching { context.startActivity(ZeroOneHubLink.intent(null)) }.isSuccess
+                        AthenaHubTarget.NONE -> false
+                    }
+                    if (!opened && hasHubItem) onItemClick("top_level_zeroone_hub")
+                },
+            )
+        }
+
+        if (blocks.isNotEmpty()) {
+            val percent = remember { NumberFormat.getPercentInstance() }
+            val wifiTag = stringResource(R.string.wifi_settings)
+            val hzTag = stats?.refreshRateHz?.takeIf { it >= 90 }
+                ?.let { stringResource(R.string.athena_home_tag_hz, it) }
+            val batteryTag = stats?.batteryPct?.let { percent.format(it / 100.0) }
+            val tagged = blocks.map { block ->
+                block.copy(
+                    tag = when (block.id) {
+                        "network" -> if (stats?.wifiOn == true) wifiTag else null
+                        "display" -> hzTag
+                        "power" -> batteryTag
+                        else -> null
+                    },
+                )
             }
-            if (showConnectivityTiles) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(IntrinsicSize.Min),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    AthenaHubTile(
-                        onClick = openHub,
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                tagged.chunked(2).forEach { pair ->
+                    Row(
                         modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                    )
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        AthenaToggleTile(
-                            title = stringResource(R.string.wifi_settings),
-                            on = stats?.wifiOn,
-                            icon = Icons.Rounded.Wifi,
-                            onClick = {
-                                haptic(Haptic.CLICK)
-                                if (!openSettingsAction(context, Settings.ACTION_WIFI_SETTINGS)) {
-                                    onItemClick("top_level_network")
-                                }
-                            },
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth(),
-                        )
-                        AthenaToggleTile(
-                            title = stringResource(R.string.bluetooth_settings_title),
-                            on = stats?.bluetoothOn,
-                            icon = Icons.Rounded.Bluetooth,
-                            onClick = {
-                                haptic(Haptic.CLICK)
-                                if (!openSettingsAction(context, Settings.ACTION_BLUETOOTH_SETTINGS)) {
-                                    onItemClick("top_level_connected_devices")
-                                }
-                            },
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth(),
-                        )
+                        pair.forEach { block ->
+                            AthenaBlockTile(
+                                block = block,
+                                onClick = {
+                                    if (block.rows.size == 1) {
+                                        block.rows.first().onClick()
+                                    } else {
+                                        haptic(Haptic.CLICK)
+                                        openBlock = block.id
+                                    }
+                                },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight(),
+                            )
+                        }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
-            } else {
-                AthenaHubTile(onClick = openHub, modifier = Modifier.fillMaxWidth())
             }
         }
 
         groups.forEach { group -> AthenaGroupCard(group) }
+    }
+
+    // Intermediate page for a block with several entries: the original entries as a list.
+    val sheetBlock = blocks.firstOrNull { it.id == openBlock }
+    if (sheetBlock != null) {
+        val roles = athenaRoles()
+        ModalBottomSheet(
+            onDismissRequest = { openBlock = null },
+            containerColor = roles.surfaceContainer,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+            ) {
+                AthenaGroupCard(
+                    AthenaGroup(
+                        title = sheetBlock.title,
+                        accent = AthenaAccent.PRIMARY,
+                        rows = sheetBlock.rows.map { row ->
+                            row.copy(onClick = {
+                                openBlock = null
+                                row.onClick()
+                            })
+                        },
+                    ),
+                )
+            }
+        }
     }
 }
 
 /*
  * MD3 Expressive rules used below (translated from the md3-expressive kit to Compose):
  * - Colour by role: AthenaRoles reads the Brazil roles (res/values(-night)/athena_brazil_colors).
- * - Tonal surfaces, no shadows: every card is a Surface with 0 dp elevation on a surface container.
- * - Shape: only three radii on the page: 28 dp (banner, tiles, outside of groups), 4 dp (inner
- *   corners of items inside a group) and pill (chips, logo, icon badges, search).
- * - Type by role (sp): headline-small 24 (device name), title-large 22 (Hub), title-small 14 / 500
- *   (section titles), body-large 16 (item titles), body-medium 14 (summaries), label-large 14
- *   (chips). Nothing below 11 sp.
- * - Motion: big tiles morph 28 -> 16 dp while pressed with a spring; no animation when the system
+ * - Tonal surfaces, no shadows: cards are 0 dp-elevation Surfaces on surface containers, with a
+ *   1 dp outline where the modern layout asks for one.
+ * - Shape: 28 dp cards and blocks, 4 dp inner corners in groups, pills for bars, chips, buttons
+ *   and shortcuts; the logo square in the device card is 20 dp as designed.
+ * - Type by role (sp): device name 24 bold, ATHENA HUB 22 bold, block and section titles,
+ *   body-large 16, body-medium 14, labels 13-14. Nothing below 11 sp.
+ * - Motion: cards and blocks spring from 28 to 16 dp while pressed; no animation when the system
  *   animator scale is 0.
  */
 
@@ -584,38 +784,63 @@ private data class AthenaRoles(
     val onPrimary: Color,
     val primaryContainer: Color,
     val onPrimaryContainer: Color,
-    val secondaryContainer: Color,
-    val onSecondaryContainer: Color,
+    val primaryContainerDim: Color,
+    val containerOutline: Color,
+    val secondary: Color,
+    val onSecondary: Color,
     val tertiary: Color,
+    val onTertiary: Color,
     val tertiaryContainer: Color,
+    val onTertiaryContainer: Color,
+    val surfaceContainer: Color,
     val surfaceContainerHigh: Color,
+    val cardOutline: Color,
     val onSurface: Color,
     val onSurfaceVariant: Color,
     val sectionTitle: Color,
-    val flag: List<Color>,
+    val logo: Color,
+    val meterStorage: Color,
+    val toggleOn: Color,
+    val onToggleOn: Color,
+    val hubTitle: Color,
+    val hubButton: Color,
+    val onHubButton: Color,
+    val green: Color,
+    val yellow: Color,
+    val white: Color,
 )
 
 @Composable
-private fun athenaRoles(): AthenaRoles {
-    val green = colorResource(R.color.athena_br_green)
-    val yellow = colorResource(R.color.athena_br_yellow)
-    val blue = colorResource(R.color.athena_br_blue)
-    return AthenaRoles(
-        primary = colorResource(R.color.athena_md_primary),
-        onPrimary = colorResource(R.color.athena_md_on_primary),
-        primaryContainer = colorResource(R.color.athena_md_primary_container),
-        onPrimaryContainer = colorResource(R.color.athena_md_on_primary_container),
-        secondaryContainer = colorResource(R.color.athena_md_secondary_container),
-        onSecondaryContainer = colorResource(R.color.athena_md_on_secondary_container),
-        tertiary = colorResource(R.color.athena_md_tertiary),
-        tertiaryContainer = colorResource(R.color.athena_md_tertiary_container),
-        surfaceContainerHigh = colorResource(R.color.athena_md_surface_container_high),
-        onSurface = colorResource(R.color.athena_md_on_surface),
-        onSurfaceVariant = colorResource(R.color.athena_md_on_surface_variant),
-        sectionTitle = colorResource(R.color.athena_md_section_title),
-        flag = listOf(green, yellow, blue),
-    )
-}
+private fun athenaRoles(): AthenaRoles = AthenaRoles(
+    primary = colorResource(R.color.athena_md_primary),
+    onPrimary = colorResource(R.color.athena_md_on_primary),
+    primaryContainer = colorResource(R.color.athena_md_primary_container),
+    onPrimaryContainer = colorResource(R.color.athena_md_on_primary_container),
+    primaryContainerDim = colorResource(R.color.athena_md_primary_container_dim),
+    containerOutline = colorResource(R.color.athena_md_container_outline),
+    secondary = colorResource(R.color.athena_md_secondary),
+    onSecondary = colorResource(R.color.athena_md_on_secondary),
+    tertiary = colorResource(R.color.athena_md_tertiary),
+    onTertiary = colorResource(R.color.athena_md_on_tertiary),
+    tertiaryContainer = colorResource(R.color.athena_md_tertiary_container),
+    onTertiaryContainer = colorResource(R.color.athena_md_on_tertiary_container),
+    surfaceContainer = colorResource(R.color.athena_md_surface_container),
+    surfaceContainerHigh = colorResource(R.color.athena_md_surface_container_high),
+    cardOutline = colorResource(R.color.athena_md_card_outline),
+    onSurface = colorResource(R.color.athena_md_on_surface),
+    onSurfaceVariant = colorResource(R.color.athena_md_on_surface_variant),
+    sectionTitle = colorResource(R.color.athena_md_section_title),
+    logo = colorResource(R.color.athena_md_logo_a),
+    meterStorage = colorResource(R.color.athena_md_meter_storage),
+    toggleOn = colorResource(R.color.athena_md_toggle_on),
+    onToggleOn = colorResource(R.color.athena_md_on_toggle_on),
+    hubTitle = colorResource(R.color.athena_md_hub_title),
+    hubButton = colorResource(R.color.athena_md_hub_button),
+    onHubButton = colorResource(R.color.athena_md_on_hub_button),
+    green = colorResource(R.color.athena_br_green),
+    yellow = colorResource(R.color.athena_br_yellow),
+    white = colorResource(R.color.athena_br_white),
+)
 
 /** True unless the system animator duration scale is 0 (animations off). */
 @Composable
@@ -643,304 +868,505 @@ private fun rememberPressMorphShape(interactionSource: MutableInteractionSource)
     return RoundedCornerShape(radius)
 }
 
-/** Device banner: "A" logo, device name, ATHENA/Android version and battery/storage/RAM chips. */
+/** Light press feedback for small controls: scale to 0.94 with a spring (none if animations off). */
 @Composable
-private fun AthenaDeviceBanner(
+private fun rememberPressScale(interactionSource: MutableInteractionSource): Float {
+    val pressed by interactionSource.collectIsPressedAsState()
+    val animate = rememberAnimationsEnabled()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.94f else 1f,
+        animationSpec = if (animate) {
+            spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)
+        } else {
+            snap()
+        },
+        label = "athenaPressScale",
+    )
+    return scale
+}
+
+private enum class AthenaShortcut { INTERNET, BLUETOOTH, DARK_THEME, BATTERY_SAVER }
+
+/** Settings.ACTION_DARK_THEME_SETTINGS, as a literal so it does not depend on the SDK stubs. */
+private const val ACTION_DARK_THEME_SETTINGS = "android.settings.DARK_THEME_SETTINGS"
+
+/**
+ * Device card: logo square, device name and version (opens About phone), storage and battery
+ * meters (open their screens), and four round shortcuts that open their screens and show the
+ * current state.
+ */
+@Composable
+private fun AthenaDeviceCard(
     deviceName: String,
     versionLabel: String,
     stats: AthenaDeviceStats?,
-    onClick: () -> Unit,
+    onOpenAbout: () -> Unit,
+    onOpenStorage: (() -> Unit)?,
+    onOpenBattery: (() -> Unit)?,
+    onShortcut: (AthenaShortcut) -> Unit,
 ) {
     val roles = athenaRoles()
     val versionLine = stringResource(R.string.athena_home_version, versionLabel, Build.VERSION.RELEASE)
-    val headerCd = stringResource(R.string.athena_home_header_cd)
+    val aboutCd = stringResource(R.string.athena_home_about_cd)
     val percent = remember { NumberFormat.getPercentInstance() }
-    val interaction = remember { MutableInteractionSource() }
 
     Surface(
-        onClick = onClick,
-        shape = rememberPressMorphShape(interaction),
+        shape = RoundedCornerShape(ShapeLarge),
         color = roles.primaryContainer,
+        border = BorderStroke(1.dp, roles.containerOutline),
         tonalElevation = 0.dp,
         shadowElevation = 0.dp,
-        interactionSource = interaction,
-        modifier = Modifier
-            .fillMaxWidth()
-            .semantics { contentDescription = "$deviceName, $versionLine. $headerCd" },
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-            // Big translucent "A" triangle in the top-end corner (decorative).
+            // Big translucent "A" triangle in the bottom-end corner (decorative).
             Image(
                 painter = painterResource(R.drawable.athena_banner_triangle),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(roles.secondaryContainer),
-                alpha = 0.22f,
+                colorFilter = ColorFilter.tint(roles.logo),
+                alpha = 0.18f,
                 modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .offset(x = 28.dp, y = (-24).dp)
-                    .size(150.dp),
+                    .align(Alignment.BottomEnd)
+                    .offset(x = 32.dp, y = 28.dp)
+                    .size(170.dp),
             )
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        AthenaLogo(size = 52.dp, roles = roles)
-                        Spacer(Modifier.width(16.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            // headline-small
-                            Text(
-                                text = deviceName,
-                                fontSize = 24.sp,
-                                lineHeight = 32.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = roles.onPrimaryContainer,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            // body-medium
-                            Text(
-                                text = versionLine,
-                                fontSize = 14.sp,
-                                lineHeight = 20.sp,
-                                color = roles.onPrimaryContainer,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                    val chips = buildList<AthenaChipModel> {
-                        stats?.batteryPct?.let {
-                            add(
-                                AthenaChipModel(
-                                    icon = Icons.Rounded.BatteryFull,
-                                    label = stringResource(R.string.athena_home_chip_battery),
-                                    value = percent.format(it / 100.0),
-                                ),
-                            )
-                        }
-                        stats?.storageUsedPct?.let {
-                            add(
-                                AthenaChipModel(
-                                    icon = Icons.Rounded.Storage,
-                                    label = stringResource(R.string.athena_home_chip_storage),
-                                    value = percent.format(it / 100.0),
-                                ),
-                            )
-                        }
-                        stats?.ramGb?.let {
-                            add(
-                                AthenaChipModel(
-                                    icon = Icons.Rounded.Memory,
-                                    label = stringResource(R.string.athena_home_chip_ram),
-                                    value = stringResource(R.string.athena_home_ram_value, it),
-                                ),
-                            )
-                        }
-                    }
-                    if (chips.isNotEmpty()) {
-                        Spacer(Modifier.height(16.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            chips.forEach { chip ->
-                                AthenaBannerChip(chip = chip, roles = roles)
-                            }
-                        }
-                    }
-                }
-                // Thin green / yellow / blue stripe along the bottom edge (decorative).
+            Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                // Device row: opens About phone.
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(4.dp),
+                        .clickable(onClick = onOpenAbout, role = Role.Button)
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = "$deviceName, $versionLine. $aboutCd"
+                        }
+                        .padding(horizontal = 20.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    roles.flag.forEach { stripe ->
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .background(stripe),
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** Round ATHENA logo: blue "A" on the yellow secondary container. Decorative. */
-@Composable
-private fun AthenaLogo(size: Dp, roles: AthenaRoles) {
-    Box(
-        modifier = Modifier
-            .size(size)
-            .clip(CircleShape)
-            .background(roles.secondaryContainer)
-            .clearAndSetSemantics {},
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = "A",
-            fontSize = (size.value * 0.46f).sp,
-            fontWeight = FontWeight.Bold,
-            color = roles.onSecondaryContainer,
-        )
-    }
-}
-
-private data class AthenaChipModel(val icon: ImageVector, val label: String, val value: String)
-
-/** Assist-chip style pill: 32 dp tall, icon + label-large value; read as "<label> <value>". */
-@Composable
-private fun AthenaBannerChip(chip: AthenaChipModel, roles: AthenaRoles) {
-    val description = "${chip.label} ${chip.value}"
-    Row(
-        modifier = Modifier
-            .height(32.dp)
-            .clip(CircleShape)
-            .background(lerp(roles.primaryContainer, roles.onPrimaryContainer, 0.14f))
-            .padding(horizontal = 12.dp)
-            .clearAndSetSemantics { contentDescription = description },
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = chip.icon,
-            contentDescription = null,
-            tint = roles.onPrimaryContainer,
-            modifier = Modifier.size(18.dp),
-        )
-        Spacer(Modifier.width(6.dp))
-        // label-large
-        Text(
-            text = chip.value,
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-            fontWeight = FontWeight.Medium,
-            color = roles.onPrimaryContainer,
-            maxLines = 1,
-        )
-    }
-}
-
-/** Big ATHENA Hub tile on the yellow secondary container, with green / blue / white dots. */
-@Composable
-private fun AthenaHubTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val roles = athenaRoles()
-    val cd = stringResource(R.string.athena_home_hub_cd)
-    val interaction = remember { MutableInteractionSource() }
-    val white = colorResource(R.color.athena_br_white)
-    Surface(
-        onClick = onClick,
-        shape = rememberPressMorphShape(interaction),
-        color = roles.secondaryContainer,
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp,
-        interactionSource = interaction,
-        modifier = modifier
-            .defaultMinSize(minHeight = 168.dp)
-            .semantics { contentDescription = cd },
-    ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Box(modifier = Modifier.height(30.dp)) {
-                listOf(roles.flag[0], roles.flag[2], white).forEachIndexed { index, dot ->
                     Box(
                         modifier = Modifier
-                            .offset(x = (index * 20).dp)
-                            .size(30.dp)
-                            .clip(CircleShape)
-                            .background(dot)
-                            .border(2.dp, roles.secondaryContainer, CircleShape),
+                            .size(56.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(roles.primaryContainerDim),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Image(
+                            painter = painterResource(R.drawable.athena_logo_a),
+                            contentDescription = null,
+                            modifier = Modifier.size(width = 32.dp, height = 29.dp),
+                        )
+                    }
+                    Spacer(Modifier.width(16.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = deviceName,
+                            fontSize = 24.sp,
+                            lineHeight = 32.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = roles.onPrimaryContainer,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            text = versionLine,
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp,
+                            color = roles.onPrimaryContainer.copy(alpha = 0.85f),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = roles.onPrimaryContainer,
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+
+                // Storage and battery meters.
+                val storagePct = stats?.storageUsedPct
+                val batteryPct = stats?.batteryPct
+                if (storagePct != null || batteryPct != null) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        if (storagePct != null) {
+                            AthenaMeter(
+                                label = stringResource(R.string.athena_home_chip_storage),
+                                value = percent.format(storagePct / 100.0),
+                                fraction = storagePct / 100f,
+                                fill = roles.meterStorage,
+                                caption = stats?.storageFree
+                                    ?.let { stringResource(R.string.athena_home_storage_free, it) },
+                                roles = roles,
+                                onClick = onOpenStorage,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                        if (batteryPct != null) {
+                            AthenaMeter(
+                                label = stringResource(R.string.athena_home_chip_battery),
+                                value = percent.format(batteryPct / 100.0),
+                                fraction = batteryPct / 100f,
+                                fill = roles.primary,
+                                caption = when (stats?.charging) {
+                                    true -> stringResource(R.string.athena_home_battery_charging)
+                                    false -> stringResource(R.string.athena_home_battery_discharging)
+                                    null -> null
+                                },
+                                roles = roles,
+                                onClick = onOpenBattery,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+
+                // Four shortcuts.
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                ) {
+                    AthenaShortcutButton(
+                        label = stringResource(R.string.athena_home_qs_internet),
+                        icon = Icons.Rounded.Language,
+                        on = stats?.internetOn,
+                        roles = roles,
+                        onClick = { onShortcut(AthenaShortcut.INTERNET) },
+                    )
+                    AthenaShortcutButton(
+                        label = stringResource(R.string.bluetooth_settings_title),
+                        icon = Icons.Rounded.Bluetooth,
+                        on = stats?.bluetoothOn,
+                        roles = roles,
+                        onClick = { onShortcut(AthenaShortcut.BLUETOOTH) },
+                    )
+                    AthenaShortcutButton(
+                        label = stringResource(R.string.athena_home_qs_dark_theme),
+                        icon = Icons.Rounded.DarkMode,
+                        on = stats?.darkThemeOn,
+                        roles = roles,
+                        onClick = { onShortcut(AthenaShortcut.DARK_THEME) },
+                    )
+                    AthenaShortcutButton(
+                        label = stringResource(R.string.athena_home_qs_battery_saver),
+                        icon = Icons.Rounded.BatterySaver,
+                        on = stats?.batterySaverOn,
+                        roles = roles,
+                        onClick = { onShortcut(AthenaShortcut.BATTERY_SAVER) },
                     )
                 }
             }
-            Spacer(Modifier.weight(1f, fill = true).defaultMinSize(minHeight = 24.dp))
-            // title-large
+        }
+    }
+}
+
+/** Storage / battery meter: label, value, 8 dp pill progress bar and a caption. */
+@Composable
+private fun AthenaMeter(
+    label: String,
+    value: String,
+    fraction: Float,
+    fill: Color,
+    caption: String?,
+    roles: AthenaRoles,
+    onClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
+    val description = listOfNotNull(label, value, caption).joinToString(", ")
+    val base = modifier
+        .clip(RoundedCornerShape(20.dp))
+        .let { if (onClick != null) it.clickable(onClick = onClick, role = Role.Button) else it }
+        .clearAndSetSemantics { contentDescription = description }
+        .padding(horizontal = 8.dp, vertical = 8.dp)
+    Column(modifier = base) {
+        Row(verticalAlignment = Alignment.Bottom) {
             Text(
-                text = stringResource(R.string.athena_home_hub_title),
-                fontSize = 22.sp,
-                lineHeight = 28.sp,
-                fontWeight = FontWeight.Bold,
-                color = roles.onSecondaryContainer,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            // body-medium
-            Text(
-                text = stringResource(R.string.athena_home_hub_summary),
+                text = label,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
-                color = roles.onSecondaryContainer,
-                maxLines = 2,
+                fontWeight = FontWeight.Medium,
+                color = roles.onPrimaryContainer,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = value,
+                fontSize = 16.sp,
+                lineHeight = 24.sp,
+                fontWeight = FontWeight.Bold,
+                color = roles.onPrimaryContainer,
+                maxLines = 1,
+            )
+        }
+        Spacer(Modifier.height(6.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(8.dp)
+                .clip(CircleShape)
+                .background(roles.onPrimaryContainer.copy(alpha = 0.18f)),
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(fraction.coerceIn(0f, 1f))
+                    .fillMaxHeight()
+                    .clip(CircleShape)
+                    .background(fill),
+            )
+        }
+        if (caption != null) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = caption,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                color = roles.onPrimaryContainer.copy(alpha = 0.85f),
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
     }
 }
 
-/** Wi-Fi / Bluetooth tile: primary icon, title and on/off status (also its state description). */
+/**
+ * Round 60 dp shortcut with a 13 sp label. Filled (toggleOn) when on, outlined when off or
+ * unknown. It opens its screen; the state is only shown (and given to screen readers).
+ */
 @Composable
-private fun AthenaToggleTile(
-    title: String,
-    on: Boolean?,
+private fun AthenaShortcutButton(
+    label: String,
     icon: ImageVector,
+    on: Boolean?,
+    roles: AthenaRoles,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
-    val roles = athenaRoles()
-    val status = when (on) {
+    val interaction = remember { MutableInteractionSource() }
+    val scale = rememberPressScale(interaction)
+    val state = when (on) {
         true -> stringResource(R.string.switch_on_text)
         false -> stringResource(R.string.switch_off_text)
         null -> null
     }
-    val interaction = remember { MutableInteractionSource() }
-    Surface(
-        onClick = onClick,
-        shape = rememberPressMorphShape(interaction),
-        color = roles.surfaceContainerHigh,
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp,
-        interactionSource = interaction,
-        modifier = modifier
-            .defaultMinSize(minHeight = 72.dp)
+    Column(
+        modifier = Modifier
+            .width(76.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .clickable(
+                interactionSource = interaction,
+                indication = LocalIndication.current,
+                role = Role.Button,
+                onClick = onClick,
+            )
             .semantics(mergeDescendants = true) {
-                if (status != null) stateDescription = status
-            },
+                if (state != null) stateDescription = state
+            }
+            .padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Box(
+            modifier = Modifier
+                .size(60.dp)
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }
+                .clip(CircleShape)
+                .then(
+                    if (on == true) {
+                        Modifier.background(roles.toggleOn)
+                    } else {
+                        Modifier.border(2.dp, roles.onPrimaryContainer, CircleShape)
+                    },
+                ),
+            contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = roles.primary,
-                modifier = Modifier.size(24.dp),
+                tint = if (on == true) roles.onToggleOn else roles.onPrimaryContainer,
+                modifier = Modifier.size(26.dp),
             )
-            Spacer(Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                // body-large
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = label,
+            fontSize = 13.sp,
+            lineHeight = 16.sp,
+            color = roles.onPrimaryContainer,
+            maxLines = 2,
+            textAlign = TextAlign.Center,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** ATHENA HUB card on the blue tertiary container, with a "Customize" pill and a flag stripe. */
+@Composable
+private fun AthenaHubCard(onCustomize: () -> Unit) {
+    val roles = athenaRoles()
+    val interaction = remember { MutableInteractionSource() }
+    val scale = rememberPressScale(interaction)
+    Surface(
+        shape = RoundedCornerShape(ShapeLarge),
+        color = roles.tertiaryContainer,
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(20.dp)) {
                 Text(
-                    text = title,
-                    fontSize = 16.sp,
-                    lineHeight = 24.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = roles.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    text = stringResource(R.string.athena_home_hub_banner_title),
+                    fontSize = 22.sp,
+                    lineHeight = 28.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.SansSerif,
+                    letterSpacing = 2.sp,
+                    color = roles.hubTitle,
+                    modifier = Modifier.semantics { heading() },
                 )
-                if (status != null) {
-                    // body-medium
-                    Text(
-                        text = status,
-                        fontSize = 14.sp,
-                        lineHeight = 20.sp,
-                        color = roles.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.clearAndSetSemantics {},
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = stringResource(R.string.athena_home_hub_banner_body),
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
+                    color = roles.onTertiaryContainer,
+                )
+                Spacer(Modifier.height(16.dp))
+                Surface(
+                    onClick = onCustomize,
+                    shape = CircleShape,
+                    color = roles.hubButton,
+                    tonalElevation = 0.dp,
+                    shadowElevation = 0.dp,
+                    interactionSource = interaction,
+                    modifier = Modifier
+                        .height(48.dp)
+                        .graphicsLayer {
+                            scaleX = scale
+                            scaleY = scale
+                        },
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 20.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Star,
+                            contentDescription = null,
+                            tint = roles.onHubButton,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.athena_home_hub_customize),
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = roles.onHubButton,
+                        )
+                    }
+                }
+            }
+            // Green / yellow / white stripe along the bottom edge (decorative).
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(4.dp),
+            ) {
+                listOf(roles.green, roles.yellow, roles.white).forEach { stripe ->
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .background(stripe),
                     )
                 }
             }
+        }
+    }
+}
+
+/** Grid block: outlined icon circle, optional tag pill, title and the titles it groups. */
+@Composable
+private fun AthenaBlockTile(block: AthenaBlock, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val roles = athenaRoles()
+    val (tone, onTone) = when (block.tone) {
+        AthenaBlockTone.PRIMARY -> roles.primary to roles.onPrimary
+        AthenaBlockTone.SECONDARY -> roles.secondary to roles.onSecondary
+        AthenaBlockTone.TERTIARY -> roles.tertiary to roles.onTertiary
+    }
+    val interaction = remember { MutableInteractionSource() }
+    Surface(
+        onClick = onClick,
+        shape = rememberPressMorphShape(interaction),
+        color = roles.surfaceContainer,
+        border = BorderStroke(1.dp, roles.cardOutline),
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
+        interactionSource = interaction,
+        modifier = modifier.defaultMinSize(minHeight = 168.dp),
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                Box(
+                    modifier = Modifier
+                        .size(46.dp)
+                        .border(2.dp, tone, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = block.icon,
+                        contentDescription = null,
+                        tint = tone,
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                if (block.tag != null) {
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(tone)
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
+                        Text(
+                            text = block.tag,
+                            fontSize = 12.sp,
+                            lineHeight = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = onTone,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.weight(1f, fill = true).defaultMinSize(minHeight = 16.dp))
+            Text(
+                text = block.title,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.Bold,
+                color = roles.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = block.summary,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                color = roles.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -1015,7 +1441,6 @@ private fun AthenaRowItem(row: AthenaRow, roles: AthenaRoles, shape: Shape) {
             }
             Spacer(Modifier.width(16.dp))
             Column(modifier = Modifier.weight(1f)) {
-                // body-large
                 Text(
                     text = row.title,
                     fontSize = 16.sp,
@@ -1025,7 +1450,6 @@ private fun AthenaRowItem(row: AthenaRow, roles: AthenaRoles, shape: Shape) {
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (!row.summary.isNullOrBlank()) {
-                    // body-medium
                     Text(
                         text = row.summary,
                         fontSize = 14.sp,

@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 
      Dark theme ATHENA Brazil colour roles. Contrast (WCAG): onPrimary/primary 7.1,
-     onPrimaryContainer/primaryContainer 7.7, onSecondary/secondary 10.2,
+     onPrimaryContainer/primaryContainer 12.8, onSecondary/secondary 10.2,
      onSecondaryContainer/secondaryContainer 10.2, onTertiary/tertiary 8.0,
      onTertiaryContainer/tertiaryContainer 10.5, onSurface/surfaceContainerHigh 11.3,
      onSurfaceVariant/surfaceContainerHigh 8.4, primary/surfaceContainerHigh 7.8,
@@ -13,7 +13,7 @@
 <resources>
     <color name="athena_md_primary">#FF3FD97A</color>
     <color name="athena_md_on_primary">#FF00391A</color>
-    <color name="athena_md_primary_container">#FF00612A</color>
+    <color name="athena_md_primary_container">#FF0E3A22</color>
     <color name="athena_md_on_primary_container">#FFFFFFFF</color>
 
     <color name="athena_md_secondary">#FFFFDF00</color>
@@ -27,11 +27,26 @@
     <color name="athena_md_on_tertiary_container">#FFDAE2FF</color>
 
     <color name="athena_md_surface_container_low">#FF1A211C</color>
-    <color name="athena_md_surface_container">#FF1E2520</color>
+    <color name="athena_md_surface_container">#FF18201A</color>
     <color name="athena_md_surface_container_high">#FF252C27</color>
     <color name="athena_md_surface_container_highest">#FF303732</color>
     <color name="athena_md_on_surface">#FFE1E6E0</color>
     <color name="athena_md_on_surface_variant">#FFC0C9BF</color>
+
+    <!-- Modern home (dark). Contrast: white on primaryContainer 12.8:1, yellow toggle 9.6:1 and
+         blue icon on it 10.2:1, Hub title 10.2:1 on tertiaryContainer, meter fills >= 4.0:1. -->
+    <color name="athena_md_primary_container_dim">#FF082A17</color>
+    <color name="athena_md_search_bar">#FF0B0F0C</color>
+    <color name="athena_md_container_outline">#FF1F5A38</color>
+    <color name="athena_md_card_outline">#FF233026</color>
+    <color name="athena_md_logo_a">@color/athena_br_yellow</color>
+    <color name="athena_md_logo_bar">@color/athena_br_green</color>
+    <color name="athena_md_meter_storage">@color/athena_br_yellow</color>
+    <color name="athena_md_toggle_on">@color/athena_br_yellow</color>
+    <color name="athena_md_on_toggle_on">@color/athena_br_blue</color>
+    <color name="athena_md_hub_title">@color/athena_br_yellow</color>
+    <color name="athena_md_hub_button">@color/athena_br_white</color>
+    <color name="athena_md_on_hub_button">@color/athena_br_blue</color>
 
     <!-- Section titles: yellow (secondary) passes contrast in dark (13.9:1). -->
     <color name="athena_md_section_title">@color/athena_md_secondary</color>
