@@ -3,12 +3,38 @@
      SPDX-FileCopyrightText: 2026 ATHENA
      SPDX-License-Identifier: Apache-2.0
 
-     Dark variants of the ATHENA Brazil palette. Contrast on the dark card (#232A2D):
-     accent 7.9:1 (the flag green #009C3B would be only 4.0:1); on the icon tile 8.3:1;
-     yellow titles on the dark page 12.9:1.
+     Dark theme ATHENA Brazil colour roles. Contrast (WCAG): onPrimary/primary 7.1,
+     onPrimaryContainer/primaryContainer 7.7, onSecondary/secondary 10.2,
+     onSecondaryContainer/secondaryContainer 10.2, onTertiary/tertiary 8.0,
+     onTertiaryContainer/tertiaryContainer 10.5, onSurface/surfaceContainerHigh 11.3,
+     onSurfaceVariant/surfaceContainerHigh 8.4, primary/surfaceContainerHigh 7.8,
+     yellow section titles on the page 13.9.
 -->
 <resources>
-    <color name="athena_br_accent">#FF3FD97A</color>
-    <color name="athena_br_icon_tile">#FF0F2A1C</color>
-    <color name="athena_br_category_title">#FFFFDF00</color>
+    <color name="athena_md_primary">#FF3FD97A</color>
+    <color name="athena_md_on_primary">#FF00391A</color>
+    <color name="athena_md_primary_container">#FF00612A</color>
+    <color name="athena_md_on_primary_container">#FFFFFFFF</color>
+
+    <color name="athena_md_secondary">#FFFFDF00</color>
+    <color name="athena_md_on_secondary">#FF002776</color>
+    <color name="athena_md_secondary_container">#FFFFDF00</color>
+    <color name="athena_md_on_secondary_container">#FF002776</color>
+
+    <color name="athena_md_tertiary">#FFB3C5FF</color>
+    <color name="athena_md_on_tertiary">#FF002776</color>
+    <color name="athena_md_tertiary_container">#FF002776</color>
+    <color name="athena_md_on_tertiary_container">#FFDAE2FF</color>
+
+    <color name="athena_md_surface_container_low">#FF1A211C</color>
+    <color name="athena_md_surface_container">#FF1E2520</color>
+    <color name="athena_md_surface_container_high">#FF252C27</color>
+    <color name="athena_md_surface_container_highest">#FF303732</color>
+    <color name="athena_md_on_surface">#FFE1E6E0</color>
+    <color name="athena_md_on_surface_variant">#FFC0C9BF</color>
+
+    <!-- Section titles: yellow (secondary) passes contrast in dark (13.9:1). -->
+    <color name="athena_md_section_title">@color/athena_md_secondary</color>
+    <color name="athena_md_switch_track_on">@color/athena_br_green</color>
+    <color name="athena_md_switch_thumb_on">@color/athena_br_white</color>
 </resources>

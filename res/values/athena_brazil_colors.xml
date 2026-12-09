@@ -3,26 +3,54 @@
      SPDX-FileCopyrightText: 2026 ATHENA
      SPDX-License-Identifier: Apache-2.0
 
-     ATHENA Brazil palette for the ATHENA elements of Settings (home banner, Hub tile, tiles,
-     list icons, sub-page category titles, switches). The rest of Settings keeps Material You.
-     Contrast (WCAG): white on green_dark 7.7:1, white on chip 5.7:1, blue on yellow 10.2:1.
+     ATHENA Brazil palette as Material 3 colour roles (seed: primary = green, secondary = yellow,
+     tertiary = blue). Light theme here, dark theme in values-night. Used by the ATHENA elements of
+     Settings (home banner, Hub tile, tiles, groups, sub-page section titles, switches); the rest of
+     Settings keeps Material You.
+
+     Contrast (WCAG), light: onPrimary/primary 7.7, onPrimaryContainer/primaryContainer 13.4,
+     onSecondary/secondary 7.8, onSecondaryContainer/secondaryContainer 10.2,
+     onTertiary/tertiary 13.5, onTertiaryContainer/tertiaryContainer 13.3,
+     onSurface/surfaceContainerHigh 14.0, onSurfaceVariant/surfaceContainerHigh 7.6,
+     primary/surfaceContainerHigh 6.3.
 -->
 <resources>
-    <!-- Flag colours. -->
+    <!-- Flag colours (fixed in both themes). -->
     <color name="athena_br_green">#FF009C3B</color>
     <color name="athena_br_green_dark">#FF00612A</color>
     <color name="athena_br_yellow">#FFFFDF00</color>
     <color name="athena_br_blue">#FF002776</color>
     <color name="athena_br_white">#FFFFFFFF</color>
 
-    <!-- Device banner chips: a lighter green than the banner, white text on it. -->
-    <color name="athena_br_chip">#FF00773A</color>
+    <!-- Primary: green. -->
+    <color name="athena_md_primary">#FF00612A</color>
+    <color name="athena_md_on_primary">#FFFFFFFF</color>
+    <color name="athena_md_primary_container">#FFB4F1C4</color>
+    <color name="athena_md_on_primary_container">#FF00210C</color>
 
-    <!-- Theme dependent (values-night has the dark variants). -->
-    <!-- Green icons and text on cards: #00612A on light cards (7.7:1). -->
-    <color name="athena_br_accent">#FF00612A</color>
-    <!-- Icon square behind list icons. -->
-    <color name="athena_br_icon_tile">#FFD6F5E1</color>
-    <!-- Category and group titles: yellow is unreadable on light pages, so blue there. -->
-    <color name="athena_br_category_title">#FF002776</color>
+    <!-- Secondary: yellow. -->
+    <color name="athena_md_secondary">#FF5C5300</color>
+    <color name="athena_md_on_secondary">#FFFFFFFF</color>
+    <color name="athena_md_secondary_container">#FFFFDF00</color>
+    <color name="athena_md_on_secondary_container">#FF002776</color>
+
+    <!-- Tertiary: blue. -->
+    <color name="athena_md_tertiary">#FF002776</color>
+    <color name="athena_md_on_tertiary">#FFFFFFFF</color>
+    <color name="athena_md_tertiary_container">#FFDAE2FF</color>
+    <color name="athena_md_on_tertiary_container">#FF001848</color>
+
+    <!-- Tonal surfaces (no shadows): cards and groups sit on these. -->
+    <color name="athena_md_surface_container_low">#FFF1F5F0</color>
+    <color name="athena_md_surface_container">#FFEBEFEA</color>
+    <color name="athena_md_surface_container_high">#FFE5EAE4</color>
+    <color name="athena_md_surface_container_highest">#FFDFE4DE</color>
+    <color name="athena_md_on_surface">#FF181D19</color>
+    <color name="athena_md_on_surface_variant">#FF414941</color>
+
+    <!-- Section titles (title-small): primary in light. -->
+    <color name="athena_md_section_title">@color/athena_md_primary</color>
+    <!-- Switch track when on (UI part, >= 3:1 on the surfaces). -->
+    <color name="athena_md_switch_track_on">@color/athena_md_primary</color>
+    <color name="athena_md_switch_thumb_on">@color/athena_md_on_primary</color>
 </resources>

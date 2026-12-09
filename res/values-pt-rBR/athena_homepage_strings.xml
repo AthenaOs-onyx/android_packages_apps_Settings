@@ -26,4 +26,5 @@
     <string name="athena_home_chip_storage">Armazenamento</string>
     <string name="athena_home_chip_ram">RAM</string>
     <string name="athena_home_ram_value"><xliff:g id="gigabytes" example="12">%1$d</xliff:g> GB</string>
+    <string name="athena_navigate_up">Voltar</string>
 </resources>

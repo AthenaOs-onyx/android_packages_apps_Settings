@@ -47,4 +47,6 @@
     <string name="athena_home_chip_ram">RAM</string>
     <!-- Settings home: total memory on the device banner, e.g. "12 GB". -->
     <string name="athena_home_ram_value"><xliff:g id="gigabytes" example="12">%1$d</xliff:g> GB</string>
+    <!-- Sub-pages: accessibility label of the round back button in the toolbar. -->
+    <string name="athena_navigate_up">Navigate up</string>
 </resources>

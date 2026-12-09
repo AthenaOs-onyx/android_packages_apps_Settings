@@ -7,7 +7,6 @@ package org.zeroone.settings
 
 import android.content.Context
 import android.content.res.ColorStateList
-import android.content.res.Configuration
 import android.graphics.Typeface
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.BitmapDrawable
@@ -35,16 +34,17 @@ import com.android.settingslib.widget.LayoutPreference
 import com.android.settingslib.widget.MainSwitchPreference
 import com.android.settingslib.widget.SpacePreference
 import com.android.settingslib.widget.UntitledPreferenceCategory
-import com.android.settingslib.widget.theme.R as ThemeR
+import com.google.android.material.materialswitch.MaterialSwitch
 import org.zeroone.support.expressive.ConnectedRowDrawable
 import org.zeroone.support.expressive.CookieBadgeDrawable
 import org.zeroone.support.expressive.GroupPosition
 
 /**
  * Recycle-safe Material 3 Expressive styler for all XML Settings category & sub-pages:
- * - Connected group geometry (ATHENA: 24 dp outer corners, 6 dp inner corners, 3 dp gaps)
- * - 14 sp section labels in the ATHENA Brazil title colour (yellow in dark, blue in light)
- * - Switches: green track when on (ATHENA Brazil palette)
+ * - Connected group geometry (ATHENA MD3: 28 dp outer corners, 4 dp inner corners, 3 dp gaps)
+ *   on the athena_md_surface_container_high tonal surface
+ * - MD3 title-small section labels (14 sp, 500) in athena_md_section_title
+ * - MD3 switches: athena_md_switch_track_on track, check icon in the thumb when on
  * - Scalloped cookie tonal icon badges (skipping full-color app/adaptive icons)
  */
 object ZeroOnePreferenceStyler {
@@ -190,17 +190,10 @@ object ZeroOnePreferenceStyler {
             else -> GroupPosition.LAST
         }
 
-        // ATHENA: card surface. Dark theme uses surfaceContainerHigh (a card one step above the
-        // page); light keeps surfaceBright, which stands out from the light page background.
-        val isDark = (context.resources.configuration.uiMode and
-            Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        // ATHENA MD3: tonal surface (no shadow) from the Brazil colour roles.
         val surfaceColor = ContextCompat.getColor(
             context,
-            if (isDark) {
-                ThemeR.color.settingslib_materialColorSurfaceContainerHigh
-            } else {
-                ThemeR.color.settingslib_materialColorSurfaceBright
-            },
+            R.color.athena_md_surface_container_high,
         )
         val density = context.resources.displayMetrics.density
         // settingslib_expressive_preference already enforces minHeight=72dp and 16dp vertical
@@ -215,8 +208,8 @@ object ZeroOnePreferenceStyler {
             position = groupPos,
             surfaceColor = surfaceColor,
             horizontalInsetDp = 16f,
-            outerRadiusDp = 24f,
-            innerRadiusDp = 6f,
+            outerRadiusDp = 28f,
+            innerRadiusDp = 4f,
             gapDp = 3f,
             contentPaddingHorizontalDp = 32f,
             contentPaddingVerticalDp = 3f,
@@ -254,7 +247,7 @@ object ZeroOnePreferenceStyler {
             // Medium weight (500).
             title.typeface = Typeface.create(Typeface.DEFAULT, 500, false)
             title.setTextColor(
-                ContextCompat.getColor(context, R.color.athena_br_category_title),
+                ContextCompat.getColor(context, R.color.athena_md_section_title),
             )
             title.setPaddingRelative(dp(12), dp(14), dp(12), dp(6))
         } else {
@@ -333,7 +326,7 @@ object ZeroOnePreferenceStyler {
             CookieBadgeDrawable(
                 fillColor = ContextCompat.getColor(
                     context,
-                    ThemeR.color.settingslib_materialColorPrimaryContainer,
+                    R.color.athena_md_primary_container,
                 ),
                 lobes = lobes,
                 styleMode = styleMode,
@@ -345,9 +338,9 @@ object ZeroOnePreferenceStyler {
             ContextCompat.getColor(
                 context,
                 if (styleMode == CookieBadgeDrawable.STYLE_NONE) {
-                    ThemeR.color.settingslib_materialColorPrimary
+                    R.color.athena_md_primary
                 } else {
-                    ThemeR.color.settingslib_materialColorOnPrimaryContainer
+                    R.color.athena_md_on_primary_container
                 },
             ),
         )
@@ -385,7 +378,7 @@ object ZeroOnePreferenceStyler {
     }
 
     /**
-     * ATHENA: a switch that is on gets the Brazil green track and a white thumb. Other states keep
+     * ATHENA MD3: a switch that is on gets the athena_md_switch_track_on track and thumb colours. Other states keep
      * the colours the theme gave the switch. Tinted once per view; the row layout of a recycled
      * view does not change, so this is recycle-safe.
      */
@@ -393,8 +386,8 @@ object ZeroOnePreferenceStyler {
         val frame = view.findViewById<View>(android.R.id.widget_frame) ?: view
         val switchView = findSwitch(frame) ?: return
         if (switchView.getTag(R.id.athena_tag_switch_tinted) == true) return
-        val green = ContextCompat.getColor(context, R.color.athena_br_green)
-        val white = ContextCompat.getColor(context, R.color.athena_br_white)
+        val green = ContextCompat.getColor(context, R.color.athena_md_switch_track_on)
+        val white = ContextCompat.getColor(context, R.color.athena_md_switch_thumb_on)
         val disabled = intArrayOf(-android.R.attr.state_enabled)
         val checked = intArrayOf(android.R.attr.state_checked)
         fun withChecked(orig: ColorStateList?, onColor: Int): ColorStateList? {
@@ -413,6 +406,12 @@ object ZeroOnePreferenceStyler {
                 is SwitchCompat -> {
                     withChecked(switchView.trackTintList, green)?.let { switchView.trackTintList = it }
                     withChecked(switchView.thumbTintList, white)?.let { switchView.thumbTintList = it }
+                    // MD3: check icon in the thumb when on (only if the theme set none).
+                    if (switchView is MaterialSwitch && switchView.thumbIconDrawable == null) {
+                        switchView.thumbIconDrawable =
+                            ContextCompat.getDrawable(context, R.drawable.athena_switch_thumb_icon)
+                        switchView.thumbIconTintList = ColorStateList.valueOf(green)
+                    }
                 }
                 is Switch -> {
                     withChecked(switchView.trackTintList, green)?.let { switchView.trackTintList = it }
