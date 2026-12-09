@@ -192,7 +192,7 @@ object ZeroOnePreferenceStyler {
         val surfaceColor = ContextCompat.getColor(
             context,
             if (isDark) {
-                R.color.settingslib_materialColorSurfaceContainerHigh
+                ThemeR.color.settingslib_materialColorSurfaceContainerHigh
             } else {
                 ThemeR.color.settingslib_materialColorSurfaceBright
             },
