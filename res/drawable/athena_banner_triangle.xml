@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+
+     Decorative ATHENA "A" triangle drawn in the corner of the Settings home device banner.
+     White; the banner tints it with the accent colour and draws it translucent.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Outer triangle, inner cut-out and the crossbar of the "A" (even-odd fill). -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M50,4 L96,92 L4,92 Z M50,30 L76,80 L24,80 Z M36,62 L64,62 L68,70 L32,70 Z" />
+</vector>
