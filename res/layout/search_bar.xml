@@ -46,6 +46,6 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:paddingEnd="16dp"
-            android:text="@string/homepage_search"/>
+            android:text="@string/athena_home_search_hint"/>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -7,6 +7,7 @@ package org.zeroone.settings
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.graphics.Typeface
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.BitmapDrawable
@@ -15,8 +16,11 @@ import android.graphics.drawable.LayerDrawable
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CompoundButton
 import android.widget.ImageView
+import android.widget.Switch
 import android.widget.TextView
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -38,8 +42,9 @@ import org.zeroone.support.expressive.GroupPosition
 
 /**
  * Recycle-safe Material 3 Expressive styler for all XML Settings category & sub-pages:
- * - Connected group geometry (28 dp outer corners, 8 dp inner corners, 2 dp gaps)
- * - Small uppercase expressive section labels
+ * - Connected group geometry (ATHENA: 24 dp outer corners, 6 dp inner corners, 3 dp gaps)
+ * - 14 sp section labels in the ATHENA Brazil title colour (yellow in dark, blue in light)
+ * - Switches: green track when on (ATHENA Brazil palette)
  * - Scalloped cookie tonal icon badges (skipping full-color app/adaptive icons)
  */
 object ZeroOnePreferenceStyler {
@@ -151,6 +156,7 @@ object ZeroOnePreferenceStyler {
         applyConnectedRowBackground(context, adapter, pos, pref, view)
         styleCategoryTitle(context, pref, view)
         styleIconBadge(context, pref, pos, view)
+        tintSwitch(context, view)
     }
 
     private fun isRowItem(pref: Preference?): Boolean {
@@ -184,28 +190,36 @@ object ZeroOnePreferenceStyler {
             else -> GroupPosition.LAST
         }
 
+        // ATHENA: card surface. Dark theme uses surfaceContainerHigh (a card one step above the
+        // page); light keeps surfaceBright, which stands out from the light page background.
+        val isDark = (context.resources.configuration.uiMode and
+            Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         val surfaceColor = ContextCompat.getColor(
             context,
-            ThemeR.color.settingslib_materialColorSurfaceBright,
+            if (isDark) {
+                ThemeR.color.settingslib_materialColorSurfaceContainerHigh
+            } else {
+                ThemeR.color.settingslib_materialColorSurfaceBright
+            },
         )
         val density = context.resources.displayMetrics.density
         // settingslib_expressive_preference already enforces minHeight=72dp and 16dp vertical
-        // text-frame padding; keep vertical padding equal to the 2dp gap inset (matching
+        // text-frame padding; keep vertical padding equal to the 3dp gap inset (matching
         // SettingsLib's round background) and report the exact same padding from the drawable so
         // SettingsPreferenceGroupAdapter in-place rebinds (e.g. toggling a SwitchPreferenceCompat)
         // never shrink or shift the row.
         val padH = (32 * density).toInt()
-        val padV = (2 * density).toInt()
+        val padV = (3 * density).toInt()
         view.background = ConnectedRowDrawable.create(
             context = context,
             position = groupPos,
             surfaceColor = surfaceColor,
             horizontalInsetDp = 16f,
-            outerRadiusDp = 28f,
-            innerRadiusDp = 8f,
-            gapDp = 2f,
+            outerRadiusDp = 24f,
+            innerRadiusDp = 6f,
+            gapDp = 3f,
             contentPaddingHorizontalDp = 32f,
-            contentPaddingVerticalDp = 2f,
+            contentPaddingVerticalDp = 3f,
         )
         view.setPaddingRelative(padH, padV, padH, padV)
     }
@@ -234,12 +248,13 @@ object ZeroOnePreferenceStyler {
                 )
             }
             val dp = { v: Int -> (v * context.resources.displayMetrics.density).toInt() }
-            title.isAllCaps = true
-            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
-            title.letterSpacing = 0.08f
-            title.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            title.isAllCaps = false
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            title.letterSpacing = 0f
+            // Medium weight (500).
+            title.typeface = Typeface.create(Typeface.DEFAULT, 500, false)
             title.setTextColor(
-                ContextCompat.getColor(context, ThemeR.color.settingslib_materialColorPrimary),
+                ContextCompat.getColor(context, R.color.athena_br_category_title),
             )
             title.setPaddingRelative(dp(12), dp(14), dp(12), dp(6))
         } else {
@@ -356,5 +371,55 @@ object ZeroOnePreferenceStyler {
             iconView.layoutParams = lp
         }
         iconView.setTag(R.id.zeroone_tag_orig_icon_state, null)
+    }
+
+    /** First switch (framework or AppCompat/Material) inside [root], depth first. */
+    private fun findSwitch(root: View): CompoundButton? {
+        if (root is SwitchCompat || root is Switch) return root as CompoundButton
+        if (root is ViewGroup) {
+            for (i in 0 until root.childCount) {
+                findSwitch(root.getChildAt(i))?.let { return it }
+            }
+        }
+        return null
+    }
+
+    /**
+     * ATHENA: a switch that is on gets the Brazil green track and a white thumb. Other states keep
+     * the colours the theme gave the switch. Tinted once per view; the row layout of a recycled
+     * view does not change, so this is recycle-safe.
+     */
+    private fun tintSwitch(context: Context, view: View) {
+        val frame = view.findViewById<View>(android.R.id.widget_frame) ?: view
+        val switchView = findSwitch(frame) ?: return
+        if (switchView.getTag(R.id.athena_tag_switch_tinted) == true) return
+        val green = ContextCompat.getColor(context, R.color.athena_br_green)
+        val white = ContextCompat.getColor(context, R.color.athena_br_white)
+        val disabled = intArrayOf(-android.R.attr.state_enabled)
+        val checked = intArrayOf(android.R.attr.state_checked)
+        fun withChecked(orig: ColorStateList?, onColor: Int): ColorStateList? {
+            orig ?: return null
+            return ColorStateList(
+                arrayOf(disabled, checked, intArrayOf()),
+                intArrayOf(
+                    orig.getColorForState(disabled, orig.defaultColor),
+                    onColor,
+                    orig.defaultColor,
+                ),
+            )
+        }
+        runCatching {
+            when (switchView) {
+                is SwitchCompat -> {
+                    withChecked(switchView.trackTintList, green)?.let { switchView.trackTintList = it }
+                    withChecked(switchView.thumbTintList, white)?.let { switchView.thumbTintList = it }
+                }
+                is Switch -> {
+                    withChecked(switchView.trackTintList, green)?.let { switchView.trackTintList = it }
+                    withChecked(switchView.thumbTintList, white)?.let { switchView.thumbTintList = it }
+                }
+            }
+        }
+        switchView.setTag(R.id.athena_tag_switch_tinted, true)
     }
 }

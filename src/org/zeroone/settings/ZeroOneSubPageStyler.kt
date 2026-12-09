@@ -70,7 +70,8 @@ object ZeroOneSubPageStyler {
         if (navButton.getTag(R.id.zeroone_tag_nav_styled) == true) return true
         navButton.setTag(R.id.zeroone_tag_nav_styled, true)
 
-        // Ensure >= 48 dp accessible touch target while keeping a clean 40 dp visual disc.
+        // Ensure >= 48 dp accessible touch target while keeping a clean 44 dp visual disc
+        // (zeroone_circle_nav_bg is inset by 2 dp).
         // Replace SettingsLib's layered expressive back drawable (which embeds its own filled
         // circle and turns into a solid dot when imageTintList is applied) with a crisp vector
         // arrow over ZeroOne's borderless tonal circular disc.
