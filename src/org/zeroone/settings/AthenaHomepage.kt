@@ -82,9 +82,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -551,15 +551,24 @@ internal fun AthenaHomepageSections(
     }
 }
 
-/** ATHENA colours, all taken from the Material You scheme so they follow the system accent. */
+/**
+ * ATHENA colours. The ATHENA elements use the fixed Brazil palette (res/values/athena_brazil_colors,
+ * dark variants in values-night); cards and body text keep the Material You surfaces.
+ */
 private data class AthenaColors(
     val card: Color,
     val banner: Color,
     val onBanner: Color,
     val onBannerVariant: Color,
     val chip: Color,
+    val logo: Color,
+    val onLogo: Color,
+    val hub: Color,
+    val onHub: Color,
+    val hubDots: List<Color>,
+    val stripe: List<Color>,
     val accent: Color,
-    val onAccent: Color,
+    val groupTitle: Color,
     val iconTile: Color,
     val onIconTile: Color,
     val text: Color,
@@ -570,19 +579,28 @@ private data class AthenaColors(
 private fun athenaColors(): AthenaColors {
     val cs = MaterialTheme.colorScheme
     val dark = isSystemInDarkTheme()
-    val card = if (dark) cs.surfaceContainerHigh else cs.surfaceContainerLowest
-    // Dark: a deep accent-tinted surface (#12343A in the reference design); light: primaryContainer.
-    val banner = if (dark) lerp(cs.surfaceContainer, cs.primaryContainer, 0.55f) else cs.primaryContainer
+    val green = colorResource(R.color.athena_br_green)
+    val greenDark = colorResource(R.color.athena_br_green_dark)
+    val yellow = colorResource(R.color.athena_br_yellow)
+    val blue = colorResource(R.color.athena_br_blue)
+    val white = colorResource(R.color.athena_br_white)
+    val accent = colorResource(R.color.athena_br_accent)
     return AthenaColors(
-        card = card,
-        banner = banner,
-        onBanner = cs.onPrimaryContainer,
-        onBannerVariant = cs.onPrimaryContainer.copy(alpha = 0.78f),
-        chip = if (dark) lerp(banner, cs.primary, 0.14f) else lerp(banner, Color.White, 0.45f),
-        accent = cs.primary,
-        onAccent = cs.onPrimary,
-        iconTile = if (dark) lerp(card, cs.primary, 0.16f) else cs.primaryContainer,
-        onIconTile = if (dark) cs.primary else cs.onPrimaryContainer,
+        card = if (dark) cs.surfaceContainerHigh else cs.surfaceContainerLowest,
+        banner = greenDark,
+        onBanner = white,
+        onBannerVariant = white.copy(alpha = 0.85f),
+        chip = colorResource(R.color.athena_br_chip),
+        logo = yellow,
+        onLogo = blue,
+        hub = yellow,
+        onHub = blue,
+        hubDots = listOf(green, blue, white),
+        stripe = listOf(green, yellow, blue),
+        accent = accent,
+        groupTitle = colorResource(R.color.athena_br_category_title),
+        iconTile = colorResource(R.color.athena_br_icon_tile),
+        onIconTile = accent,
         text = cs.onSurface,
         textVariant = cs.onSurfaceVariant,
     )
@@ -614,62 +632,79 @@ private fun AthenaDeviceBanner(
             Image(
                 painter = painterResource(R.drawable.athena_banner_triangle),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(colors.accent),
+                colorFilter = ColorFilter.tint(colors.logo),
                 alpha = 0.22f,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .offset(x = 28.dp, y = (-24).dp)
                     .size(150.dp),
             )
-            Column(modifier = Modifier.padding(20.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    AthenaLogoSquare(size = 52.dp, corner = 18.dp, colors = colors)
-                    Spacer(Modifier.width(14.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = deviceName,
-                            fontSize = 24.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.onBanner,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Spacer(Modifier.height(2.dp))
-                        Text(
-                            text = versionLine,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = colors.onBannerVariant,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-                val chips = buildList<Pair<String, String>> {
-                    stats?.batteryPct?.let {
-                        add(stringResource(R.string.athena_home_chip_battery) to percent.format(it / 100.0))
-                    }
-                    stats?.storageUsedPct?.let {
-                        add(stringResource(R.string.athena_home_chip_storage) to percent.format(it / 100.0))
-                    }
-                    stats?.ramGb?.let {
-                        add(stringResource(R.string.athena_home_chip_ram) to
-                            stringResource(R.string.athena_home_ram_value, it))
-                    }
-                }
-                if (chips.isNotEmpty()) {
-                    Spacer(Modifier.height(16.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        chips.forEach { (label, value) ->
-                            AthenaBannerChip(
-                                label = label,
-                                value = value,
-                                colors = colors,
-                                modifier = Modifier.weight(1f),
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(20.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AthenaLogoSquare(size = 52.dp, corner = 18.dp, colors = colors)
+                        Spacer(Modifier.width(14.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = deviceName,
+                                fontSize = 24.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.onBanner,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                text = versionLine,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = colors.onBannerVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
+                    }
+                    val chips = buildList<Pair<String, String>> {
+                        stats?.batteryPct?.let {
+                            add(stringResource(R.string.athena_home_chip_battery) to percent.format(it / 100.0))
+                        }
+                        stats?.storageUsedPct?.let {
+                            add(stringResource(R.string.athena_home_chip_storage) to percent.format(it / 100.0))
+                        }
+                        stats?.ramGb?.let {
+                            add(stringResource(R.string.athena_home_chip_ram) to
+                                stringResource(R.string.athena_home_ram_value, it))
+                        }
+                    }
+                    if (chips.isNotEmpty()) {
+                        Spacer(Modifier.height(16.dp))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            chips.forEach { (label, value) ->
+                                AthenaBannerChip(
+                                    label = label,
+                                    value = value,
+                                    colors = colors,
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+                    }
+                }
+                // Thin green / yellow / blue stripe along the bottom edge.
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(4.dp),
+                ) {
+                    colors.stripe.forEach { stripe ->
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .background(stripe),
+                        )
                     }
                 }
             }
@@ -684,14 +719,14 @@ private fun AthenaLogoSquare(size: Dp, corner: Dp, colors: AthenaColors) {
         modifier = Modifier
             .size(size)
             .clip(RoundedCornerShape(corner))
-            .background(colors.accent),
+            .background(colors.logo),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = "A",
             fontSize = (size.value * 0.46f).sp,
             fontWeight = FontWeight.Bold,
-            color = colors.onAccent,
+            color = colors.onLogo,
         )
     }
 }
@@ -725,13 +760,12 @@ private fun AthenaBannerChip(label: String, value: String, colors: AthenaColors,
 /** Big accent tile that opens the ATHENA Hub, with three overlapping Monet dots. */
 @Composable
 private fun AthenaHubTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val cs = MaterialTheme.colorScheme
     val colors = athenaColors()
     val cd = stringResource(R.string.athena_home_hub_cd)
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(28.dp),
-        color = colors.accent,
+        color = colors.hub,
         modifier = modifier
             .defaultMinSize(minHeight = 168.dp)
             .semantics { contentDescription = cd },
@@ -740,7 +774,7 @@ private fun AthenaHubTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
             modifier = Modifier.padding(18.dp),
         ) {
             Box(modifier = Modifier.height(30.dp)) {
-                listOf(cs.primaryContainer, cs.secondaryContainer, cs.tertiaryContainer)
+                colors.hubDots
                     .forEachIndexed { index, dot ->
                         Box(
                             modifier = Modifier
@@ -748,7 +782,7 @@ private fun AthenaHubTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
                                 .size(30.dp)
                                 .clip(CircleShape)
                                 .background(dot)
-                                .border(2.dp, colors.accent, CircleShape),
+                                .border(2.dp, colors.hub, CircleShape),
                         )
                     }
             }
@@ -757,7 +791,7 @@ private fun AthenaHubTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
                 text = stringResource(R.string.athena_home_hub_title),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
-                color = colors.onAccent,
+                color = colors.onHub,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -765,7 +799,7 @@ private fun AthenaHubTile(onClick: () -> Unit, modifier: Modifier = Modifier) {
             Text(
                 text = stringResource(R.string.athena_home_hub_summary),
                 fontSize = 13.sp,
-                color = colors.onAccent.copy(alpha = 0.8f),
+                color = colors.onHub.copy(alpha = 0.85f),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -842,7 +876,7 @@ private fun AthenaGroupCard(group: AthenaGroup) {
             text = group.title,
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
-            color = colors.accent,
+            color = colors.groupTitle,
             modifier = Modifier.padding(start = 16.dp),
         )
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {

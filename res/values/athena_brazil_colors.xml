@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+
+     ATHENA Brazil palette for the ATHENA elements of Settings (home banner, Hub tile, tiles,
+     list icons, sub-page category titles, switches). The rest of Settings keeps Material You.
+     Contrast (WCAG): white on green_dark 7.7:1, white on chip 5.7:1, blue on yellow 10.2:1.
+-->
+<resources>
+    <!-- Flag colours. -->
+    <color name="athena_br_green">#FF009C3B</color>
+    <color name="athena_br_green_dark">#FF00612A</color>
+    <color name="athena_br_yellow">#FFFFDF00</color>
+    <color name="athena_br_blue">#FF002776</color>
+    <color name="athena_br_white">#FFFFFFFF</color>
+
+    <!-- Device banner chips: a lighter green than the banner, white text on it. -->
+    <color name="athena_br_chip">#FF00773A</color>
+
+    <!-- Theme dependent (values-night has the dark variants). -->
+    <!-- Green icons and text on cards: #00612A on light cards (7.7:1). -->
+    <color name="athena_br_accent">#FF00612A</color>
+    <!-- Icon square behind list icons. -->
+    <color name="athena_br_icon_tile">#FFD6F5E1</color>
+    <!-- Category and group titles: yellow is unreadable on light pages, so blue there. -->
+    <color name="athena_br_category_title">#FF002776</color>
+</resources>
