@@ -2,12 +2,16 @@
 <!--
      Copyright (C) 2026 ZeroOne OS
      SPDX-License-Identifier: Apache-2.0
+
+     Round back button: a 44dp card-coloured disc inside the 48dp touch target.
 -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
     android:color="?android:attr/colorControlHighlight">
     <item>
-        <shape android:shape="oval">
-            <solid android:color="@color/settingslib_materialColorSurfaceContainerHigh" />
-        </shape>
+        <inset android:inset="2dp">
+            <shape android:shape="oval">
+                <solid android:color="@color/settingslib_materialColorSurfaceContainerHigh" />
+            </shape>
+        </inset>
     </item>
 </ripple>

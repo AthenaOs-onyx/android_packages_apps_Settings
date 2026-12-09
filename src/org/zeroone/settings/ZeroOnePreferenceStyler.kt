@@ -7,6 +7,7 @@ package org.zeroone.settings
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.graphics.Typeface
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.BitmapDrawable
@@ -38,8 +39,8 @@ import org.zeroone.support.expressive.GroupPosition
 
 /**
  * Recycle-safe Material 3 Expressive styler for all XML Settings category & sub-pages:
- * - Connected group geometry (28 dp outer corners, 8 dp inner corners, 2 dp gaps)
- * - Small uppercase expressive section labels
+ * - Connected group geometry (ATHENA: 24 dp outer corners, 6 dp inner corners, 3 dp gaps)
+ * - 14 sp section labels in the accent colour
  * - Scalloped cookie tonal icon badges (skipping full-color app/adaptive icons)
  */
 object ZeroOnePreferenceStyler {
@@ -184,28 +185,36 @@ object ZeroOnePreferenceStyler {
             else -> GroupPosition.LAST
         }
 
+        // ATHENA: card surface. Dark theme uses surfaceContainerHigh (a card one step above the
+        // page); light keeps surfaceBright, which stands out from the light page background.
+        val isDark = (context.resources.configuration.uiMode and
+            Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         val surfaceColor = ContextCompat.getColor(
             context,
-            ThemeR.color.settingslib_materialColorSurfaceBright,
+            if (isDark) {
+                R.color.settingslib_materialColorSurfaceContainerHigh
+            } else {
+                ThemeR.color.settingslib_materialColorSurfaceBright
+            },
         )
         val density = context.resources.displayMetrics.density
         // settingslib_expressive_preference already enforces minHeight=72dp and 16dp vertical
-        // text-frame padding; keep vertical padding equal to the 2dp gap inset (matching
+        // text-frame padding; keep vertical padding equal to the 3dp gap inset (matching
         // SettingsLib's round background) and report the exact same padding from the drawable so
         // SettingsPreferenceGroupAdapter in-place rebinds (e.g. toggling a SwitchPreferenceCompat)
         // never shrink or shift the row.
         val padH = (32 * density).toInt()
-        val padV = (2 * density).toInt()
+        val padV = (3 * density).toInt()
         view.background = ConnectedRowDrawable.create(
             context = context,
             position = groupPos,
             surfaceColor = surfaceColor,
             horizontalInsetDp = 16f,
-            outerRadiusDp = 28f,
-            innerRadiusDp = 8f,
-            gapDp = 2f,
+            outerRadiusDp = 24f,
+            innerRadiusDp = 6f,
+            gapDp = 3f,
             contentPaddingHorizontalDp = 32f,
-            contentPaddingVerticalDp = 2f,
+            contentPaddingVerticalDp = 3f,
         )
         view.setPaddingRelative(padH, padV, padH, padV)
     }
@@ -234,10 +243,11 @@ object ZeroOnePreferenceStyler {
                 )
             }
             val dp = { v: Int -> (v * context.resources.displayMetrics.density).toInt() }
-            title.isAllCaps = true
-            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
-            title.letterSpacing = 0.08f
-            title.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            title.isAllCaps = false
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            title.letterSpacing = 0f
+            // Medium weight (500).
+            title.typeface = Typeface.create(Typeface.DEFAULT, 500, false)
             title.setTextColor(
                 ContextCompat.getColor(context, ThemeR.color.settingslib_materialColorPrimary),
             )
