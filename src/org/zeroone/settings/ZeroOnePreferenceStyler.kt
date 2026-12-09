@@ -16,8 +16,11 @@ import android.graphics.drawable.LayerDrawable
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CompoundButton
 import android.widget.ImageView
+import android.widget.Switch
 import android.widget.TextView
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -40,7 +43,8 @@ import org.zeroone.support.expressive.GroupPosition
 /**
  * Recycle-safe Material 3 Expressive styler for all XML Settings category & sub-pages:
  * - Connected group geometry (ATHENA: 24 dp outer corners, 6 dp inner corners, 3 dp gaps)
- * - 14 sp section labels in the accent colour
+ * - 14 sp section labels in the ATHENA Brazil title colour (yellow in dark, blue in light)
+ * - Switches: green track when on (ATHENA Brazil palette)
  * - Scalloped cookie tonal icon badges (skipping full-color app/adaptive icons)
  */
 object ZeroOnePreferenceStyler {
@@ -152,6 +156,7 @@ object ZeroOnePreferenceStyler {
         applyConnectedRowBackground(context, adapter, pos, pref, view)
         styleCategoryTitle(context, pref, view)
         styleIconBadge(context, pref, pos, view)
+        tintSwitch(context, view)
     }
 
     private fun isRowItem(pref: Preference?): Boolean {
@@ -249,7 +254,7 @@ object ZeroOnePreferenceStyler {
             // Medium weight (500).
             title.typeface = Typeface.create(Typeface.DEFAULT, 500, false)
             title.setTextColor(
-                ContextCompat.getColor(context, ThemeR.color.settingslib_materialColorPrimary),
+                ContextCompat.getColor(context, R.color.athena_br_category_title),
             )
             title.setPaddingRelative(dp(12), dp(14), dp(12), dp(6))
         } else {
@@ -366,5 +371,55 @@ object ZeroOnePreferenceStyler {
             iconView.layoutParams = lp
         }
         iconView.setTag(R.id.zeroone_tag_orig_icon_state, null)
+    }
+
+    /** First switch (framework or AppCompat/Material) inside [root], depth first. */
+    private fun findSwitch(root: View): CompoundButton? {
+        if (root is SwitchCompat || root is Switch) return root as CompoundButton
+        if (root is ViewGroup) {
+            for (i in 0 until root.childCount) {
+                findSwitch(root.getChildAt(i))?.let { return it }
+            }
+        }
+        return null
+    }
+
+    /**
+     * ATHENA: a switch that is on gets the Brazil green track and a white thumb. Other states keep
+     * the colours the theme gave the switch. Tinted once per view; the row layout of a recycled
+     * view does not change, so this is recycle-safe.
+     */
+    private fun tintSwitch(context: Context, view: View) {
+        val frame = view.findViewById<View>(android.R.id.widget_frame) ?: view
+        val switchView = findSwitch(frame) ?: return
+        if (switchView.getTag(R.id.athena_tag_switch_tinted) == true) return
+        val green = ContextCompat.getColor(context, R.color.athena_br_green)
+        val white = ContextCompat.getColor(context, R.color.athena_br_white)
+        val disabled = intArrayOf(-android.R.attr.state_enabled)
+        val checked = intArrayOf(android.R.attr.state_checked)
+        fun withChecked(orig: ColorStateList?, onColor: Int): ColorStateList? {
+            orig ?: return null
+            return ColorStateList(
+                arrayOf(disabled, checked, intArrayOf()),
+                intArrayOf(
+                    orig.getColorForState(disabled, orig.defaultColor),
+                    onColor,
+                    orig.defaultColor,
+                ),
+            )
+        }
+        runCatching {
+            when (switchView) {
+                is SwitchCompat -> {
+                    withChecked(switchView.trackTintList, green)?.let { switchView.trackTintList = it }
+                    withChecked(switchView.thumbTintList, white)?.let { switchView.thumbTintList = it }
+                }
+                is Switch -> {
+                    withChecked(switchView.trackTintList, green)?.let { switchView.trackTintList = it }
+                    withChecked(switchView.thumbTintList, white)?.let { switchView.thumbTintList = it }
+                }
+            }
+        }
+        switchView.setTag(R.id.athena_tag_switch_tinted, true)
     }
 }

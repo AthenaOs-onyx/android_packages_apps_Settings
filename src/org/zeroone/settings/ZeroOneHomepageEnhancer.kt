@@ -13,7 +13,6 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -153,27 +152,24 @@ object ZeroOneHomepageEnhancer {
 
             // 36 dp round avatar; it sits at the end of the search pill (see below).
             val hubButtonSize = dp(36)
-            // Always a round avatar in the ATHENA style.
+            // ATHENA avatar: round yellow disc with a blue "A" (Brazil palette, 10.2:1).
             val badgeStyle = CookieBadgeDrawable.STYLE_CIRCLE
-            val hubButton = ImageButton(activity).apply {
+            val hubButton = TextView(activity).apply {
                 contentDescription = activity.getString(R.string.zeroone_home_hub_cd)
                 background = CookieBadgeDrawable(
-                    fillColor = ContextCompat.getColor(
-                        activity,
-                        ThemeR.color.settingslib_materialColorPrimary,
-                    ),
+                    fillColor = ContextCompat.getColor(activity, R.color.athena_br_yellow),
                     lobes = 8,
                     styleMode = badgeStyle,
                 )
-                setImageResource(R.drawable.ic_zeroone_hub_foreground)
-                imageTintList = ColorStateList.valueOf(
-                    ContextCompat.getColor(
-                        activity,
-                        ThemeR.color.settingslib_materialColorOnPrimary,
-                    ),
-                )
-                scaleType = ImageView.ScaleType.CENTER_INSIDE
-                setPadding(dp(8), dp(8), dp(8), dp(8))
+                text = "A"
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+                gravity = Gravity.CENTER
+                includeFontPadding = false
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
+                typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+                setTextColor(ContextCompat.getColor(activity, R.color.athena_br_blue))
+                isClickable = true
+                isFocusable = true
                 layoutParams = LinearLayout.LayoutParams(hubButtonSize, hubButtonSize).apply {
                     gravity = Gravity.CENTER_VERTICAL
                     marginStart = dp(8)
