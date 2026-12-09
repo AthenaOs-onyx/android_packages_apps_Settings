@@ -31,4 +31,20 @@
     <string name="athena_home_statusbar_summary">Battery bar, network icons, logo color, panel haptics</string>
     <string name="athena_home_doze_brightness_title">Always-on display brightness</string>
     <string name="athena_home_doze_brightness_summary">Custom brightness for the always-on and ambient display</string>
+    <!-- Settings home: hint in the search bar. -->
+    <string name="athena_home_search_hint">Search ATHENA</string>
+    <!-- Settings home: big tile that opens the ATHENA customization hub. Product name, do not translate. -->
+    <string name="athena_home_hub_title" translatable="false">ATHENA Hub</string>
+    <!-- Settings home: summary of the ATHENA Hub tile. -->
+    <string name="athena_home_hub_summary">Themes, effects, status bar</string>
+    <!-- Settings home: accessibility label of the ATHENA Hub tile. -->
+    <string name="athena_home_hub_cd">Open ATHENA Hub</string>
+    <!-- Settings home: device banner chip label, followed by the battery level. -->
+    <string name="athena_home_chip_battery">Battery</string>
+    <!-- Settings home: device banner chip label, followed by the used storage in percent. -->
+    <string name="athena_home_chip_storage">Storage</string>
+    <!-- Settings home: device banner chip label, followed by the total memory. -->
+    <string name="athena_home_chip_ram">RAM</string>
+    <!-- Settings home: total memory on the device banner, e.g. "12 GB". -->
+    <string name="athena_home_ram_value"><xliff:g id="gigabytes" example="12">%1$d</xliff:g> GB</string>
 </resources>

@@ -19,4 +19,11 @@
     <string name="athena_home_statusbar_summary">Barra de bateria, ícones de rede, cor do logo, vibração do painel</string>
     <string name="athena_home_doze_brightness_title">Brilho do Always-on Display</string>
     <string name="athena_home_doze_brightness_summary">Brilho personalizado para o Always-on Display e o display ambiente</string>
+    <string name="athena_home_search_hint">Pesquisar no ATHENA</string>
+    <string name="athena_home_hub_summary">Temas, efeitos, barra</string>
+    <string name="athena_home_hub_cd">Abrir o ATHENA Hub</string>
+    <string name="athena_home_chip_battery">Bateria</string>
+    <string name="athena_home_chip_storage">Armazenamento</string>
+    <string name="athena_home_chip_ram">RAM</string>
+    <string name="athena_home_ram_value"><xliff:g id="gigabytes" example="12">%1$d</xliff:g> GB</string>
 </resources>

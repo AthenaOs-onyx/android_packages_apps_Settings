@@ -49,8 +49,9 @@ class HomepageBentoState {
 
 /**
  * Wires ZeroOne OS's Material 3 Expressive homepage into [SettingsHomepageActivity]:
- * - 40 sp expressive "Settings" header + scalloped ZeroOne Hub avatar button
- * - Styled real [SearchFeatureProvider] search pill
+ * - 38 sp "Settings" header (ATHENA style)
+ * - Styled real [SearchFeatureProvider] search pill ("Search ATHENA") with the ZeroOne Hub avatar
+ *   button at its end
  * - Live-bound Bento dashboard (Device Hero, Hub card, 10 category cards, and More settings group)
  *   populated directly from [TopLevelSettings] so injected tiles & live summaries stay intact.
  */
@@ -135,9 +136,10 @@ object ZeroOneHomepageEnhancer {
 
             val titleView = TextView(activity).apply {
                 text = activity.getString(R.string.settings_label)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 40f)
-                typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-                letterSpacing = -0.02f
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 38f)
+                // Medium weight (500).
+                typeface = Typeface.create(Typeface.DEFAULT, 500, false)
+                letterSpacing = -0.01f
                 maxLines = 2
                 setTextColor(
                     ContextCompat.getColor(activity, ThemeR.color.settingslib_materialColorOnSurface),
@@ -149,10 +151,10 @@ object ZeroOneHomepageEnhancer {
                 )
             }
 
-            val hubButtonSize = dp(48)
-            val badgeStyle = CookieBadgeDrawable.readStyleMode(activity).let {
-                if (it == CookieBadgeDrawable.STYLE_NONE) CookieBadgeDrawable.STYLE_CIRCLE else it
-            }
+            // 36 dp round avatar; it sits at the end of the search pill (see below).
+            val hubButtonSize = dp(36)
+            // Always a round avatar in the ATHENA style.
+            val badgeStyle = CookieBadgeDrawable.STYLE_CIRCLE
             val hubButton = ImageButton(activity).apply {
                 contentDescription = activity.getString(R.string.zeroone_home_hub_cd)
                 background = CookieBadgeDrawable(
@@ -171,21 +173,31 @@ object ZeroOneHomepageEnhancer {
                     ),
                 )
                 scaleType = ImageView.ScaleType.CENTER_INSIDE
-                setPadding(dp(12), dp(12), dp(12), dp(12))
-                layoutParams = LinearLayout.LayoutParams(hubButtonSize, hubButtonSize)
+                setPadding(dp(8), dp(8), dp(8), dp(8))
+                layoutParams = LinearLayout.LayoutParams(hubButtonSize, hubButtonSize).apply {
+                    gravity = Gravity.CENTER_VERTICAL
+                    marginStart = dp(8)
+                }
                 setOnClickListener {
                     runCatching { activity.startActivity(ZeroOneHubLink.intent(null)) }
                 }
             }
 
             headerRow.addView(titleView)
-            headerRow.addView(hubButton)
             appBarContainer.addView(headerRow, 0)
+
+            // Avatar at the end of the search pill; next to the title when the pill is missing.
+            val searchRow = activity.findViewById<View>(R.id.search_action_bar) as? LinearLayout
+            if (searchRow != null) {
+                searchRow.addView(hubButton)
+            } else {
+                headerRow.addView(hubButton)
+            }
         }
 
         val searchActionBar = activity.findViewById<View>(R.id.search_action_bar) ?: return
         searchActionBar.minimumHeight = dp(52)
-        searchActionBar.setPaddingRelative(dp(18), dp(0), dp(18), dp(0))
+        searchActionBar.setPaddingRelative(dp(18), dp(0), dp(8), dp(0))
         searchActionBar.setBackgroundResource(R.drawable.zeroone_search_pill_bg)
 
         val cardParent = searchActionBar.parent as? MaterialCardView
@@ -200,6 +212,15 @@ object ZeroOneHomepageEnhancer {
             ContextCompat.getColor(activity, ThemeR.color.settingslib_materialColorOnSurfaceVariant),
         )
         activity.findViewById<TextView>(R.id.search_bar_title)?.apply {
+            setText(R.string.athena_home_search_hint)
+            // Take the free width so the avatar stays at the end of the pill.
+            (layoutParams as? LinearLayout.LayoutParams)?.let { lp ->
+                lp.width = 0
+                lp.weight = 1f
+                lp.gravity = Gravity.CENTER_VERTICAL
+                layoutParams = lp
+            }
+            ellipsize = android.text.TextUtils.TruncateAt.END
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
             setTextColor(
                 ContextCompat.getColor(activity, ThemeR.color.settingslib_materialColorOnSurfaceVariant),
