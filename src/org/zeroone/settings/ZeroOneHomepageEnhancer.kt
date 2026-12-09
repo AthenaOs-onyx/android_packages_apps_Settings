@@ -9,6 +9,7 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.InsetDrawable
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -48,7 +49,7 @@ class HomepageBentoState {
 
 /**
  * Wires ZeroOne OS's Material 3 Expressive homepage into [SettingsHomepageActivity]:
- * - 38 sp "Settings" header (ATHENA style)
+ * - 28 sp "Settings" header (MD3 headline-medium, ATHENA style)
  * - Styled real [SearchFeatureProvider] search pill ("Search ATHENA") with the ZeroOne Hub avatar
  *   button at its end
  * - Live-bound Bento dashboard (Device Hero, Hub card, 10 category cards, and More settings group)
@@ -135,10 +136,10 @@ object ZeroOneHomepageEnhancer {
 
             val titleView = TextView(activity).apply {
                 text = activity.getString(R.string.settings_label)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 38f)
-                // Medium weight (500).
-                typeface = Typeface.create(Typeface.DEFAULT, 500, false)
-                letterSpacing = -0.01f
+                // MD3 headline-medium: 28 sp, regular weight.
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f)
+                typeface = Typeface.create(Typeface.DEFAULT, 400, false)
+                letterSpacing = 0f
                 maxLines = 2
                 setTextColor(
                     ContextCompat.getColor(activity, ThemeR.color.settingslib_materialColorOnSurface),
@@ -150,16 +151,23 @@ object ZeroOneHomepageEnhancer {
                 )
             }
 
-            // 36 dp round avatar; it sits at the end of the search pill (see below).
-            val hubButtonSize = dp(36)
-            // ATHENA avatar: round yellow disc with a blue "A" (Brazil palette, 10.2:1).
+            // 36 dp round avatar inside a 48 dp touch target, at the end of the search pill.
+            val hubButtonSize = dp(48)
+            // ATHENA avatar: round disc in the secondary container (yellow) with an
+            // onSecondaryContainer (blue) "A", 10.2:1.
             val badgeStyle = CookieBadgeDrawable.STYLE_CIRCLE
             val hubButton = TextView(activity).apply {
                 contentDescription = activity.getString(R.string.zeroone_home_hub_cd)
-                background = CookieBadgeDrawable(
-                    fillColor = ContextCompat.getColor(activity, R.color.athena_br_yellow),
-                    lobes = 8,
-                    styleMode = badgeStyle,
+                background = InsetDrawable(
+                    CookieBadgeDrawable(
+                        fillColor = ContextCompat.getColor(
+                            activity,
+                            R.color.athena_md_secondary_container,
+                        ),
+                        lobes = 8,
+                        styleMode = badgeStyle,
+                    ),
+                    dp(6),
                 )
                 text = "A"
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
@@ -167,12 +175,14 @@ object ZeroOneHomepageEnhancer {
                 includeFontPadding = false
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
                 typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-                setTextColor(ContextCompat.getColor(activity, R.color.athena_br_blue))
+                setTextColor(
+                    ContextCompat.getColor(activity, R.color.athena_md_on_secondary_container),
+                )
                 isClickable = true
                 isFocusable = true
                 layoutParams = LinearLayout.LayoutParams(hubButtonSize, hubButtonSize).apply {
                     gravity = Gravity.CENTER_VERTICAL
-                    marginStart = dp(8)
+                    marginStart = dp(2)
                 }
                 setOnClickListener {
                     runCatching { activity.startActivity(ZeroOneHubLink.intent(null)) }
@@ -193,7 +203,7 @@ object ZeroOneHomepageEnhancer {
 
         val searchActionBar = activity.findViewById<View>(R.id.search_action_bar) ?: return
         searchActionBar.minimumHeight = dp(52)
-        searchActionBar.setPaddingRelative(dp(18), dp(0), dp(8), dp(0))
+        searchActionBar.setPaddingRelative(dp(18), dp(0), dp(2), dp(0))
         searchActionBar.setBackgroundResource(R.drawable.zeroone_search_pill_bg)
 
         val cardParent = searchActionBar.parent as? MaterialCardView

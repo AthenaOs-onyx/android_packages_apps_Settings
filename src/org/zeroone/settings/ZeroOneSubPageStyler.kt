@@ -85,6 +85,10 @@ object ZeroOneSubPageStyler {
             ContextCompat.getColor(activity, ThemeR.color.settingslib_materialColorOnSurface),
         )
         navButton.setPadding(dp(12), dp(12), dp(12), dp(12))
+        // MD3 icon button: an icon-only control needs a label for screen readers.
+        if (navButton.contentDescription.isNullOrBlank()) {
+            navButton.contentDescription = activity.getString(R.string.athena_navigate_up)
+        }
         (navButton.layoutParams as? ViewGroup.MarginLayoutParams)?.let { lp ->
             lp.width = size
             lp.height = size

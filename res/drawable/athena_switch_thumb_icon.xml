@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ATHENA
+     SPDX-License-Identifier: Apache-2.0
+
+     MD3 switch thumb icon: a check mark when the switch is on, nothing when it is off.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:drawable="@drawable/athena_ic_switch_check" />
+    <item android:drawable="@android:color/transparent" />
+</selector>
