@@ -27,4 +27,20 @@
     <string name="athena_home_chip_ram">RAM</string>
     <string name="athena_home_ram_value"><xliff:g id="gigabytes" example="12">%1$d</xliff:g> GB</string>
     <string name="athena_navigate_up">Voltar</string>
+    <string name="athena_home_about_cd">Abrir Sobre o telefone</string>
+    <string name="athena_home_battery_charging">Carregando</string>
+    <string name="athena_home_battery_discharging">Na bateria</string>
+    <string name="athena_home_storage_free"><xliff:g id="size" example="42 GB">%1$s</xliff:g> livres</string>
+    <string name="athena_home_qs_internet">Internet</string>
+    <string name="athena_home_qs_dark_theme">Tema escuro</string>
+    <string name="athena_home_qs_battery_saver">Economia de bateria</string>
+    <string name="athena_home_hub_banner_body">Do seu jeito: barra de status, temas, tela de bloqueio e efeitos.</string>
+    <string name="athena_home_hub_customize">Personalizar</string>
+    <string name="athena_home_block_network">Rede e dispositivos</string>
+    <string name="athena_home_block_apps">Apps e notificações</string>
+    <string name="athena_home_block_display">Tela e som</string>
+    <string name="athena_home_block_security">Segurança e privacidade</string>
+    <string name="athena_home_block_power">Bateria e armazenamento</string>
+    <string name="athena_home_block_system">Sistema</string>
+    <string name="athena_home_tag_hz"><xliff:g id="hz" example="120">%1$d</xliff:g> Hz</string>
 </resources>

@@ -48,6 +48,23 @@
     <color name="athena_md_on_surface">#FF181D19</color>
     <color name="athena_md_on_surface_variant">#FF414941</color>
 
+    <!-- Modern home (light). Contrast: logo 5.4:1 on its white square, toggle on 10.5:1 on
+         primaryContainer, Hub title 10.5:1 and button 10.5:1 on tertiaryContainer, meter fills
+         >= 4.1:1 on their track. -->
+    <color name="athena_md_primary_container_dim">#FFFFFFFF</color>
+    <!-- Floating search pill. -->
+    <color name="athena_md_search_bar">#FFFFFFFF</color>
+    <color name="athena_md_container_outline">#FF8FCB9F</color>
+    <color name="athena_md_card_outline">#FFC3CCC3</color>
+    <color name="athena_md_logo_a">#FF7A6A00</color>
+    <color name="athena_md_logo_bar">@color/athena_md_primary</color>
+    <color name="athena_md_meter_storage">@color/athena_md_secondary</color>
+    <color name="athena_md_toggle_on">@color/athena_md_tertiary</color>
+    <color name="athena_md_on_toggle_on">@color/athena_md_on_tertiary</color>
+    <color name="athena_md_hub_title">@color/athena_md_tertiary</color>
+    <color name="athena_md_hub_button">@color/athena_md_tertiary</color>
+    <color name="athena_md_on_hub_button">@color/athena_md_on_tertiary</color>
+
     <!-- Section titles (title-small): primary in light. -->
     <color name="athena_md_section_title">@color/athena_md_primary</color>
     <!-- Switch track when on (UI part, >= 3:1 on the surfaces). -->
